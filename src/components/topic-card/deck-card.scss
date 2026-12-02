@@ -1,22 +1,7 @@
 @use '@/styles/tokens' as *;
 
-// Картка колоди: виглядає як стос карток і показує вивчено / вчу.
-// Нижня «картка» стосу — це тінь, а не ::after з z-index: -1: тінь малюється
-// лише поза карткою, тож не просвічує всередину, коли картка отримує
-// transform (наведення, поява після «Показати ще») і стає окремим шаром.
-.qcard.deck {
-  --stack-fill: var(--surface-2);
-  --stack-edge: var(--border);
-  --stack:
-    0 18.5px 0 -11.5px var(--stack-fill), 0 18.5px 0 -10px var(--stack-edge);
-  margin-bottom: 8px;
-  box-shadow: var(--stack);
-
-  &:hover {
-    --stack-edge: var(--line-strong);
-    box-shadow: var(--stack), $shadow;
-  }
-}
+// Картка колоди: показує вивчено / вчу. Ефекту «стосу» під карткою немає:
+// друга рамка внизу виглядала як помилка верстки.
 
 .dbar {
   display: flex;
@@ -32,10 +17,10 @@
   }
 }
 .d-l {
-  background: var(--green);
+  background: var(--green-fill);
 }
 .d-g {
-  background: var(--blue);
+  background: var(--blue-fill);
 }
 
 .dlegend {
@@ -55,8 +40,8 @@
   }
 }
 .k-l::before {
-  background: var(--green);
+  background: var(--green-fill);
 }
 .k-g::before {
-  background: var(--blue);
+  background: var(--blue-fill);
 }

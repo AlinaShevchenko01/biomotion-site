@@ -42,10 +42,10 @@
   border-radius: 6px;
 }
 .ic-blue {
-  background: var(--blue);
+  background: var(--blue-fill);
 }
 .ic-green {
-  background: var(--green);
+  background: var(--green-fill);
 }
 .ic-navy {
   background: var(--navy);
@@ -231,7 +231,7 @@ svg.mech {
   white-space: nowrap;
 }
 .st-done {
-  color: var(--green);
+  color: var(--green-text);
 }
 .st-prog {
   color: var(--blue);
@@ -240,7 +240,7 @@ svg.mech {
   color: var(--text-faint);
 }
 .st-due {
-  color: #c2410c;
+  color: var(--streak);
 }
 
 .empty-msg {

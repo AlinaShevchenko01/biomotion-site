@@ -65,12 +65,19 @@
   --line-strong: #c9d7ee;
   --text: #0b1f44;
   --text-muted: #52627a;
-  --text-faint: #7a889c;
+  --text-faint: #627188;
   --navy: #0b1f44;
   --blue: #1f5fd1;
   --blue-dark: #174aa8;
   --blue-soft: #e3ecfb;
   --green-dark: #0b7a49;
+  // заливки під білим текстом (кнопки, плашки): контраст ≥ 4.5:1 в обох темах
+  --blue-fill: #1f5fd1;
+  --blue-fill-hover: #174aa8;
+  --green-fill: #0b7a49;
+  --green-fill-hover: #08633b;
+  --green-text: #0b7a49;
+  --streak: #c2410c;
   --green-soft: #e4f7ee;
   --page-top: #eef3fc;
   --page-mid: #f5f7fa;
@@ -83,7 +90,7 @@
   --stage-2: #e9eff8;
   --stage-3: #d6e0ef;
   --ok-bg: #e7f6ec;
-  --ok-fg: #15803d;
+  --ok-fg: #13733a;
   --ok-border: #9eddb4;
   --warn-bg: #fef5e4;
   --warn-fg: #9a5b00;

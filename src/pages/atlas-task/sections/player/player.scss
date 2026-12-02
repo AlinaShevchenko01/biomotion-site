@@ -101,7 +101,7 @@
   margin: -11px 0 0 -11px;
   border-radius: 50%;
   border: 3px solid #fff;
-  background: var(--blue);
+  background: var(--blue-fill);
   box-shadow: 0 2px 8px rgba(5, 15, 40, 0.35);
   pointer-events: none;
   animation: atlas-pop 0.25s ease-out;
@@ -285,4 +285,9 @@
     color: var(--text-muted);
     margin-bottom: 24px;
   }
+}
+
+// світла картка: м'ятний підпис тут не читається, беремо темніший зелений
+:is(.atlas-task, .atlas-feedback, .atlas-result) .eyebrow {
+  color: var(--green-text);
 }

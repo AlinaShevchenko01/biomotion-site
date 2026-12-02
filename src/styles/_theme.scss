@@ -20,10 +20,17 @@
   --line-strong: #36507a;
   --text: #e4ebf7;
   --text-muted: #a5b3ca;
-  --text-faint: #7c8ba5;
+  --text-faint: #8a99b3;
   --navy: #e4ebf7;
-  --blue: #4d84ec;
-  --blue-dark: #3a6fd6;
+  // --blue у темній темі — для тексту і рамок; суцільні заливки під білим текстом — --blue-fill
+  --blue: #79a3f2;
+  --blue-dark: #5f8fe8;
+  --blue-fill: #2f5fbf;
+  --blue-fill-hover: #284f9f;
+  --green-fill: #0b7a49;
+  --green-fill-hover: #0d8c54;
+  --green-text: #3ddc97;
+  --streak: #fb923c;
   --blue-soft: #1e3560;
   --green-dark: #3ddc97;
   --green-soft: #133b30;
@@ -32,7 +39,7 @@
   --grid-line: rgba(120, 160, 230, 0.07);
   --header-bg: rgba(15, 27, 51, 0.88);
   --chip-bg: rgba(23, 39, 66, 0.92);
-  --chip-on: #3a6fd6;
+  --chip-on: #2f5fbf;
   --hero-glow: #1b3260;
   --stage-1: #22365a;
   --stage-2: #18294a;

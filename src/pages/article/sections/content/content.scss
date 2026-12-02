@@ -209,7 +209,7 @@ $col-gap: 56px;
     margin-bottom: 10px;
 
     &::marker {
-      color: var(--green);
+      color: var(--green-text);
     }
   }
   strong {
@@ -223,7 +223,7 @@ $col-gap: 56px;
   line-height: 0;
   margin-left: 2px;
   white-space: nowrap;
-  color: var(--text-faint);
+  color: var(--text-muted);
 
   a {
     color: var(--blue);

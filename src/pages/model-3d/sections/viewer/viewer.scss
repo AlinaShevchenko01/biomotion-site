@@ -604,7 +604,7 @@ $c-bone: #d9c9a6;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green);
+  color: var(--green-text);
 }
 
 .a3-done-title {
@@ -823,7 +823,7 @@ $c-bone: #d9c9a6;
 }
 
 .a3-sel-btn#a3-sel-hide {
-  background: var(--blue);
+  background: var(--blue-fill);
   border-color: var(--blue);
   color: #fff;
 }

@@ -57,7 +57,7 @@
     transition: background 0.2s;
 
     &.is-current {
-      background: var(--blue);
+      background: var(--blue-fill);
       box-shadow: 0 0 0 4px var(--blue-soft);
     }
     &.is-ok {
@@ -112,7 +112,7 @@
     }
 
     &[aria-pressed='true'] {
-      background: var(--blue);
+      background: var(--blue-fill);
       color: #fff;
     }
   }

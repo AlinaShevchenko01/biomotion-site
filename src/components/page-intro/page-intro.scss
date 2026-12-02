@@ -142,10 +142,10 @@
         color: var(--error);
       }
       &.ok {
-        color: var(--green);
+        color: var(--green-text);
       }
       &.streak {
-        color: #c2410c;
+        color: var(--streak);
         font-size: 18px;
       }
     }

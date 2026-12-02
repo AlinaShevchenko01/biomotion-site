@@ -53,7 +53,7 @@
   color: var(--navy);
 
   b {
-    color: var(--green);
+    color: var(--green-text);
   }
 }
 
@@ -70,7 +70,7 @@
   }
   i {
     font-style: normal;
-    color: var(--green);
+    color: var(--green-text);
   }
 }
 
@@ -108,7 +108,7 @@
 
   li::before {
     content: '✓';
-    color: var(--green);
+    color: var(--green-text);
     font-weight: 800;
     margin-right: 6px;
   }

@@ -76,6 +76,78 @@ function legendHtml(structures: GuideStructure[]): string {
     .join('');
 }
 
+/**
+ * Номери, що стоять надто близько, розсуваються, щоб не закривати один одного.
+ * Зсунутий номер з'єднано тонкою лінією з точкою, де структура насправді.
+ * Перераховується при зміні розміру схеми (на телефоні номери відносно більші).
+ */
+function spreadPins(canvas: HTMLElement): void {
+  const pins = qsa<HTMLElement>('.gd-pin', canvas);
+  const layout = () => {
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h || !pins.length) return;
+    const size = pins[0].offsetWidth;
+    const gap = size + 2; // мінімальна відстань між центрами
+    const home = pins.map((p) => [
+      (parseFloat(p.style.left) / 100) * w,
+      (parseFloat(p.style.top) / 100) * h,
+    ]);
+    const pos = home.map(([x, y]) => [x, y]);
+    for (let iter = 0; iter < 80; iter++) {
+      let moved = false;
+      for (let i = 0; i < pos.length; i++)
+        for (let j = i + 1; j < pos.length; j++) {
+          let dx = pos[j][0] - pos[i][0];
+          let dy = pos[j][1] - pos[i][1];
+          let d = Math.hypot(dx, dy);
+          if (d >= gap) continue;
+          if (d < 0.01) {
+            // однакові точки: розводимо по вертикалі
+            dx = 0;
+            dy = 1;
+            d = 1;
+          }
+          const push = (gap - d) / 2 + 0.1;
+          const ux = dx / d;
+          const uy = dy / d;
+          pos[i][0] -= ux * push;
+          pos[i][1] -= uy * push;
+          pos[j][0] += ux * push;
+          pos[j][1] += uy * push;
+          moved = true;
+        }
+      // номер не виходить за межі схеми
+      const r = size / 2;
+      pos.forEach((p) => {
+        p[0] = Math.min(w - r, Math.max(r, p[0]));
+        p[1] = Math.min(h - r, Math.max(r, p[1]));
+      });
+      if (!moved) break;
+    }
+    pins.forEach((p, i) => {
+      const dx = pos[i][0] - home[i][0];
+      const dy = pos[i][1] - home[i][1];
+      const dist = Math.hypot(dx, dy);
+      // лінію малюємо, лише коли номер помітно відійшов від своєї точки
+      const shifted = dist > size / 3;
+      p.classList.toggle('is-shifted', shifted);
+      p.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+      p.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+      // лінія від краю кружка до справжньої точки
+      p.style.setProperty(
+        '--lead',
+        shifted ? `${Math.max(0, dist - size / 2).toFixed(1)}px` : '0px',
+      );
+      p.style.setProperty('--r', `${size / 2}px`);
+      p.style.setProperty('--ang', `${Math.atan2(-dy, -dx).toFixed(3)}rad`);
+    });
+  };
+  new ResizeObserver(layout).observe(canvas);
+  qs('img', canvas)?.addEventListener('load', layout);
+  layout();
+}
+
 /** Підсвічування: назва ↔ номери на схемах; «Сховати назви» для самоперевірки */
 function initLinks(root: HTMLElement): void {
   const items = qsa<HTMLElement>('.gd-item', root);
@@ -171,6 +243,7 @@ export function renderGuideTopic(g: GuideTopic, topic?: Topic): void {
     .join('');
   qs('[data-gd-legend]', section)!.innerHTML = legendHtml(g.structures);
   initLinks(section);
+  qsa<HTMLElement>('.gd-canvas', section).forEach(spreadPins);
 
   const toc: [string, string][] = [
     ...introH2.map((b, i): [string, string] => [sectionId(i), b.text]),

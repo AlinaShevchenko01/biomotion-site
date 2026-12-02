@@ -148,7 +148,7 @@ p {
   color: var(--navy);
 
   b {
-    color: var(--green);
+    color: var(--green-text);
   }
 
   &--light {
@@ -175,7 +175,7 @@ p {
     color: var(--text-faint);
 
     &[aria-pressed='true'] {
-      background: var(--blue);
+      background: var(--blue-fill);
       color: #fff;
     }
   }

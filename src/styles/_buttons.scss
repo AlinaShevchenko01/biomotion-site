@@ -36,17 +36,17 @@
   }
 
   &--primary {
-    background: var(--blue);
+    background: var(--blue-fill);
     color: #fff;
     &:hover {
-      background: var(--blue-dark);
+      background: var(--blue-fill-hover);
     }
   }
   &--green {
-    background: var(--green);
+    background: var(--green-fill);
     color: #fff;
     &:hover {
-      background: var(--green-dark);
+      background: var(--green-fill-hover);
     }
   }
   &--outline {
@@ -59,7 +59,7 @@
   }
   &--white {
     background: #fff;
-    color: var(--blue);
+    color: var(--blue-fill);
     // на кольоровому тлі: кнопка трохи піднімається і світлішає
     &:hover {
       background: #eef3ff;

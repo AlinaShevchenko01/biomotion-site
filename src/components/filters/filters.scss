@@ -12,6 +12,8 @@
   @include down(md) {
     flex-direction: column;
     align-items: stretch;
+    // у колонці з wrap ширина рядка = найширший ряд чипів, і сторінка роз'їжджається вбік
+    flex-wrap: nowrap;
   }
 }
 
@@ -22,6 +24,8 @@
 
   @include down(md) {
     flex-wrap: nowrap;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     padding-bottom: 4px;
     scrollbar-width: none;
@@ -62,7 +66,7 @@
     color: #fff;
 
     span {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(0, 0, 0, 0.22);
       color: #fff;
     }
   }

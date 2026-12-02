@@ -57,20 +57,20 @@
     }
   }
   &-blue {
-    background: var(--blue);
+    background: var(--blue-fill);
     p,
     li {
       color: #dbe6ff;
     }
   }
   &-green {
-    background: var(--green);
+    background: var(--green-fill);
     p,
     li {
       color: #ddf6ea;
     }
     .btn--white {
-      color: var(--green);
+      color: var(--green-fill);
 
       &:hover {
         background: #e8f7ef;
