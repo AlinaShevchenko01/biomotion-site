@@ -6,6 +6,7 @@
  *   quizzes   — тести                 questions — питання тестів (quiz_id → quizzes.id)
  *   decks     — колоди флеш-карток    cards     — картки (deck_id → decks.id)
  *   articles  — статті                article_sources — джерела статей (article_id → articles.id)
+ *   exercises — вправи в залі         exercise_muscles — м'язи вправи за ролями, exercise_sources — джерела
  *
  * Картинки лежать у db/storage/<bucket>/ — так само, як Supabase Storage.
  */
@@ -327,6 +328,70 @@ export interface GuideSourceRow {
   pubmed?: string;
 }
 
+/** Роль м'яза у вправі: виконує основну роботу / допомагає / утримує положення */
+export type MuscleRole = 'target' | 'synergist' | 'stabilizer';
+
+/** Ілюстрація вправи: файл у сховищі exercise-images (лише атласи й посібники з відкритою ліцензією) */
+export interface ExerciseFigure {
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Підпис; можна **жирний** і посилання [1] */
+  caption: string;
+  /** Автор і ліцензія */
+  credit: string;
+  /** Сторінка оригіналу */
+  source: string;
+}
+
+/**
+ * Вправа в залі: біомеханіка, м'язи за ролями, техніка і типові помилки.
+ * У текстах: **жирний** і посилання [1] — номер = position у exercise_sources.
+ */
+export interface ExerciseRow extends CatalogRow {
+  lead: string;
+  /** Обладнання: «штанга», «гантелі», «власна вага»… */
+  equipment: string;
+  figures: ExerciseFigure[];
+  /** Фази руху по черзі */
+  phases: { name: string; text: string }[];
+  /** Що відбувається в суглобах: суглоб → рух */
+  joints: { joint: string; action: string }[];
+  /** Ключові орієнтири техніки */
+  technique: string[];
+  /** Нюанси, варіанти і типові помилки: що каже біомеханіка */
+  nuances: { title: string; text: string }[];
+  /** «Перевір себе»: коротке питання і відповідь, що відкривається */
+  check: { q: string; a: string }[];
+  reviewed_at?: string;
+}
+
+/** М'яз у вправі. Назви — як у довіднику і 3D; model3d_id + structure3d_id → кнопка «У 3D» */
+export interface ExerciseMuscleRow {
+  id: string;
+  exercise_id: string;
+  position: number;
+  role: MuscleRole;
+  name_uk: string;
+  name_la: string;
+  /** Що робить у цій вправі; посилання на джерела [1] */
+  note: string;
+  model3d_id?: string;
+  structure3d_id?: string;
+}
+
+export interface ExerciseSourceRow {
+  id: string;
+  exercise_id: string;
+  /** Номер у тексті: [1], [2] */
+  position: number;
+  kind: SourceKind;
+  citation: string;
+  url: string;
+  pubmed?: string;
+}
+
 export interface Tables {
   topics: TopicRow;
   quizzes: QuizRow;
@@ -344,6 +409,9 @@ export interface Tables {
   guide_topics: GuideTopicRow;
   guide_structures: GuideStructureRow;
   guide_sources: GuideSourceRow;
+  exercises: ExerciseRow;
+  exercise_muscles: ExerciseMuscleRow;
+  exercise_sources: ExerciseSourceRow;
 }
 
 export type TableName = keyof Tables;
@@ -354,6 +422,8 @@ export type Bucket =
   | 'atlas-images'
   /** Схеми довідника (без підписів) */
   | 'guide-images'
+  /** Ілюстрації вправ (розділ «Вправи») */
+  | 'exercise-images'
   /** Обкладинки карток у каталогах */
   | 'covers'
   /** Прев'ю 3D-моделей до їх відкриття */

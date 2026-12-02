@@ -22,6 +22,9 @@ import { rows as atlas_targets } from '../src/db/tables/atlas_targets';
 import { rows as atlases } from '../src/db/tables/atlases';
 import { rows as cards } from '../src/db/tables/cards';
 import { rows as decks } from '../src/db/tables/decks';
+import { rows as exercise_muscles } from '../src/db/tables/exercise_muscles';
+import { rows as exercise_sources } from '../src/db/tables/exercise_sources';
+import { rows as exercises } from '../src/db/tables/exercises';
 import { rows as guide_sources } from '../src/db/tables/guide_sources';
 import { rows as guide_structures } from '../src/db/tables/guide_structures';
 import { rows as guide_topics } from '../src/db/tables/guide_topics';
@@ -51,6 +54,9 @@ export const localContent: Content = {
   guide_topics,
   guide_structures,
   guide_sources,
+  exercises,
+  exercise_muscles,
+  exercise_sources,
 };
 
 export const TABLES = Object.keys(localContent) as TableName[];

@@ -1,0 +1,87 @@
+<!-- Розбір вправи. Дані підставляє content.ts з бази (exercises, exercise_muscles, exercise_sources) -->
+<article class="post" data-post aria-busy="true">
+  <header class="post-head">
+    <div class="container post-grid">
+      <div class="post-head-text">
+        <nav class="crumbs" aria-label="Навігація">
+          <a href="/">Головна</a><span>/</span><a href="/exercises/">Вправи</a
+          ><span>/</span><span aria-current="page" data-post-crumb></span>
+        </nav>
+        <span class="post-topic" data-post-topic></span>
+        <h1 data-post-title></h1>
+        <p class="post-lead" data-post-lead></p>
+        <ul class="post-meta" data-post-meta></ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="container post-grid">
+    <nav class="post-toc" aria-label="Зміст розбору">
+      <span class="post-toc-title">Зміст</span>
+      <ol>
+        <li><a href="#ex-muscles">М'язи за ролями</a></li>
+        <li><a href="#ex-phases">Фази руху</a></li>
+        <li><a href="#ex-joints">Суглоби</a></li>
+        <li><a href="#ex-technique">Техніка</a></li>
+        <li><a href="#ex-nuances">Нюанси</a></li>
+        <li><a href="#ex-check">Перевір себе</a></li>
+        <li><a href="#sources-title">Джерела</a></li>
+      </ol>
+    </nav>
+
+    <div class="post-main">
+      <div class="post-body" data-post-body>
+        <h2 id="ex-muscles">М'язи за ролями</h2>
+        <div class="ex-roles" data-ex-muscles></div>
+        <div class="ex-figures" data-ex-figures></div>
+
+        <h2 id="ex-phases">Фази руху</h2>
+        <ol class="ex-phases" data-ex-phases></ol>
+
+        <h2 id="ex-joints">Що відбувається в суглобах</h2>
+        <div class="post-table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Суглоб</th>
+                <th scope="col">Рух</th>
+              </tr>
+            </thead>
+            <tbody data-ex-joints></tbody>
+          </table>
+        </div>
+
+        <h2 id="ex-technique">Техніка: ключові орієнтири</h2>
+        <aside class="post-note">
+          Орієнтири нижче — загальноприйнята практика. Де є дані досліджень,
+          стоїть посилання на джерело.
+        </aside>
+        <ul data-ex-technique></ul>
+
+        <h2 id="ex-nuances">Нюанси і що каже наука</h2>
+        <div class="ex-nuances" data-ex-nuances></div>
+
+        <h2 id="ex-check">Перевір себе</h2>
+        <p>Спробуйте відповісти, а потім відкрийте відповідь.</p>
+        <div class="ex-check" data-ex-check></div>
+      </div>
+
+      <section class="post-sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Джерела</h2>
+        <ol data-post-sources></ol>
+      </section>
+
+      <p class="post-disclaimer">
+        Матеріал має освітню мету і не замінює консультацію лікаря чи
+        індивідуальну програму від фахівця.
+      </p>
+      <a class="btn btn--outline" href="/exercises/">← Усі вправи</a>
+    </div>
+  </div>
+</article>
+
+<section class="container post-error" data-post-error hidden>
+  <h1>Вправу не знайдено</h1>
+  <p>Можливо, посилання застаріло. Перегляньте всі вправи.</p>
+  <a class="btn btn--primary" href="/exercises/">До вправ →</a>
+</section>

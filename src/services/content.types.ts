@@ -2,9 +2,23 @@
  * Дані так, як їх бачать сторінки. Сервіси перетворюють рядки бази (snake_case) у ці типи,
  * тож сторінкам байдуже, звідки дані: з локальної бази чи з Supabase.
  */
-import type { ArticleBlock, ContentIcon, Level, SourceKind } from '@/db/schema';
+import type {
+  ArticleBlock,
+  ContentIcon,
+  ExerciseFigure,
+  Level,
+  MuscleRole,
+  SourceKind,
+} from '@/db/schema';
 
-export type { ArticleBlock, ContentIcon, Level, SourceKind };
+export type {
+  ArticleBlock,
+  ContentIcon,
+  ExerciseFigure,
+  Level,
+  MuscleRole,
+  SourceKind,
+};
 
 export interface Topic {
   id: string;
@@ -230,3 +244,39 @@ export interface GuideTopic extends GuideTopicMeta {
   quizId?: string;
   reviewedAt?: string;
 }
+
+/* ---------- Вправи ---------- */
+
+export interface ExerciseMeta extends CatalogItem {
+  equipment: string;
+  /** Назви цільових м'язів для картки каталогу */
+  targets: string[];
+}
+
+export interface ExerciseMuscle {
+  role: MuscleRole;
+  nameUk: string;
+  nameLa: string;
+  note: string;
+  /** Адреса структури в 3D-моделі, якщо вона є */
+  model3dHref?: string;
+}
+
+export interface Exercise extends ExerciseMeta {
+  lead: string;
+  figures: ExerciseFigure[];
+  phases: { name: string; text: string }[];
+  joints: { joint: string; action: string }[];
+  technique: string[];
+  nuances: { title: string; text: string }[];
+  check: { q: string; a: string }[];
+  muscles: ExerciseMuscle[];
+  reviewedAt?: string;
+  sources: ArticleSource[];
+}
+
+export const MUSCLE_ROLE_LABELS: Record<MuscleRole, { title: string; hint: string }> = {
+  target: { title: 'Цільові', hint: 'Виконують основну роботу' },
+  synergist: { title: 'Синергісти', hint: 'Допомагають цільовим' },
+  stabilizer: { title: 'Стабілізатори', hint: 'Утримують суглоби і хребет' },
+};

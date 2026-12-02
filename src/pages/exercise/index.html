@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вправа — BioMotion</title>
+    <meta
+      name="description"
+      content="Біомеханіка вправи: фази руху, м'язи за ролями, техніка і нюанси з посиланнями на наукові джерела."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./exercise.scss" />
+  </head>
+  <body data-page="exercises" data-title-en="Exercise — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main" class="article-page">
+      <include src="./sections/content/content.html"></include>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./exercise.ts"></script>
+  </body>
+</html>

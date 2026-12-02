@@ -35,6 +35,9 @@ const ORDER = [
   'atlas_targets',
   'models3d',
   'structures3d',
+  'exercises',
+  'exercise_muscles',
+  'exercise_sources',
 ];
 
 const files = fs

@@ -2,6 +2,7 @@ import { fileUrl } from '@/db/client';
 import type {
   AtlasRow,
   DeckRow,
+  ExerciseRow,
   GuideTopicRow,
   Model3dRow,
   QuizRow,
@@ -10,7 +11,7 @@ import type { CatalogItem } from './content.types';
 
 /** Рядок каталогу з бази → дані для сторінки */
 export const toCatalogItem = (
-  row: QuizRow | DeckRow | AtlasRow | Model3dRow | GuideTopicRow,
+  row: QuizRow | DeckRow | AtlasRow | Model3dRow | GuideTopicRow | ExerciseRow,
 ): CatalogItem => ({
   id: row.id,
   topicId: row.topic_id,
@@ -40,5 +41,5 @@ export function groupBy<T, K extends keyof T>(
 /** Підставляє URL обкладинки зі сховища covers */
 export const withCover = async <T extends CatalogItem>(
   item: T,
-  row: QuizRow | DeckRow | AtlasRow | Model3dRow | GuideTopicRow,
+  row: QuizRow | DeckRow | AtlasRow | Model3dRow | GuideTopicRow | ExerciseRow,
 ): Promise<T> => ({ ...item, cover: await fileUrl('covers', row.cover) });

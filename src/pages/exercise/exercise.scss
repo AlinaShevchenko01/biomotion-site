@@ -1,0 +1,5 @@
+// Сторінка вправи: макет і типографіка статті + блоки вправи
+@use '@/components/crumbs/crumbs';
+@use '@/pages/article/sections/content/content' as article-content;
+@use './sections/content/content';
+@use '@/components/lightbox/lightbox';
