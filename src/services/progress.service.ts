@@ -165,9 +165,15 @@ export const progress = {
    * Завершений тест: останній результат, запис в історії, статистика кожного питання і день активності.
    * Для «Роботи над помилками» (quizId = MISTAKES_QUIZ_ID) останній результат не пишеться —
    * лише історія і статистика питань (правильна відповідь закриває помилку).
+   * Те саме для неповного проходження (opts.partial).
    */
-  async finishQuiz(result: QuizResult, answers: QuestionAnswer[]): Promise<void> {
-    if (result.quizId !== MISTAKES_QUIZ_ID)
+  async finishQuiz(
+    result: QuizResult,
+    answers: QuestionAnswer[],
+    opts: { partial?: boolean } = {},
+  ): Promise<void> {
+    // partial — пройдено лише частину тесту (режим «Лише нові»): останній повний результат не перезаписуємо
+    if (result.quizId !== MISTAKES_QUIZ_ID && !opts.partial)
       quizAttempts.put(result.quizId, result);
     quizHistory.put(`${result.quizId}@${result.finishedAt}`, {
       quizId: result.quizId,

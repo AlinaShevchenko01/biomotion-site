@@ -388,3 +388,74 @@
   color: var(--text-faint);
   text-align: center;
 }
+
+/* ---------- Вибір режиму: усі / лише помилки / лише нові ---------- */
+.quiz-mode__summary {
+  color: var(--text-muted);
+  margin: 8px 0 22px;
+  font-size: 16px;
+}
+
+.quiz-mode__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+
+  @include down(md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    transform 0.15s;
+
+  &:hover {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--blue-soft);
+    outline-offset: 2px;
+  }
+
+  &.is-off {
+    opacity: 0.55;
+    cursor: default;
+    &:hover {
+      border-color: var(--line-strong);
+      transform: none;
+    }
+  }
+}
+
+.mode-card__title {
+  font-size: 18px;
+}
+
+.mode-card__count {
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.mode-card__note {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.quiz-mode__hint {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 20px;
+}

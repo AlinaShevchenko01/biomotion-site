@@ -53,6 +53,23 @@
   </article>
 </section>
 
+<!-- Вибір режиму, якщо тест уже проходили (заповнює quiz.ts) -->
+<section class="quiz-mode" id="quiz-mode" hidden>
+  <nav class="crumbs" aria-label="Навігація">
+    <a href="/">Головна</a><span>/</span><a href="/quizzes/">Тести</a
+    ><span>/</span>
+    <span aria-current="page" data-quiz-title></span>
+  </nav>
+  <h1 class="player-title" data-quiz-title></h1>
+  <p class="quiz-mode__summary" data-mode-summary></p>
+  <div class="quiz-mode__list" data-mode-list></div>
+  <p class="quiz-mode__hint">
+    Усі ваші помилки з різних тестів зібрані в
+    <a href="/mistakes/">Роботі над помилками</a> та в
+    <a href="/cabinet/">особистому кабінеті</a>.
+  </p>
+</section>
+
 <section class="player-error" id="quiz-error" hidden>
   <h1>Тест не знайдено</h1>
   <p>Можливо, посилання застаріло. Оберіть тест зі списку.</p>

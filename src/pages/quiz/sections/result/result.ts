@@ -41,6 +41,8 @@ export function showResult(
     /** Скільки питань зараз чекає в «Роботі над помилками» (по всіх тестах) */
     openMistakes?: number;
     retryLabel?: string;
+    /** Відкриті помилки саме цього тесту — для кнопки «Повторити помилки (N)» */
+    quizMistakes?: { count: number; href: string };
   } = {},
 ): void {
   const root = qs('#result')!;
@@ -111,6 +113,16 @@ export function showResult(
   toMistakes.textContent = `Робота над помилками (${open})`;
   if (open === 0 && quiz.id === 'mistakes') {
     qs('[data-r-retry]', root)!.hidden = true;
+  }
+
+  const toQuizMistakes = qs<HTMLAnchorElement>('[data-r-quiz-mistakes]', root)!;
+  const own = opts.quizMistakes;
+  toQuizMistakes.hidden = !own?.count;
+  if (own?.count) {
+    toQuizMistakes.href = own.href;
+    toQuizMistakes.textContent = `Повторити помилки (${own.count})`;
+    // помилки всього цього тесту вже на кнопці вище — загальна лишається, лише якщо є інші
+    toMistakes.hidden = open <= own.count;
   }
 
   const retry = qs<HTMLButtonElement>('[data-r-retry]', root)!;
