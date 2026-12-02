@@ -71,17 +71,13 @@ export function showResult(
 
   const toArticle = qs<HTMLAnchorElement>('[data-r-article]', root)!;
   if (quiz.articleId) {
-    toArticle.href = pageUrl(
-      `/article/?id=${encodeURIComponent(quiz.articleId)}`,
-    );
+    toArticle.href = pageUrl(`/article/${encodeURIComponent(quiz.articleId)}/`);
     toArticle.hidden = false;
   }
 
   const toGuide = qs<HTMLAnchorElement>('[data-r-guide]', root)!;
   if (quiz.guideId) {
-    toGuide.href = pageUrl(
-      `/guide-topic/?id=${encodeURIComponent(quiz.guideId)}`,
-    );
+    toGuide.href = pageUrl(`/guide-topic/${encodeURIComponent(quiz.guideId)}/`);
     toGuide.hidden = false;
   }
 

@@ -59,7 +59,7 @@ export async function initModelsStats(): Promise<void> {
         results[b.id].firstTry / results[b.id].total,
     )[0];
   const link = qs<HTMLAnchorElement>('[data-stat-next]', box)!;
-  const find = (id: string) => `${model3dUrl(id)}&mode=find`;
+  const find = (id: string) => `${model3dUrl(id)}?mode=find`;
   if (next) {
     link.href = find(next.id);
     link.textContent = done.length

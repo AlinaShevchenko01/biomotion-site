@@ -19,7 +19,7 @@ export function renderGuideCard(
   card.dataset.topic = meta.topicId;
   card.dataset.icon = meta.icon.kind;
 
-  const href = pageUrl(`/guide-topic/?id=${encodeURIComponent(meta.id)}`);
+  const href = pageUrl(`/guide-topic/${encodeURIComponent(meta.id)}/`);
   card.innerHTML = `
     <div class="qcard-top">
       ${cardCover(meta)}

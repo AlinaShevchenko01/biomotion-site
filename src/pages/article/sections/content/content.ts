@@ -15,13 +15,14 @@ import { escapeHtml } from '@/utils/escape-html';
 import { formatDateUk } from '@/utils/format-date-uk';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs } from '@/utils/qs';
+import { setItemTitle } from '@/utils/query-param';
 
 export function renderArticle(a: Article, topic?: Topic): void {
   const root = qs('[data-post]')!;
   const set = (attr: string, html: string) =>
     (qs(`[data-post-${attr}]`, root)!.innerHTML = html);
 
-  document.title = `${a.title} — BioMotion`;
+  setItemTitle(`${a.title} — BioMotion`);
   qs('meta[name="description"]')?.setAttribute('content', a.description);
 
   set('crumb', escapeHtml(a.title));
@@ -68,7 +69,7 @@ export function renderArticleQuiz(quiz: QuizMeta): void {
   qs('[data-post-check-meta]', box)!.textContent =
     `${quiz.questionCount} ${pluralUk(quiz.questionCount, ['питання', 'питання', 'питань'])} · ~${quiz.minutes} хв. Пояснення після кожної відповіді. Тест також є в розділі «Тести».`;
   qs<HTMLAnchorElement>('[data-post-check-link]', box)!.href = pageUrl(
-    `/quiz/?id=${encodeURIComponent(quiz.id)}`,
+    `/quiz/${encodeURIComponent(quiz.id)}/`,
   );
   box.hidden = false;
 }

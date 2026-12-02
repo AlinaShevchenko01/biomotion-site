@@ -1,6 +1,6 @@
 import { check3dAnswer, getModel3d } from '@/services/anatomy3d.service';
 import { progress, type Find3dOutcome } from '@/services/progress.service';
-import { queryParam } from '@/utils/query-param';
+import { pageId, queryParam, setItemTitle } from '@/utils/query-param';
 import type {
   Find3dTask,
   Layer3d,
@@ -62,12 +62,12 @@ export async function initViewer(): Promise<void> {
   };
 
   if (!webglAvailable()) return fail();
-  const model = await getModel3d(queryParam('id') ?? '');
+  const model = await getModel3d(pageId());
   if (!model) {
     qs('#a3-error-title')!.textContent = 'Модель не знайдено';
     return fail('Можливо, посилання застаріло. Оберіть модель зі списку.');
   }
-  document.title = `${model.title} — 3D-моделі BioMotion`;
+  setItemTitle(`${model.title} — 3D-моделі BioMotion`);
 
   section
     .querySelectorAll('[data-a3-title]')

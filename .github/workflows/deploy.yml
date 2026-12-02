@@ -29,6 +29,12 @@ jobs:
       - run: npx vite build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # повна адреса сайту для canonical і sitemap.xml (при переїзді на свій домен — змінити тут)
+          SITE_URL: https://alinashevchenko01.github.io/biomotion-site/
+          # код з Google Search Console (Підтвердження → HTML-тег, лише значення content="…")
+          GOOGLE_SITE_VERIFICATION: ''
+          # токен з Cloudflare → Web Analytics → Add a site (статистика відвідувань без cookies)
+          CF_ANALYTICS_TOKEN: ''
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -3,7 +3,7 @@ import { initLayout } from '@/core/layout';
 import { getArticle } from '@/services/article.service';
 import { getArticleQuiz } from '@/services/quiz.service';
 import { listTopics } from '@/services/topic.service';
-import { queryParam } from '@/utils/query-param';
+import { pageId } from '@/utils/query-param';
 import {
   renderArticle,
   renderArticleQuiz,
@@ -14,7 +14,7 @@ initLayout();
 initLightbox(document.querySelector('[data-post-body]') ?? document);
 
 async function start(): Promise<void> {
-  const id = queryParam('id') ?? '';
+  const id = pageId();
   const [article, topics, quiz] = await Promise.all([
     getArticle(id),
     listTopics(),

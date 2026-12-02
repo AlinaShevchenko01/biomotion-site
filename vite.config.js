@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { htmlPartials } from './plugins/html-partials.ts';
 import { imagesToWebp } from './plugins/images-to-webp.ts';
+import { seo } from './plugins/seo.ts';
 
 const src = resolve(import.meta.dirname, 'src');
 
@@ -29,6 +30,15 @@ export default defineConfig({
   plugins: [
     imagesToWebp({ quality: 80, maxWidth: 2400 }),
     htmlPartials({ pagesDir: 'pages', home: 'home' }),
+    // адреса сайту для canonical, sitemap.xml і соцмереж; при переїзді на свій домен — змінити SITE_URL у workflow
+    seo({
+      siteUrl:
+        process.env.SITE_URL ??
+        'https://alinashevchenko01.github.io/biomotion-site/',
+      // заповнюються в .github/workflows/deploy.yml, коли будуть коди
+      googleVerification: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+      cfAnalyticsToken: process.env.CF_ANALYTICS_TOKEN || undefined,
+    }),
   ],
   build: {
     outDir: resolve(import.meta.dirname, 'dist'),

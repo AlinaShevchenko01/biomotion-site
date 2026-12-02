@@ -73,7 +73,10 @@ export function htmlPartials(opts: PagesOptions = {}): Plugin {
     if (pathname === '/' || pathname === '/index.html')
       return `/${pagesDir}/${home}/index.html${q}`;
     // також приймаємо старі адреси на кшталт /quizzes.html
-    const m = pathname.match(/^\/([\w-]+)(?:\.html|\/?(?:index\.html)?)$/);
+    // і адреси окремих записів: /quiz/skeleton-overview/ → сторінка quiz (id скрипт бере з адреси)
+    const m = pathname.match(
+      /^\/([\w-]+)(?:\.html|\/?(?:index\.html)?|\/[^/.]+\/?)$/,
+    );
     if (m && fs.existsSync(path.join(srcRoot, pagesDir, m[1], 'index.html'))) {
       return `/${pagesDir}/${m[1]}/index.html${q}`;
     }

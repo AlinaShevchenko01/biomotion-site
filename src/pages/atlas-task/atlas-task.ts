@@ -1,14 +1,14 @@
 import { initLayout } from '@/core/layout';
 import { getAtlas } from '@/services/atlas.service';
-import { queryParam } from '@/utils/query-param';
+import { pageId, setItemTitle } from '@/utils/query-param';
 import { runAtlas, showAtlasError } from './sections/player/player';
 
 initLayout();
 
 async function start(): Promise<void> {
-  const atlas = await getAtlas(queryParam('id') ?? '');
+  const atlas = await getAtlas(pageId());
   if (!atlas) return showAtlasError();
-  document.title = `${atlas.title} — атлас BioMotion`;
+  setItemTitle(`${atlas.title} — атлас BioMotion`);
   runAtlas(atlas);
 }
 

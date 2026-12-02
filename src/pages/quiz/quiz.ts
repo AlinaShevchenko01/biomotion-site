@@ -1,7 +1,7 @@
 import { initLayout } from '@/core/layout';
 import { getQuiz } from '@/services/quiz.service';
 import { progress } from '@/services/progress.service';
-import { queryParam } from '@/utils/query-param';
+import { pageId } from '@/utils/query-param';
 import { qs } from '@/utils/qs';
 import { runQuiz } from './sections/player/player';
 import { showResult } from './sections/result/result';
@@ -9,7 +9,7 @@ import { showResult } from './sections/result/result';
 initLayout();
 
 async function start(): Promise<void> {
-  const quiz = await getQuiz(queryParam('id') ?? '');
+  const quiz = await getQuiz(pageId());
   const player = qs('#player')!;
   const result = qs('#result')!;
 

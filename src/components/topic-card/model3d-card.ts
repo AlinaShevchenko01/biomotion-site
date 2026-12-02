@@ -11,7 +11,7 @@ import { cardCover } from './card-cover';
 
 /** Адреса сторінки 3D-моделі */
 export const model3dUrl = (id: string) =>
-  pageUrl(`/model-3d/?id=${encodeURIComponent(id)}`);
+  pageUrl(`/model-3d/${encodeURIComponent(id)}/`);
 
 /** Картка 3D-моделі: скільки структур і завдань, останній результат «Знайди м'яз». */
 export function renderModel3dCard(

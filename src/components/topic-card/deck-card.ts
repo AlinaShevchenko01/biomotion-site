@@ -11,7 +11,7 @@ import { pluralUk } from '@/utils/plural-uk';
 
 /** Адреса сторінки колоди */
 export const deckUrl = (id: string) =>
-  pageUrl(`/deck/?id=${encodeURIComponent(id)}`);
+  pageUrl(`/deck/${encodeURIComponent(id)}/`);
 
 const pct = (n: number, total: number) =>
   `${total ? Math.round((n / total) * 100) : 0}%`;

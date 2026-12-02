@@ -20,7 +20,7 @@ export function renderQuizCard(
   card.dataset.level = meta.level;
   card.dataset.quizId = meta.id;
 
-  const href = pageUrl(`/quiz/?id=${encodeURIComponent(meta.id)}`);
+  const href = pageUrl(`/quiz/${encodeURIComponent(meta.id)}/`);
   const percent = result
     ? Math.round((result.correct / result.total) * 100)
     : null;

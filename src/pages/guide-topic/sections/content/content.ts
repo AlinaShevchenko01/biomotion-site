@@ -18,6 +18,7 @@ import { formatDateUk } from '@/utils/format-date-uk';
 import { pageUrl } from '@/utils/url';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs, qsa } from '@/utils/qs';
+import { setItemTitle } from '@/utils/query-param';
 
 type H2 = Extract<ArticleBlock, { type: 'h2' }>;
 const isH2 = (b: ArticleBlock): b is H2 => b.type === 'h2';
@@ -140,7 +141,7 @@ export function renderGuideTopic(g: GuideTopic, topic?: Topic): void {
   const set = (attr: string, html: string) =>
     (qs(`[data-post-${attr}]`, root)!.innerHTML = html);
 
-  document.title = `${g.title} — Довідник BioMotion`;
+  setItemTitle(`${g.title} — Довідник BioMotion`);
   qs('meta[name="description"]')?.setAttribute('content', g.description);
 
   set('crumb', escapeHtml(g.title));
@@ -197,7 +198,7 @@ export function renderGuideQuiz(quiz: QuizMeta): void {
   qs('[data-post-check-meta]', box)!.textContent =
     `${quiz.questionCount} ${pluralUk(quiz.questionCount, ['питання', 'питання', 'питань'])} · ~${quiz.minutes} хв. Пояснення після кожної відповіді. Тест також є в розділі «Тести».`;
   qs<HTMLAnchorElement>('[data-post-check-link]', box)!.href = pageUrl(
-    `/quiz/?id=${encodeURIComponent(quiz.id)}`,
+    `/quiz/${encodeURIComponent(quiz.id)}/`,
   );
   box.hidden = false;
 }

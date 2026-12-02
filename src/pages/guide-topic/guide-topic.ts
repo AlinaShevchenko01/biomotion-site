@@ -3,7 +3,7 @@ import { initLayout } from '@/core/layout';
 import { getGuideTopic } from '@/services/guide.service';
 import { getQuiz } from '@/services/quiz.service';
 import { listTopics } from '@/services/topic.service';
-import { queryParam } from '@/utils/query-param';
+import { pageId } from '@/utils/query-param';
 import {
   renderGuideQuiz,
   renderGuideTopic,
@@ -14,7 +14,7 @@ initLayout();
 initLightbox(document.querySelector('[data-post-body]') ?? document);
 
 async function start(): Promise<void> {
-  const id = queryParam('id') ?? '';
+  const id = pageId();
   const [guide, topics] = await Promise.all([getGuideTopic(id), listTopics()]);
   if (!guide) return showGuideError();
   renderGuideTopic(

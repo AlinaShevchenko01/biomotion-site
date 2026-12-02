@@ -11,7 +11,7 @@ import { cardCover } from './card-cover';
 
 /** Адреса сторінки атласу */
 export const atlasUrl = (id: string) =>
-  pageUrl(`/atlas-task/?id=${encodeURIComponent(id)}`);
+  pageUrl(`/atlas-task/${encodeURIComponent(id)}/`);
 
 /** Картка атласу для переліку: скільки структур знайти і останній результат. */
 export function renderAtlasCard(

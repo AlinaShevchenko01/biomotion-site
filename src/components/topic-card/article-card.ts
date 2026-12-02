@@ -19,7 +19,7 @@ export function renderArticleCard(
   card.dataset.topic = meta.topicId;
   card.dataset.icon = meta.icon.kind;
 
-  const href = pageUrl(`/article/?id=${encodeURIComponent(meta.id)}`);
+  const href = pageUrl(`/article/${encodeURIComponent(meta.id)}/`);
   card.innerHTML = `
     <div class="qcard-top">
       ${cardCover(meta)}

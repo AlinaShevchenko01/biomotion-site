@@ -2,6 +2,7 @@ import type { Quiz } from '@/services/content.types';
 import { qs, qsa } from '@/utils/qs';
 import { pluralUk } from '@/utils/plural-uk';
 import { preloadImage } from '@/utils/preload-image';
+import { setItemTitle } from '@/utils/query-param';
 
 /** Відповідь користувача: номер обраного варіанта для кожного питання */
 export type Answers = number[];
@@ -41,7 +42,7 @@ export function runQuiz(
   let correct = 0;
 
   qsa('[data-quiz-title]').forEach((t) => (t.textContent = quiz.title));
-  document.title = `${quiz.title} — BioMotion`;
+  setItemTitle(`${quiz.title} — BioMotion`);
   el.dots.innerHTML = quiz.questions.map(() => '<li></li>').join('');
   const dots = qsa('li', el.dots);
 

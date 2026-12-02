@@ -5,7 +5,7 @@ import { pluralUk } from '@/utils/plural-uk';
 import { qs } from '@/utils/qs';
 
 const taskUrl = (id: string) =>
-  pageUrl(`/atlas-task/?id=${encodeURIComponent(id)}`);
+  pageUrl(`/atlas-task/${encodeURIComponent(id)}/`);
 
 /** «Мій прогрес» в атласі: скільки структур знайдено, скільки вправ пройдено і що варто повторити — з реальних даних */
 export async function initAtlasStats(): Promise<void> {
