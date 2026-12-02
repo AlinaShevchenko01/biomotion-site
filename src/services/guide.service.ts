@@ -28,6 +28,19 @@ const resolveBlock = async (b: ArticleBlock): Promise<ArticleBlock> =>
     ? { ...b, image: (await fileUrl('guide-images', b.image)) ?? '' }
     : b;
 
+/**
+ * Схеми однієї теми (спереду, ззаду…) мають бути одного розміру й масштабу — інакше картки різної висоти
+ * і тіло на видах різного зросту. Готуйте їх скриптом scripts/normalize-views.mjs.
+ */
+function warnUnevenViews(row: GuideTopicRow): void {
+  const sizes = new Set(row.views.map((v) => `${v.width}×${v.height}`));
+  if (import.meta.env.DEV && sizes.size > 1)
+    console.warn(
+      `[довідник] Схеми теми «${row.id}» різного розміру (${[...sizes].join(', ')}). ` +
+        'Пропустіть їх через scripts/normalize-views.mjs.',
+    );
+}
+
 export async function listGuideTopics(): Promise<GuideTopicMeta[]> {
   const [topics, structures] = await Promise.all([
     select('guide_topics'),
@@ -47,6 +60,7 @@ export async function getGuideTopic(id: string): Promise<GuideTopic | null> {
     select('guide_sources', { guide_id: id }),
   ]);
   if (!row) return null;
+  warnUnevenViews(row);
   const sorted = [...structures].sort((a, b) => a.position - b.position);
   return {
     ...toMeta(row, sorted.length),

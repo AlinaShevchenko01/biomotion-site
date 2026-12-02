@@ -35,7 +35,7 @@ function viewHtml(v: GuideView, structures: GuideStructure[]): string {
     .filter((s) => s.marks[v.id])
     .map((s) => {
       const [x, y] = s.marks[v.id];
-      return `<button type="button" class="gd-pin" data-n="${s.n}" style="left:${x}%;top:${y}%"
+      return `<button type="button" class="gd-pin${x >= 50 ? ' gd-pin--tip-left' : ''}" data-n="${s.n}" style="left:${x}%;top:${y}%"
         aria-label="${s.n}. ${escapeHtml(s.nameUk)}"><span>${s.n}</span><em class="gd-pin-tip" aria-hidden="true">${escapeHtml(s.nameUk)}</em></button>`;
     })
     .join('');

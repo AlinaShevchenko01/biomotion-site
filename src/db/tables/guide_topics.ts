@@ -84,8 +84,8 @@ export const rows: GuideTopicRow[] = [
         title: 'Вид спереду',
         image: 'skeleton-front.webp',
         alt: 'Скелет людини спереду, без підписів, з номерами кісток',
-        width: 800,
-        height: 1624,
+        width: 725,
+        height: 1600,
         credit: LADYOFHATS,
         source:
           'https://commons.wikimedia.org/wiki/File:Human_skeleton_front_no-text_no-color.svg',
@@ -95,8 +95,8 @@ export const rows: GuideTopicRow[] = [
         title: 'Вид ззаду',
         image: 'skeleton-back.webp',
         alt: 'Скелет людини ззаду, без підписів, з номерами кісток',
-        width: 700,
-        height: 1645,
+        width: 725,
+        height: 1600,
         credit: LADYOFHATS,
         source:
           'https://commons.wikimedia.org/wiki/File:Human_skeleton_back_no-text_no-color.svg',

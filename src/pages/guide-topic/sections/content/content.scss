@@ -135,27 +135,35 @@
   opacity: 0.35;
 }
 
-// Підпис біля вибраного номера
+// Підпис біля вибраного номера — збоку від нього, у бік середини схеми:
+// номери частіше стоять один над одним (кисть, стопа), тож збоку підпис їх не закриває
 .gd-pin-tip {
   position: absolute;
-  left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%) scale(calc(1 / 1.35));
-  transform-origin: bottom center;
+  z-index: 4;
+  top: 50%;
+  left: calc(100% + 6px);
+  transform: translateY(-50%) scale(calc(1 / 1.35));
+  transform-origin: left center;
   padding: 5px 9px;
   border-radius: 8px;
-  background: var(--navy);
+  background: #0b1f44;
   color: #fff;
   font-size: 13px;
   font-style: normal;
   font-weight: 600;
   white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(11, 31, 68, 0.3);
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s;
+  visibility: hidden;
+}
+// номер у правій половині схеми — підпис ліворуч від нього
+.gd-pin--tip-left .gd-pin-tip {
+  left: auto;
+  right: calc(100% + 6px);
+  transform-origin: right center;
 }
 .gd-pin.is-active .gd-pin-tip {
-  opacity: 1;
+  visibility: visible;
 }
 // У режимі самоперевірки підпис з’являється лише для відкритої назви
 .gd.is-hidden-names .gd-pin-tip {

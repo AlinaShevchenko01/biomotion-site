@@ -39,7 +39,7 @@ export const rows: GuideStructureRow[] = [
     'Cranium',
     'Skull',
     'Утворений 22 кістками; захищає головний мозок [1].',
-    { front: [44, 4.5], back: [50, 5] },
+    { front: [40.5, 5.3], back: [49.4, 6.7] },
   ),
   S(
     2,
@@ -49,7 +49,7 @@ export const rows: GuideStructureRow[] = [
     'Mandibula',
     'Mandible',
     'Одна з 22 кісток черепа і єдина рухома [2].',
-    { front: [45.5, 12.8] },
+    { front: [42.1, 13.5] },
   ),
   S(
     3,
@@ -59,7 +59,7 @@ export const rows: GuideStructureRow[] = [
     'Columna vertebralis',
     'Vertebral column',
     '24 хребці: 7 шийних, 12 грудних, 5 поперекових, а також крижова кістка і куприк [3].',
-    { front: [45, 37], back: [49, 24] },
+    { front: [41.6, 37.3], back: [48.5, 25.2] },
   ),
   S(
     4,
@@ -69,7 +69,7 @@ export const rows: GuideStructureRow[] = [
     'Sternum',
     'Sternum',
     'Плоска кістка спереду грудної клітки: рукоятка, тіло і мечоподібний відросток [4].',
-    { front: [46, 25] },
+    { front: [42.7, 25.5] },
   ),
   S(
     5,
@@ -79,7 +79,7 @@ export const rows: GuideStructureRow[] = [
     'Costae',
     'Ribs',
     '12 пар. Пари 1–7 — справжні ребра, 8–12 — несправжні, з них 11–12 — коливні [4].',
-    { front: [33, 30], back: [35, 30] },
+    { front: [28.8, 30.4], back: [35.7, 31.0] },
   ),
   S(
     6,
@@ -89,7 +89,7 @@ export const rows: GuideStructureRow[] = [
     'Os sacrum',
     'Sacrum',
     'Утворена зрощенням п’яти крижових хребців; входить і до хребта, і до таза [3, 7].',
-    { front: [45.5, 45], back: [49.5, 43.5] },
+    { front: [42.1, 45.1], back: [48.9, 44.1] },
   ),
   S(
     7,
@@ -99,7 +99,7 @@ export const rows: GuideStructureRow[] = [
     'Os coccygis',
     'Coccyx',
     'Нижній кінець хребтового стовпа, під крижовою кісткою [3].',
-    { back: [49.5, 46.5] },
+    { back: [48.9, 47.0] },
   ),
 
   S(
@@ -110,7 +110,7 @@ export const rows: GuideStructureRow[] = [
     'Clavicula',
     'Clavicle',
     'Разом з лопаткою утворює плечовий пояс, що з’єднує руку з тулубом [5].',
-    { front: [35, 19.6] },
+    { front: [30.9, 20.1] },
   ),
   S(
     9,
@@ -120,7 +120,7 @@ export const rows: GuideStructureRow[] = [
     'Scapula',
     'Scapula',
     'Друга кістка плечового пояса; лежить на задній поверхні грудної клітки [5].',
-    { back: [31, 22] },
+    { back: [32.0, 23.2] },
   ),
   S(
     10,
@@ -130,7 +130,7 @@ export const rows: GuideStructureRow[] = [
     'Humerus',
     'Humerus',
     'Єдина кістка плеча [6].',
-    { front: [21, 30], back: [79, 28] },
+    { front: [15.9, 30.4], back: [75.9, 29.0] },
   ),
   S(
     11,
@@ -140,7 +140,7 @@ export const rows: GuideStructureRow[] = [
     'Radius',
     'Radius',
     'Кістка передпліччя з боку великого пальця (латерально) [6].',
-    { back: [84, 44] },
+    { back: [80.5, 44.6] },
   ),
   S(
     12,
@@ -150,7 +150,7 @@ export const rows: GuideStructureRow[] = [
     'Ulna',
     'Ulna',
     'Кістка передпліччя з боку мізинця (медіально) [6].',
-    { back: [79, 44] },
+    { back: [75.9, 44.6] },
   ),
   S(
     13,
@@ -160,7 +160,7 @@ export const rows: GuideStructureRow[] = [
     'Ossa carpi',
     'Carpal bones',
     '8 кісток у два ряди по чотири [6].',
-    { front: [15.5, 51.8], back: [82, 51.5] },
+    { front: [10.1, 51.8], back: [78.6, 51.9] },
   ),
   S(
     14,
@@ -170,7 +170,7 @@ export const rows: GuideStructureRow[] = [
     'Ossa metacarpi',
     'Metacarpal bones',
     '5 кісток долоні [6].',
-    { front: [15, 54.5], back: [83, 54] },
+    { front: [9.5, 54.5], back: [79.5, 54.3] },
   ),
   S(
     15,
@@ -180,7 +180,7 @@ export const rows: GuideStructureRow[] = [
     'Phalanges digitorum manus',
     'Phalanges of the hand',
     '14 кісток пальців. Разом у кожній руці від плеча до пальців — 30 кісток [6].',
-    { front: [14, 58.5], back: [84, 58] },
+    { front: [8.5, 58.4], back: [80.5, 58.2] },
   ),
 
   S(
@@ -191,7 +191,7 @@ export const rows: GuideStructureRow[] = [
     'Os coxae',
     'Hip bone',
     'Утворюється зрощенням клубової, сідничної і лобкової кісток у пізньому підлітковому віці [7].',
-    { front: [33, 42.5], back: [33, 43] },
+    { front: [28.8, 42.7], back: [33.9, 43.6] },
   ),
   S(
     17,
@@ -201,7 +201,7 @@ export const rows: GuideStructureRow[] = [
     'Femur',
     'Femur',
     'Найдовша і найміцніша кістка тіла, близько чверті зросту людини [8].',
-    { front: [36.5, 60], back: [35, 60] },
+    { front: [32.5, 59.9], back: [35.7, 60.2] },
   ),
   S(
     18,
@@ -211,7 +211,7 @@ export const rows: GuideStructureRow[] = [
     'Patella',
     'Patella',
     'Найбільша сесамоподібна кістка тіла [8].',
-    { front: [40, 71.5] },
+    { front: [36.3, 71.2] },
   ),
   S(
     19,
@@ -221,7 +221,7 @@ export const rows: GuideStructureRow[] = [
     'Tibia',
     'Tibia',
     'Більша, присередня кістка гомілки; несе вагу тіла і є другою за довжиною після стегнової [8].',
-    { front: [40.5, 82], back: [42, 82] },
+    { front: [36.8, 81.5], back: [42.1, 81.6] },
   ),
   S(
     20,
@@ -231,7 +231,7 @@ export const rows: GuideStructureRow[] = [
     'Fibula',
     'Fibula',
     'Тонка кістка з латерального боку гомілки; вагу тіла не несе [8].',
-    { front: [35.5, 82], back: [37, 82] },
+    { front: [31.4, 81.5], back: [37.5, 81.6] },
   ),
   S(
     21,
@@ -241,7 +241,7 @@ export const rows: GuideStructureRow[] = [
     'Ossa tarsi',
     'Tarsal bones',
     '7 кісток задньої частини стопи; найбільша з них — п’яткова [8].',
-    { front: [40, 93.5], back: [43, 96.5] },
+    { front: [36.3, 92.9], back: [43.0, 95.7] },
   ),
   S(
     22,
@@ -251,7 +251,7 @@ export const rows: GuideStructureRow[] = [
     'Ossa metatarsi',
     'Metatarsal bones',
     '5 кісток середньої частини стопи [8].',
-    { front: [37, 96] },
+    { front: [33.1, 95.3] },
   ),
   S(
     23,
@@ -261,6 +261,6 @@ export const rows: GuideStructureRow[] = [
     'Phalanges digitorum pedis',
     'Phalanges of the foot',
     '14 кісток пальців. Разом у кожній нозі від стегна до пальців — 30 кісток [8].',
-    { front: [33.5, 97.6] },
+    { front: [29.3, 96.9] },
   ),
 ];
