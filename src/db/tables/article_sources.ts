@@ -191,4 +191,121 @@ export const rows: ArticleSourceRow[] = [
     url: 'https://doi.org/10.1519/JSC.0b013e31823a3e2d',
     pubmed: 'https://pubmed.ncbi.nlm.nih.gov/22002517/',
   },
+  {
+    id: 'at-1',
+    article_id: 'anatomy-trains',
+    position: 1,
+    kind: 'systematic-review',
+    citation:
+      'Wilke J., Krause F., Vogt L., Banzer W. What Is Evidence-Based About Myofascial Chains: A Systematic Review. Archives of Physical Medicine and Rehabilitation. 2016; 97: 454–461.',
+    url: 'https://doi.org/10.1016/j.apmr.2015.07.023',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/26281953/',
+  },
+  {
+    id: 'at-2',
+    article_id: 'anatomy-trains',
+    position: 2,
+    kind: 'systematic-review',
+    citation:
+      'Krause F., Wilke J., Vogt L., Banzer W. Intermuscular force transmission along myofascial chains: a systematic review. Journal of Anatomy. 2016; 228 (6): 910–918.',
+    url: 'https://doi.org/10.1111/joa.12464',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/27001027/',
+  },
+  {
+    id: 'at-3',
+    article_id: 'anatomy-trains',
+    position: 3,
+    kind: 'systematic-review',
+    citation:
+      'Wilke J., Krause F. Myofascial chains of the upper limb: A systematic review of anatomical studies. Clinical Anatomy. 2019; 32 (7): 934–940.',
+    url: 'https://doi.org/10.1002/ca.23424',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/31226229/',
+  },
+  {
+    id: 'at-4',
+    article_id: 'anatomy-trains',
+    position: 4,
+    kind: 'review',
+    citation:
+      'Wilke J., Schleip R., Yucesoy C. A., Banzer W. Not merely a protective packing organ? A review of fascia and its force transmission capacity. Journal of Applied Physiology. 2018.',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/29122963/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/29122963/',
+  },
+  {
+    id: 'at-5',
+    article_id: 'anatomy-trains',
+    position: 5,
+    kind: 'study',
+    citation:
+      'Wilke J., Debelle H., Tenberg S., Dilley A., Maganaris C. Ankle Motion Is Associated With Soft Tissue Displacement in the Dorsal Thigh: An in vivo Investigation Suggesting Myofascial Force Transmission Across the Knee Joint. Frontiers in Physiology. 2020; 11: 180.',
+    url: 'https://doi.org/10.3389/fphys.2020.00180',
+  },
+  {
+    id: 'at-6',
+    article_id: 'anatomy-trains',
+    position: 6,
+    kind: 'study',
+    citation:
+      'Wilke J., Vogt L., Niederer D., Banzer W. Is remote stretching based on myofascial chains as effective as local exercise? A randomised-controlled trial. Journal of Sports Sciences. 2017; 35 (20): 2021–2027.',
+    url: 'https://doi.org/10.1080/02640414.2016.1251606',
+  },
+  {
+    id: 'at-7',
+    article_id: 'anatomy-trains',
+    position: 7,
+    kind: 'meta-analysis',
+    citation:
+      'Behm D. G., Alizadeh S., Anvar S. H. et al. Non-local Acute Passive Stretching Effects on Range of Motion in Healthy Adults: A Systematic Review with Meta-analysis. Sports Medicine. 2021; 51: 945–959.',
+    url: 'https://doi.org/10.1007/s40279-020-01422-5',
+  },
+  {
+    id: 'at-8',
+    article_id: 'anatomy-trains',
+    position: 8,
+    kind: 'study',
+    citation:
+      'Schleip R., Gabbiani G., Wilke J. et al. Fascia Is Able to Actively Contract and May Thereby Influence Musculoskeletal Dynamics: A Histochemical and Mechanographic Investigation. Frontiers in Physiology. 2019; 10: 336.',
+    url: 'https://doi.org/10.3389/fphys.2019.00336',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/31001134/',
+  },
+  {
+    id: 'at-9',
+    article_id: 'anatomy-trains',
+    position: 9,
+    kind: 'review',
+    citation:
+      'Kalichman L. Myofascial continuity: Review of anatomical and functional evidence. Journal of Bodywork and Movement Therapies. 2025; 45: 569–575.',
+    url: 'https://doi.org/10.1016/j.jbmt.2025.09.020',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/41316622/',
+  },
+  {
+    id: 'at-10',
+    article_id: 'anatomy-trains',
+    position: 10,
+    kind: 'meta-analysis',
+    citation:
+      'Wiewelhove T., Döweling A., Schneider C. et al. A Meta-Analysis of the Effects of Foam Rolling on Performance and Recovery. Frontiers in Physiology. 2019; 10: 376.',
+    url: 'https://doi.org/10.3389/fphys.2019.00376',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/31024339/',
+  },
+  {
+    id: 'at-11',
+    article_id: 'anatomy-trains',
+    position: 11,
+    kind: 'meta-analysis',
+    citation:
+      'Konrad A., Nakamura M., Tilp M. et al. Foam Rolling Training Effects on Range of Motion: A Systematic Review and Meta-Analysis. Sports Medicine. 2022.',
+    url: 'https://doi.org/10.1007/s40279-022-01699-8',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/35616852/',
+  },
+  {
+    id: 'at-12',
+    article_id: 'anatomy-trains',
+    position: 12,
+    kind: 'study',
+    citation:
+      'Chaudhry H., Schleip R., Ji Z. et al. Three-dimensional mathematical model for deformation of human fasciae in manual therapy. Journal of the American Osteopathic Association. 2008; 108 (8): 379–390.',
+    url: 'https://doi.org/10.7556/jaoa.2008.108.8.379',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/18723456/',
+  },
 ];
