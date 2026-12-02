@@ -441,4 +441,201 @@ export const rows: QuestionRow[] = [
     explanation:
       'У метааналізі ефект на гіпертрофію: лише силові — 1,23, силові з кардіо — 0,85. Що частіше й довше кардіо, то сильніший вплив.',
   },
+  {
+    id: 'sko-01',
+    quiz_id: 'skeleton-overview',
+    position: 1,
+    text: 'Яка кістка обведена червоним?',
+    image: 'skeleton-q-femur.webp',
+    image_alt:
+      'Скелет спереду від таза до колін, одну довгу кістку обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Плечова', 'Великогомілкова', 'Стегнова', 'Тазова'],
+    correct_index: 2,
+    explanation:
+      'Це стегнова кістка (femur) — єдина кістка стегна, найдовша і найміцніша кістка тіла.',
+  },
+  {
+    id: 'sko-02',
+    quiz_id: 'skeleton-overview',
+    position: 2,
+    text: 'Яка кістка обведена червоним?',
+    image: 'skeleton-q-humerus.webp',
+    image_alt: 'Скелет тулуба і руки спереду, кістку плеча обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Плечова', 'Ліктьова', 'Ключиця', 'Променева'],
+    correct_index: 0,
+    explanation:
+      'Це плечова кістка (humerus) — єдина кістка плеча. Нижче, у передпліччі, лежать ліктьова і променева.',
+  },
+  {
+    id: 'sko-03',
+    quiz_id: 'skeleton-overview',
+    position: 3,
+    text: 'Як називається обведена кістка спереду грудної клітки?',
+    image: 'skeleton-q-sternum.webp',
+    image_alt:
+      'Грудна клітка спереду, плоску кістку посередині обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Ключиця', 'Груднина', 'Лопатка', 'Хребець'],
+    correct_index: 1,
+    explanation:
+      'Груднина (sternum) — плоска кістка спереду грудної клітки, до неї хрящами кріпляться ребра.',
+  },
+  {
+    id: 'sko-04',
+    quiz_id: 'skeleton-overview',
+    position: 4,
+    text: 'Яка кістка обведена червоним?',
+    image: 'skeleton-q-clavicle.webp',
+    image_alt:
+      'Верхня частина скелета спереду, кістку між грудниною і плечем обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Перше ребро', 'Лопатка', 'Ключиця', 'Плечова'],
+    correct_index: 2,
+    explanation:
+      'Ключиця (clavicula) разом з лопаткою утворює плечовий пояс, що з’єднує руку з тулубом.',
+  },
+  {
+    id: 'sko-05',
+    quiz_id: 'skeleton-overview',
+    position: 5,
+    text: 'Яка кістка обведена червоним?',
+    image: 'skeleton-q-scapula.webp',
+    image_alt: 'Скелет тулуба ззаду, пласку трикутну кістку обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Тазова', 'Ключиця', 'Ребро', 'Лопатка'],
+    correct_index: 3,
+    explanation:
+      'Лопатка (scapula) лежить на задній поверхні грудної клітки і разом з ключицею утворює плечовий пояс.',
+  },
+  {
+    id: 'sko-06',
+    quiz_id: 'skeleton-overview',
+    position: 6,
+    text: 'Яка кістка гомілки обведена червоним?',
+    image: 'skeleton-q-tibia.webp',
+    image_alt: 'Гомілки спереду, більшу присередню кістку обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Малогомілкова', 'Великогомілкова', 'Стегнова', 'Наколінок'],
+    correct_index: 1,
+    explanation:
+      'Великогомілкова кістка (tibia) — більша, присередня кістка гомілки, саме вона несе вагу тіла.',
+  },
+  {
+    id: 'sko-07',
+    quiz_id: 'skeleton-overview',
+    position: 7,
+    text: 'Скелет ззаду. Яка кістка передпліччя обведена червоним?',
+    image: 'skeleton-q-radius.webp',
+    image_alt:
+      'Права рука ззаду, кістку передпліччя з боку великого пальця обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Ліктьова', 'Плечова', 'Променева', 'Малогомілкова'],
+    correct_index: 2,
+    explanation:
+      'Променева кістка (radius) лежить з боку великого пальця, ліктьова — з боку мізинця.',
+  },
+  {
+    id: 'sko-08',
+    quiz_id: 'skeleton-overview',
+    position: 8,
+    text: 'Скелет ззаду. Яка кістка обведена червоним?',
+    image: 'skeleton-q-hip.webp',
+    image_alt: 'Таз ззаду, широку кістку збоку обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Тазова', 'Крижова', 'Стегнова', 'Лопатка'],
+    correct_index: 0,
+    explanation:
+      'Тазова кістка (os coxae) утворюється зрощенням клубової, сідничної і лобкової кісток.',
+  },
+  {
+    id: 'sko-09',
+    quiz_id: 'skeleton-overview',
+    position: 9,
+    text: 'Скелет ззаду. Яка кістка обведена червоним?',
+    image: 'skeleton-q-sacrum.webp',
+    image_alt:
+      'Таз ззаду, трикутну кістку між тазовими кістками обведено червоним',
+    image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
+    options: ['Куприк', 'Поперековий хребець', 'Тазова', 'Крижова'],
+    correct_index: 3,
+    explanation:
+      'Крижова кістка (os sacrum) утворена зрощенням п’яти крижових хребців і входить і до хребта, і до таза.',
+  },
+  {
+    id: 'sko-10',
+    quiz_id: 'skeleton-overview',
+    position: 10,
+    text: 'Скільки кісток зазвичай налічують у скелеті дорослої людини?',
+    options: ['106', '206', '306', '126'],
+    correct_index: 1,
+    explanation:
+      'У підручниках найчастіше наводять 206. У дітей кісток більше, бо частина з них згодом зростається.',
+  },
+  {
+    id: 'sko-11',
+    quiz_id: 'skeleton-overview',
+    position: 11,
+    text: 'Що належить до осьового скелета?',
+    options: ['Лопатка', 'Стегнова кістка', 'Хребтовий стовп', 'Ключиця'],
+    correct_index: 2,
+    explanation:
+      'Осьовий скелет — череп, хребтовий стовп і грудна клітка. Лопатка, ключиця і кістки кінцівок — додатковий скелет.',
+  },
+  {
+    id: 'sko-12',
+    quiz_id: 'skeleton-overview',
+    position: 12,
+    text: 'Скільки пар ребер у людини?',
+    options: ['10', '11', '12', '14'],
+    correct_index: 2,
+    explanation:
+      '12 пар. Пари 1–7 — справжні ребра, 8–12 — несправжні, з них 11–12 — коливні.',
+  },
+  {
+    id: 'sko-13',
+    quiz_id: 'skeleton-overview',
+    position: 13,
+    text: 'Скільки шийних хребців?',
+    options: ['5', '7', '12', '24'],
+    correct_index: 1,
+    explanation:
+      '7 шийних, 12 грудних і 5 поперекових — разом 24 хребці, плюс крижова кістка і куприк.',
+  },
+  {
+    id: 'sko-14',
+    quiz_id: 'skeleton-overview',
+    position: 14,
+    text: 'Яка єдина рухома кістка черепа?',
+    options: [
+      'Нижня щелепа',
+      'Лобова кістка',
+      'Потилична кістка',
+      'Під’язикова кістка',
+    ],
+    correct_index: 0,
+    explanation:
+      'Нижня щелепа (mandibula) — одна з 22 кісток черепа і єдина рухома.',
+  },
+  {
+    id: 'sko-15',
+    quiz_id: 'skeleton-overview',
+    position: 15,
+    text: 'Як латиною називається ліктьова кістка?',
+    options: ['Radius', 'Humerus', 'Ulna', 'Fibula'],
+    correct_index: 2,
+    explanation:
+      'Ulna — ліктьова, radius — променева, humerus — плечова, fibula — малогомілкова.',
+  },
+  {
+    id: 'sko-16',
+    quiz_id: 'skeleton-overview',
+    position: 16,
+    text: 'Яка кістка гомілки не несе вагу тіла?',
+    options: ['Великогомілкова', 'Малогомілкова', 'Стегнова', 'П’яткова'],
+    correct_index: 1,
+    explanation:
+      'Малогомілкова кістка (fibula) — тонка, лежить з латерального боку гомілки і вагу тіла не несе.',
+  },
 ];

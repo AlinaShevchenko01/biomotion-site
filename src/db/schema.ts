@@ -45,6 +45,8 @@ interface CatalogRow {
 export interface QuizRow extends CatalogRow {
   /** Стаття, до якої цей тест: після неї з'являється кнопка «Перевір себе» */
   article_id?: string;
+  /** Тема довідника, до якої цей тест: на результатах — кнопка «← До довідника» */
+  guide_id?: string;
 }
 export type DeckRow = CatalogRow;
 
@@ -85,7 +87,9 @@ export type SourceKind =
   | 'meta-analysis'
   | 'study'
   /** Позиція професійної асоціації (напр. ACSM), заснована на огляді досліджень */
-  | 'guideline';
+  | 'guideline'
+  /** Відкритий рецензований підручник (OpenStax) */
+  | 'textbook';
 
 export interface ArticleSourceRow {
   id: string;
@@ -218,6 +222,72 @@ export interface Structure3dRow {
   source_id: string;
 }
 
+/* ---------- Довідник ---------- */
+
+/** Вид на схемі теми довідника (напр. спереду / ззаду): картинка без підписів, номери ставляться поверх */
+export interface GuideView {
+  id: string;
+  title: string;
+  /** Файл у сховищі guide-images */
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Автор і ліцензія */
+  credit: string;
+  /** Сторінка оригіналу */
+  source: string;
+}
+
+/**
+ * Тема довідника (теорія): каталог тем → сторінка теми.
+ * Сторінка: вступ → схеми з номерами (views) → перелік структур за групами → текст → «Перевір себе» → джерела.
+ */
+export interface GuideTopicRow extends CatalogRow {
+  lead: string;
+  /** Текст перед схемами (блоки як у статті; посилання на джерела [1]) */
+  intro: ArticleBlock[];
+  views: GuideView[];
+  /** Текст після переліку структур */
+  body: ArticleBlock[];
+  /** Тест до теми */
+  quiz_id?: string;
+  reviewed_at?: string;
+}
+
+/**
+ * Структура теми довідника (кістка, група кісток; пізніше — м'яз, суглоб).
+ * marks — де ставити номер на кожному виді: { <id виду>: [x, y] у відсотках від ширини й висоти картинки }.
+ * Заготовки на майбутнє: page_id — окрема сторінка структури, model3d_id + structure3d_id — кнопка «Знайди в 3D».
+ */
+export interface GuideStructureRow {
+  id: string;
+  guide_id: string;
+  position: number;
+  /** Група в переліку: «Осьовий скелет», «Верхня кінцівка»… */
+  group: string;
+  name_uk: string;
+  name_la: string;
+  name_en: string;
+  /** Коротко: скільки кісток, де лежить (можна [1] — посилання на джерело) */
+  note: string;
+  marks: Record<string, [number, number]>;
+  page_id?: string;
+  model3d_id?: string;
+  structure3d_id?: string;
+}
+
+export interface GuideSourceRow {
+  id: string;
+  guide_id: string;
+  /** Номер у тексті: [1], [2]… */
+  position: number;
+  kind: SourceKind;
+  citation: string;
+  url: string;
+  pubmed?: string;
+}
+
 export interface Tables {
   topics: TopicRow;
   quizzes: QuizRow;
@@ -231,6 +301,9 @@ export interface Tables {
   models3d: Model3dRow;
   structures3d: Structure3dRow;
   anatomy_sources: AnatomySourceRow;
+  guide_topics: GuideTopicRow;
+  guide_structures: GuideStructureRow;
+  guide_sources: GuideSourceRow;
 }
 
 export type TableName = keyof Tables;
@@ -239,6 +312,8 @@ export type Bucket =
   | 'card-images'
   | 'article-images'
   | 'atlas-images'
+  /** Схеми довідника (без підписів) */
+  | 'guide-images'
   /** Обкладинки карток у каталогах */
   | 'covers'
   /** 3D-моделі (.glb, стиснені meshopt) */

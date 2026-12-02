@@ -31,6 +31,8 @@ export interface QuizMeta extends CatalogItem {
   minutes: number;
   /** Стаття, до якої цей тест (якщо є) */
   articleId?: string;
+  /** Тема довідника, до якої цей тест (якщо є) */
+  guideId?: string;
 }
 
 export interface QuizQuestion {
@@ -94,6 +96,7 @@ export const SOURCE_KIND_LABELS: Record<SourceKind, string> = {
   'meta-analysis': 'Метааналіз',
   study: 'Дослідження',
   guideline: 'Позиція асоціації',
+  textbook: 'Підручник',
 };
 
 export const LEVEL_LABELS: Record<Level, string> = {
@@ -181,4 +184,35 @@ export interface Model3d extends Model3dMeta {
   source: string;
   structures: Structure3d[];
   tasks: Find3dTask[];
+}
+
+/* ---------- Довідник ---------- */
+export type { GuideView } from '@/db/schema';
+
+export interface GuideTopicMeta extends CatalogItem {
+  structureCount: number;
+  viewCount: number;
+}
+
+export interface GuideStructure {
+  id: string;
+  /** Номер на схемах і в переліку */
+  n: number;
+  group: string;
+  nameUk: string;
+  nameLa: string;
+  nameEn: string;
+  note: string;
+  marks: Record<string, [number, number]>;
+}
+
+export interface GuideTopic extends GuideTopicMeta {
+  lead: string;
+  intro: ArticleBlock[];
+  views: import('@/db/schema').GuideView[];
+  body: ArticleBlock[];
+  structures: GuideStructure[];
+  sources: ArticleSource[];
+  quizId?: string;
+  reviewedAt?: string;
 }

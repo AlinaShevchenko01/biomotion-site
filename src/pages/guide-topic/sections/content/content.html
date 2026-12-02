@@ -1,0 +1,83 @@
+<!-- Тема довідника. Текст, схеми і джерела підставляє content.ts з бази (src/db/tables/guide_*.ts) -->
+<article class="post" data-post aria-busy="true">
+  <header class="post-head">
+    <div class="container post-grid">
+      <div class="post-head-text">
+        <nav class="crumbs" aria-label="Навігація">
+          <a href="/">Головна</a><span>/</span><a href="/guide/">Довідник</a
+          ><span>/</span><span aria-current="page" data-post-crumb></span>
+        </nav>
+        <span class="post-topic" data-post-topic></span>
+        <h1 data-post-title></h1>
+        <p class="post-lead" data-post-lead></p>
+        <ul class="post-meta" data-post-meta></ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="container post-grid">
+    <nav class="post-toc" aria-label="Зміст теми">
+      <span class="post-toc-title">Зміст</span>
+      <ol data-post-toc></ol>
+    </nav>
+
+    <div class="post-main">
+      <div class="post-body" data-post-body></div>
+
+      <!-- Схеми з номерами і перелік структур -->
+      <section class="gd" id="structures" aria-labelledby="structures-title">
+        <div class="gd-head">
+          <h2 id="structures-title">Основні кістки</h2>
+          <label class="gd-quiz-toggle">
+            <input type="checkbox" data-gd-hide />
+            <span>Сховати назви (перевір себе)</span>
+          </label>
+        </div>
+        <p class="gd-hint">
+          Наведіть на назву або номер, щоб побачити кістку на схемі. Номери
+          стоять на одному боці тіла.
+        </p>
+        <div class="gd-views" data-gd-views></div>
+        <div class="gd-legend" data-gd-legend></div>
+      </section>
+
+      <div class="post-body" data-post-after></div>
+
+      <aside
+        class="post-check"
+        data-post-check
+        hidden
+        aria-labelledby="check-title"
+      >
+        <div>
+          <span class="eyebrow">Тест до теми</span>
+          <h2 id="check-title">Перевір себе</h2>
+          <p data-post-check-meta></p>
+        </div>
+        <a
+          class="btn btn--primary btn--lg"
+          data-post-check-link
+          href="/quizzes/"
+          >Пройти тест →</a
+        >
+      </aside>
+
+      <section class="post-sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Джерела</h2>
+        <ol data-post-sources></ol>
+      </section>
+
+      <p class="post-disclaimer">
+        Матеріал має освітню мету і не замінює консультацію лікаря чи
+        індивідуальну програму від фахівця.
+      </p>
+      <a class="btn btn--outline" href="/guide/">← Усі теми довідника</a>
+    </div>
+  </div>
+</article>
+
+<section class="container post-error" data-post-error hidden>
+  <h1>Тему не знайдено</h1>
+  <p>Можливо, посилання застаріло. Перегляньте всі теми довідника.</p>
+  <a class="btn btn--primary" href="/guide/">До довідника →</a>
+</section>

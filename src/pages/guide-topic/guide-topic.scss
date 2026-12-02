@@ -1,0 +1,5 @@
+// Сторінка теми довідника: розкладка і текст — як у статті, плюс схеми з номерами
+@use '@/components/crumbs/crumbs';
+@use '../article/sections/content/content';
+@use './sections/content/content' as guide;
+@use '@/components/lightbox/lightbox';

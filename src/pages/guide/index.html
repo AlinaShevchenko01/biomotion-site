@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Довідник — BioMotion</title>
+    <meta
+      name="description"
+      content="Довідник з анатомії руху: кістки, м’язи і суглоби з назвами українською і латиною, схемами з відкритих атласів і посиланнями на джерела."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./guide.scss" />
+  </head>
+  <body data-page="guide" data-title-en="Reference — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <include src="./sections/intro/intro.html"></include>
+
+      <div class="container">
+        <include src="./sections/catalog/catalog.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./guide.ts"></script>
+  </body>
+</html>

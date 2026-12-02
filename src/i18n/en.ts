@@ -8,6 +8,7 @@ export const en: Record<string, string> = {
   'nav.home': 'Home',
   'nav.quizzes': 'Tests',
   'nav.flashcards': 'Flashcards',
+  'nav.guide': 'Reference',
   'nav.articles': 'Articles',
   'nav.atlas3d': '3D models',
   'nav.atlas': 'Atlas',

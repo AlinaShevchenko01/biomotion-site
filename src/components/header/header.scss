@@ -1,7 +1,7 @@
 @use '@/styles/tokens' as *;
 @use '@/styles/mixins' as *;
 
-$nav-burger: 1180px;
+$nav-burger: 1240px;
 
 .site-header {
   position: sticky;
@@ -15,7 +15,7 @@ $nav-burger: 1180px;
     display: flex;
     align-items: center;
     height: $header-h;
-    gap: 24px;
+    gap: 16px;
   }
 }
 
@@ -23,13 +23,13 @@ $nav-burger: 1180px;
   display: flex;
   align-items: center;
   flex: 1;
-  gap: 24px;
+  gap: 16px;
 
   &__list {
     display: flex;
     // відступи й шрифт стискаються разом з екраном, пункти не переносяться в два рядки
-    gap: clamp(14px, 1.9vw, 32px);
-    margin-left: clamp(12px, 2.4vw, 40px);
+    gap: clamp(12px, 1.3vw, 22px);
+    margin-left: clamp(8px, 1.6vw, 28px);
 
     a {
       white-space: nowrap;
@@ -52,14 +52,18 @@ $nav-burger: 1180px;
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 
     .lang-switch {
-      margin-right: 4px;
+      margin-right: 2px;
+    }
+    // компактніші кнопки, щоб 8 пунктів меню вмістилися в один рядок
+    .btn {
+      padding-inline: 16px;
     }
   }
 
-  // нижче цієї ширини 6 пунктів меню і кнопки вже не вміщаються в один рядок — вмикаємо бургер
+  // нижче цієї ширини 8 пунктів меню і кнопки вже не вміщаються в один рядок — вмикаємо бургер
   @include down($nav-burger) {
     position: absolute;
     inset: $header-h 0 auto 0;

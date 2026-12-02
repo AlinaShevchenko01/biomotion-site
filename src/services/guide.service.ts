@@ -1,0 +1,84 @@
+/**
+ * Довідник (теорія). Сторінки отримують дані лише звідси.
+ * Supabase: from('guide_topics').select('*'), from('guide_structures').select('*').eq('guide_id', id).order('position'),
+ * from('guide_sources').select('*').eq('guide_id', id).order('position')
+ */
+import type { ArticleBlock, GuideTopicRow } from '@/db/schema';
+import { fileUrl, select } from '@/db/client';
+import {
+  groupBy,
+  newestFirst,
+  toCatalogItem,
+  withCover,
+} from './catalog.mapper';
+import type { GuideTopic, GuideTopicMeta } from './content.types';
+
+const toMeta = (
+  row: GuideTopicRow,
+  structureCount: number,
+): GuideTopicMeta => ({
+  ...toCatalogItem(row),
+  structureCount,
+  viewCount: row.views.length,
+});
+
+/** Картинки блоків figure — зі сховища guide-images */
+const resolveBlock = async (b: ArticleBlock): Promise<ArticleBlock> =>
+  b.type === 'figure'
+    ? { ...b, image: (await fileUrl('guide-images', b.image)) ?? '' }
+    : b;
+
+export async function listGuideTopics(): Promise<GuideTopicMeta[]> {
+  const [topics, structures] = await Promise.all([
+    select('guide_topics'),
+    select('guide_structures'),
+  ]);
+  const byTopic = groupBy(structures, 'guide_id');
+  const metas = await Promise.all(
+    topics.map((t) => withCover(toMeta(t, byTopic.get(t.id)?.length ?? 0), t)),
+  );
+  return metas.sort(newestFirst);
+}
+
+export async function getGuideTopic(id: string): Promise<GuideTopic | null> {
+  const [[row], structures, sources] = await Promise.all([
+    select('guide_topics', { id }),
+    select('guide_structures', { guide_id: id }),
+    select('guide_sources', { guide_id: id }),
+  ]);
+  if (!row) return null;
+  const sorted = [...structures].sort((a, b) => a.position - b.position);
+  return {
+    ...toMeta(row, sorted.length),
+    lead: row.lead,
+    intro: await Promise.all(row.intro.map(resolveBlock)),
+    body: await Promise.all(row.body.map(resolveBlock)),
+    views: await Promise.all(
+      row.views.map(async (v) => ({
+        ...v,
+        image: (await fileUrl('guide-images', v.image)) ?? '',
+      })),
+    ),
+    structures: sorted.map((s) => ({
+      id: s.id,
+      n: s.position,
+      group: s.group,
+      nameUk: s.name_uk,
+      nameLa: s.name_la,
+      nameEn: s.name_en,
+      note: s.note,
+      marks: s.marks,
+    })),
+    sources: [...sources]
+      .sort((a, b) => a.position - b.position)
+      .map((s) => ({
+        n: s.position,
+        kind: s.kind,
+        citation: s.citation,
+        url: s.url,
+        pubmed: s.pubmed,
+      })),
+    quizId: row.quiz_id,
+    reviewedAt: row.reviewed_at,
+  };
+}

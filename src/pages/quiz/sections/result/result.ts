@@ -77,6 +77,14 @@ export function showResult(
     toArticle.hidden = false;
   }
 
+  const toGuide = qs<HTMLAnchorElement>('[data-r-guide]', root)!;
+  if (quiz.guideId) {
+    toGuide.href = pageUrl(
+      `/guide-topic/?id=${encodeURIComponent(quiz.guideId)}`,
+    );
+    toGuide.hidden = false;
+  }
+
   qs('[data-r-retry]', root)!.onclick = onRetry;
   root.hidden = false;
   root.scrollIntoView({ behavior: 'smooth', block: 'start' });

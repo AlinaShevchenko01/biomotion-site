@@ -6,7 +6,7 @@
 
 ```bash
 npm install      # один раз після оновлення package.json
-npm run dev      # http://localhost:5173  (тести: /quizzes/, флеш-картки: /flashcards/, статті: /articles/, 3D-моделі: /atlas-3d/)
+npm run dev      # http://localhost:5173  (довідник: /guide/, тести: /quizzes/, флеш-картки: /flashcards/, статті: /articles/, 3D-моделі: /atlas-3d/)
 npm run build    # перевірка типів + збірка в dist/
 npm run preview  # перегляд зібраного сайту
 ```
@@ -36,6 +36,8 @@ src/
     article/                стаття: /article/?id=<id статті> · sections/content
     atlas/                  каталог вправ атласу · sections/{intro,catalog,how}
     atlas-task/             вправа атласу: /atlas-task/?id=<id> · sections/player
+    guide/                  довідник (теорія), каталог тем · sections/{intro,catalog}
+    guide-topic/            тема довідника: /guide-topic/?id=<id> · sections/content
   components/               спільні блоки (HTML + SCSS + TS поруч)
     head/  header/  footer/  auth-modal/  filters/  catalog/  page-intro/  topic-card/  how-steps/
   features/                 спільна логіка, що використовується кількома сторінками
@@ -81,32 +83,44 @@ src/
 Усі дані лежать у `src/db` так само, як лежатимуть у Supabase: один тест = один рядок у таблиці, без окремих папок.
 
 **Тест**
+
 1. `src/db/tables/quizzes.ts` — додайте рядок: `id` (латиницею через дефіс), `topic_id`, `level` (`b` / `m` / `a`), назва, опис, іконка, `tags` (слова для пошуку), `created_at`.
 2. `src/db/tables/questions.ts` — додайте питання з `quiz_id` цього тесту і `position` (порядок).
 3. Картинки питань — у `src/db/storage/quiz-images/`, у питанні пишіть лише назву файлу: `image: 'leg-femur.webp'`, автора й ліцензію — в `image_credit`.
 4. Тест до статті: у рядку тесту вкажіть `article_id`. Наприкінці статті з'явиться блок «Перевір себе», а на результатах тесту — кнопка «← До статті». Тест так само є в каталозі «Тести». Питання будуйте лише на фактах зі статті та її джерел.
 
 **Колода флеш-карток**
+
 1. `src/db/tables/decks.ts` — рядок колоди (ті самі поля).
 2. `src/db/tables/cards.ts` — картки з `deck_id` і `position`: `term`, `subtitle`, `definition`, `example`, `image`, `image_alt`, `image_credit` (автор і ліцензія), `image_source` (сторінка оригіналу).
 3. Картинки карток — у `src/db/storage/card-images/`.
 
 **Стаття**
+
 1. `src/db/tables/articles.ts` — рядок статті (ті самі поля, що в тесту) + `lead`, `body` (блоки `h2`, `p`, `ul`, `note`, `table`, `figure`) і `reviewed_at`. Посилання на джерело в тексті — `[1]`, жирний — `**так**`.
 2. `src/db/tables/article_sources.ts` — джерела з `article_id` і `position` (номер у тексті): лише рецензовані дослідження й огляди, з DOI-посиланням і PubMed.
 3. Картинки — у `src/db/storage/article-images/`; у блоці `figure` вкажіть `width` і `height` файлу, `credit` і `source`.
 
 **Вправа інтерактивного атласу**
+
 1. Картинка без підписів — у `src/db/storage/atlas-images/`.
 2. `src/db/tables/atlases.ts` — рядок вправи (ті самі поля, що в тесту) + `image`, `image_alt`, `image_width`, `image_height`, `image_credit`, `image_source`.
 3. `src/db/tables/atlas_targets.ts` — що треба знайти: `prompt` («Вкажіть …»), `name`, `explanation` і `zones` — багатокутники у відсотках від ширини й висоти картинки `[[x, y], …]`; якщо структура є з обох боків — два багатокутники.
-Перевірка влучання — `checkAnswer` в `services/atlas.service.ts` (функції в `features/hit-test`). Допуск: миша 6 px, палець 18 px.
-У Supabase зони не віддаються в браузер: перевірку робить серверна функція `check_atlas_answer` з тими самими параметрами.
+   Перевірка влучання — `checkAnswer` в `services/atlas.service.ts` (функції в `features/hit-test`). Допуск: миша 6 px, палець 18 px.
+   У Supabase зони не віддаються в браузер: перевірку робить серверна функція `check_atlas_answer` з тими самими параметрами.
 
 **Обкладинка в каталозі** — файл у `src/db/storage/covers/`, у рядку `cover` і `cover_credit`.
 
 Картинки для тестів, карток, атласу і статей — лише з анатомічних атласів і медичних посібників з відкритою ліцензією, з автором і ліцензією.
 Зміст статті будується сам із заголовків `h2`, час читання рахується сам.
+
+**Тема довідника** (теорія: схеми з номерами, назви UA / латина / EN, текст, джерела, тест)
+
+1. `src/db/tables/guide_topics.ts` — рядок теми (поля каталогу) + `lead`, `intro` і `body` (блоки, як у статті), `views` (схеми без підписів: файл у `src/db/storage/guide-images/`, розміри, автор і ліцензія, сторінка оригіналу), `quiz_id` (тест до теми).
+2. `src/db/tables/guide_structures.ts` — структури з `guide_id` і `position` (= номер на схемі): `group`, `name_uk`, `name_la`, `name_en`, `note` (з посиланнями [1]) і `marks` — де стоїть номер на кожній схемі, `{ front: [x, y], back: [x, y] }` у відсотках. Заготовки на майбутнє: `page_id` (сторінка кістки чи м'яза), `model3d_id` + `structure3d_id` (кнопка «Знайди в 3D»).
+3. `src/db/tables/guide_sources.ts` — джерела (як у статті; для підручника OpenStax `kind: 'textbook'`).
+4. У рядку тесту вкажіть `guide_id` — на результатах тесту з'явиться «← До довідника».
+   Сторінка теми: схеми і перелік пов'язані (наведення підсвічує номер), є режим «Сховати назви» для самоперевірки.
 
 **Нова тема** — рядок у `src/db/tables/topics.ts`.
 
@@ -146,6 +160,7 @@ src/
 ## Прогрес і синхронізація
 
 Результати тестів і атласу, оцінки карток і серія днів зберігаються в `src/storage` (localStorage) і готові до обміну з Supabase:
+
 - `local-store.ts` — записи з часом зміни і чергою невідправлених змін; при злитті перемагає новіший запис;
 - `remote.ts` — інтерфейс `RemoteAdapter` (`pull` / `push`), приклад для Supabase — у коментарі файлу;
 - `sync.ts` — синхронізує після змін, при поверненні мережі і при поверненні на вкладку.

@@ -5,51 +5,16 @@ import type {
   QuizMeta,
   Topic,
 } from '@/services/content.types';
-import { LEVEL_LABELS, SOURCE_KIND_LABELS } from '@/services/content.types';
+import { LEVEL_LABELS } from '@/services/content.types';
+import {
+  block,
+  sectionId,
+  sourcesHtml,
+} from '@/components/article-blocks/article-blocks';
 import { escapeHtml } from '@/utils/escape-html';
 import { formatDateUk } from '@/utils/format-date-uk';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs } from '@/utils/qs';
-
-/** Текст абзацу: **жирний** і посилання на джерела [1] / [1, 3] → верхні індекси з переходом до списку джерел */
-const rich = (text: string) =>
-  escapeHtml(text)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[(\d+(?:,\s*\d+)*)\]/g, (_, list: string) => {
-      const links = list
-        .split(',')
-        .map((n) => n.trim())
-        .map((n) => `<a href="#src-${n}" aria-label="Джерело ${n}">${n}</a>`)
-        .join(', ');
-      return `<sup class="ref">[${links}]</sup>`;
-    });
-
-/** id для заголовка: порядковий номер розділу (стабільний і без проблем з кирилицею в адресі) */
-const sectionId = (i: number) => `section-${i + 1}`;
-
-const block = (b: ArticleBlock, h2Index: number): string => {
-  switch (b.type) {
-    case 'h2':
-      return `<h2 id="${sectionId(h2Index)}">${escapeHtml(b.text)}</h2>`;
-    case 'figure':
-      return `<figure class="post-figure">
-        <a href="${escapeHtml(b.image)}" data-zoom="${escapeHtml(b.caption.replace(/\*\*/g, '').replace(/\s*\[[\d,\s]+\]/g, ''))}" title="Збільшити"><img src="${escapeHtml(b.image)}" alt="${escapeHtml(b.alt)}" width="${b.width}" height="${b.height}" loading="lazy" decoding="async"></a>
-        <figcaption>${rich(b.caption)}<span class="post-credit"><a href="${escapeHtml(b.source)}" target="_blank" rel="noopener">${escapeHtml(b.credit)}</a></span></figcaption>
-      </figure>`;
-    case 'p':
-      return `<p>${rich(b.text)}</p>`;
-    case 'note':
-      return `<aside class="post-note">${rich(b.text)}</aside>`;
-    case 'ul':
-      return `<ul>${b.items.map((i) => `<li>${rich(i)}</li>`).join('')}</ul>`;
-    case 'table':
-      return `<div class="post-table"><table>
-        ${b.caption ? `<caption>${rich(b.caption)}</caption>` : ''}
-        <thead><tr>${b.head.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join('')}</tr></thead>
-        <tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${rich(c)}</td>` : `<th scope="row">${rich(c)}</th>`)).join('')}</tr>`).join('')}</tbody>
-      </table></div>`;
-  }
-};
 
 export function renderArticle(a: Article, topic?: Topic): void {
   const root = qs('[data-post]')!;
@@ -93,21 +58,7 @@ export function renderArticle(a: Article, topic?: Topic): void {
       .join('') + '<li><a href="#sources-title">Джерела</a></li>',
   );
   highlightToc(root);
-  set(
-    'sources',
-    a.sources
-      .map(
-        (s) => `<li id="src-${s.n}" value="${s.n}">
-          <span class="src-kind">${SOURCE_KIND_LABELS[s.kind]}</span>
-          <span class="src-cite">${escapeHtml(s.citation)}</span>
-          <span class="src-links">
-            <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">Оригінал ↗</a>
-            ${s.pubmed && s.pubmed !== s.url ? `<a href="${escapeHtml(s.pubmed)}" target="_blank" rel="noopener">PubMed ↗</a>` : ''}
-          </span>
-        </li>`,
-      )
-      .join(''),
-  );
+  set('sources', sourcesHtml(a.sources));
   root.removeAttribute('aria-busy');
 }
 

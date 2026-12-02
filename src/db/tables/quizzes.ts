@@ -3,6 +3,42 @@ import type { QuizRow } from '../schema';
 /** Тести. Кількість питань і час рахуються самі з таблиці questions. */
 export const rows: QuizRow[] = [
   {
+    id: 'skeleton-overview',
+    topic_id: 'skeleton',
+    level: 'b',
+    guide_id: 'skeleton',
+    title: 'Скелет людини: основні кістки',
+    description:
+      'Тест до теми довідника: знайдіть кістку на схемі спереду і ззаду, згадайте латинські назви, осьовий і додатковий скелет.',
+    icon: {
+      kind: 'body',
+      points: [
+        [32, 14, 5],
+        [32, 40, 7],
+      ],
+    },
+    cover: 'skeleton-anterior.webp',
+    cover_credit: 'BodyParts3D / Anatomography (DBCLS), CC BY-SA 2.1 JP',
+    tags: [
+      'скелет',
+      'кістки',
+      'череп',
+      'хребет',
+      'ребра',
+      'таз',
+      'лопатка',
+      'ключиця',
+      'плечова',
+      'стегнова',
+      'осьовий скелет',
+      'skeleton',
+      'femur',
+      'humerus',
+      'тест до довідника',
+    ],
+    created_at: '2026-12-02',
+  },
+  {
     id: 'lower-limb-bones',
     topic_id: 'legs',
     level: 'b',

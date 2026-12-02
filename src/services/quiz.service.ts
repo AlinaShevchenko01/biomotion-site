@@ -18,6 +18,7 @@ const MINUTES_PER_QUESTION = 0.5;
 const toMeta = (row: QuizRow, questionCount: number): QuizMeta => ({
   ...toCatalogItem(row),
   articleId: row.article_id,
+  guideId: row.guide_id,
   questionCount,
   minutes: Math.max(1, Math.ceil(questionCount * MINUTES_PER_QUESTION)),
 });
