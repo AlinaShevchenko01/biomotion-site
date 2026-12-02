@@ -162,6 +162,8 @@ export function seo(opts: SeoOptions): Plugin {
     );
     return hit ? abs(`assets/${hit}`) : undefined;
   };
+  /** Те саме, але шлях від кореня сайту — для <img> на сторінці */
+  const assetPath = (file?: string) => assetUrl(file)?.replace(siteUrl, base);
 
   function headTags(p: Page, noindex = false): string {
     const url = abs(p.route);
@@ -448,7 +450,17 @@ export function seo(opts: SeoOptions): Plugin {
           description: m.description,
           image: assetUrl(m.cover),
           lastmod: m.created_at,
-          fill: [['data-a3-title', esc(m.title)]],
+          fill: [
+            ['data-a3-title', esc(m.title)],
+            ['data-a3-desc', esc(m.description)],
+            // прев'ю видно одразу, ще до скриптів: це найбільший елемент екрана (LCP)
+            [
+              'data-a3-preview',
+              assetPath(m.preview)
+                ? `<img src="${esc(assetPath(m.preview)!)}" alt="${esc(m.title)}: 3D-модель" fetchpriority="high" />`
+                : '',
+            ],
+          ],
           ld: [
             {
               '@context': 'https://schema.org',

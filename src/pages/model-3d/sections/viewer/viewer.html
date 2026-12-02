@@ -21,8 +21,21 @@
   </header>
 
   <div class="a3-grid">
-    <div class="a3-stage" id="a3-stage">
+    <div class="a3-stage is-preview" id="a3-stage">
       <div class="a3-canvas" id="a3-canvas"></div>
+
+      <!-- Прев'ю до відкриття 3D: картинку на зібраних сторінках вставляє plugins/seo.ts, у dev — viewer.ts.
+           three.js і модель вантажаться лише після кнопки (на комп'ютері — ще й у фоні, див. preload.ts) -->
+      <div class="a3-preview" id="a3-preview">
+        <div class="a3-preview-pic" data-a3-preview></div>
+        <button type="button" class="btn btn--primary a3-open" id="a3-open">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
+          </svg>
+          Відкрити 3D-модель
+        </button>
+      </div>
 
       <div class="a3-layers" role="group" aria-label="Шари моделі">
         <label class="a3-chip chip-sup"
@@ -83,7 +96,7 @@
         <b id="a3-float-prompt"></b>
         <span id="a3-float-fb"></span>
       </div>
-      <div class="a3-loading" id="a3-loading">
+      <div class="a3-loading" id="a3-loading" hidden>
         <span class="a3-spinner"></span>
         <span id="a3-loading-text">Завантажуємо модель…</span>
       </div>

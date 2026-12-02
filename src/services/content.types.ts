@@ -192,6 +192,8 @@ export interface Model3d extends Model3dMeta {
   files: string[];
   /** Які з цих файлів дзеркалити на лівий бік */
   mirrorFiles: string[];
+  /** Картинка-прев'ю, поки 3D не відкрито */
+  preview?: string;
   credit: string;
   source: string;
   structures: Structure3d[];

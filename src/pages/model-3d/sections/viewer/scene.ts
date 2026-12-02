@@ -109,12 +109,16 @@ export class AnatomyScene {
   }
 
   /**
-   * Завантажує файли .glb по черзі; після кожного модель уже видно.
+   * Розбирає файли .glb по черзі (дані дає get — їх могли довантажити у фоні заздалегідь);
+   * після кожного файлу модель уже видно.
    * Меш з назвою, що вже є (спільні кістки сусідніх ділянок), пропускається.
    * mirror — домалювати дзеркальну копію (лівий бік) для мешів цього файлу.
    */
   async load(
-    files: { url: string; mirror?: boolean }[],
+    files: {
+      get: (onProgress: (share: number) => void) => Promise<ArrayBuffer>;
+      mirror?: boolean;
+    }[],
     parts: ScenePart[],
     onProgress?: (file: number, share: number) => void,
     onFile?: (file: number) => void,
@@ -129,9 +133,8 @@ export class AnatomyScene {
     const loaded = new Set<string>();
 
     for (const [i, file] of files.entries()) {
-      const gltf = await loader.loadAsync(file.url, (e) => {
-        if (e.total) onProgress?.(i, e.loaded / e.total);
-      });
+      const data = await file.get((share) => onProgress?.(i, share));
+      const gltf = await loader.parseAsync(data, '');
       const meshes: Mesh[] = [];
       gltf.scene.traverse((o) => {
         if ((o as Mesh).isMesh) meshes.push(o as Mesh);
@@ -377,15 +380,5 @@ export class AnatomyScene {
       if (prev) this.paint(prev);
       this.onHover(null, 0, 0);
     });
-  }
-}
-
-/** Чи можна взагалі малювати 3D у цьому браузері */
-export function webglAvailable(): boolean {
-  try {
-    const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2') ?? c.getContext('webgl'));
-  } catch {
-    return false;
   }
 }

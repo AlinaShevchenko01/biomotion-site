@@ -10,7 +10,15 @@ import type {
 import { escapeHtml } from '@/utils/escape-html';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs } from '@/utils/qs';
-import { AnatomyScene, webglAvailable } from './scene';
+import {
+  canPreload,
+  loadSceneModule,
+  modelFile,
+  preload,
+  webglAvailable,
+  whenIdle,
+} from './preload';
+import type { AnatomyScene } from './scene';
 
 const LAYER_LABELS: Record<Layer3d, string> = {
   superficial: 'Поверхневі м’язи',
@@ -61,7 +69,6 @@ export async function initViewer(): Promise<void> {
     if (text) qs('#a3-error-text')!.textContent = text;
   };
 
-  if (!webglAvailable()) return fail();
   const model = await getModel3d(pageId());
   if (!model) {
     qs('#a3-error-title')!.textContent = 'Модель не знайдено';
@@ -74,91 +81,155 @@ export async function initViewer(): Promise<void> {
     .forEach((el) => (el.textContent = model.title));
   qs('[data-a3-desc]', section)!.textContent = model.description;
   $('a3-credit').innerHTML =
-    `3D-модель: <a href="${escapeHtml(model.source)}" target="_blank" rel="noopener">${escapeHtml(model.credit)}</a>`;
+    `3D-модель і прев'ю: <a href="${escapeHtml(model.source)}" target="_blank" rel="noopener">${escapeHtml(model.credit)}</a>`;
+  // на зібраних сторінках картинка вже є в HTML (plugins/seo.ts), тут — для dev і старих адрес ?id=
+  const pic = qs('[data-a3-preview]', section)!;
+  if (!pic.querySelector('img') && model.preview)
+    pic.innerHTML = `<img src="${escapeHtml(model.preview)}" alt="${escapeHtml(model.title)}: 3D-модель" fetchpriority="high" />`;
   section.removeAttribute('aria-busy');
 
-  const scene = new AnatomyScene($('a3-canvas'));
-  // для перевірок у консолі під час розробки
-  if (import.meta.env.DEV) Object.assign(window, { __a3: scene });
-  const byId = new Map(model.structures.map((s) => [s.id, s]));
-
-  // кілька файлів (як у «Усе тіло») вантажаться по черзі; працювати можна вже після першого
-  const files = model.files.map((url) => ({
-    url,
-    mirror: model.mirrorFiles.includes(url),
-  }));
+  const stage = $('a3-stage');
+  const openBtn = $('a3-open');
+  const loadingText = $('a3-loading-text');
   const more = $('a3-more');
-  let firstReady!: () => void;
-  const ready = new Promise<void>((r) => (firstReady = r));
-  const loading = scene.load(
-    files,
-    model.structures,
-    (i, share) => {
-      const pct = `${Math.round(((i + share) / files.length) * 100)}%`;
-      if (i === 0)
-        $('a3-loading-text').textContent = `Завантажуємо модель… ${pct}`;
-      else more.textContent = `Довантажуємо решту тіла… ${pct}`;
-    },
-    (i) => {
-      if (i === 0) firstReady();
-      more.hidden = i === files.length - 1;
-    },
-  );
-  try {
-    await Promise.race([ready, loading]);
-  } catch (e) {
-    console.error(e);
-    return fail('Не вдалося завантажити файл моделі. Оновіть сторінку.');
-  }
-  $('a3-loading').hidden = true;
-  loading.catch((e: unknown) => {
-    console.error(e);
+  const byId = new Map(model.structures.map((s) => [s.id, s]));
+  let scene: AnatomyScene | null = null;
+  let opening: Promise<AnatomyScene | null> | null = null;
+  let loading: Promise<void> = Promise.resolve();
+
+  /** three.js і модель вантажаться лише тут: після кнопки або дії, якій потрібна модель */
+  const open = (): Promise<AnatomyScene | null> =>
+    (opening ??= openScene().then((s) => {
+      if (!s) opening = null; // не вдалося — кнопкою можна спробувати ще раз
+      return s;
+    }));
+  /** Дія зі сценою; якщо 3D ще не відкрито — спершу відкрити */
+  const withScene = (fn: (s: AnatomyScene) => void) =>
+    void open().then((s) => s && fn(s));
+
+  const openFailed = (text: string): null => {
+    $('a3-loading').hidden = true;
+    stage.classList.remove('is-opening');
+    openBtn.lastChild!.textContent = ' Спробувати ще раз';
     more.hidden = false;
-    more.textContent =
-      'Частину моделі не вдалося завантажити. Оновіть сторінку.';
-  });
+    more.textContent = text;
+    return null;
+  };
+
+  async function openScene(): Promise<AnatomyScene | null> {
+    if (!webglAvailable()) {
+      fail();
+      return null;
+    }
+    stage.classList.add('is-opening');
+    more.hidden = true;
+    $('a3-loading').hidden = false;
+    loadingText.textContent = 'Завантажуємо 3D…';
+    const files = model!.files.map((url) => ({
+      url,
+      mirror: model!.mirrorFiles.includes(url),
+    }));
+
+    let s: AnatomyScene;
+    try {
+      const { AnatomyScene } = await loadSceneModule();
+      s = new AnatomyScene($('a3-canvas'));
+    } catch (e) {
+      console.error(e);
+      return openFailed('Не вдалося завантажити 3D. Перевірте з’єднання.');
+    }
+    // для перевірок у консолі під час розробки
+    if (import.meta.env.DEV) Object.assign(window, { __a3: s });
+
+    // кілька файлів (як у «Усе тіло») розбираються по черзі; працювати можна вже після першого
+    let firstReady!: () => void;
+    const ready = new Promise<void>((r) => (firstReady = r));
+    loading = s.load(
+      files.map((f) => ({
+        mirror: f.mirror,
+        get: (onShare: (share: number) => void) => modelFile(f.url, onShare),
+      })),
+      model!.structures,
+      (i, share) => {
+        const pct = `${Math.round(((i + share) / files.length) * 100)}%`;
+        if (i === 0) loadingText.textContent = `Завантажуємо модель… ${pct}`;
+        else more.textContent = `Довантажуємо решту тіла… ${pct}`;
+      },
+      (i) => {
+        if (i === 0) firstReady();
+        more.hidden = i === files.length - 1;
+      },
+    );
+    try {
+      await Promise.race([ready, loading]);
+    } catch (e) {
+      console.error(e);
+      return openFailed('Не вдалося завантажити модель. Спробуйте ще раз.');
+    }
+    $('a3-loading').hidden = true;
+    stage.classList.remove('is-opening', 'is-preview');
+    stage.classList.add('is-open');
+    loading.catch((e: unknown) => {
+      console.error(e);
+      more.hidden = false;
+      more.textContent =
+        'Частину моделі не вдалося завантажити. Оновіть сторінку.';
+    });
+    scene = s;
+    bindScene(s);
+    return s;
+  }
 
   const syncLayerInputs = () =>
     section
       .querySelectorAll<HTMLInputElement>('[data-layer]')
-      .forEach((i) => (i.checked = scene.layerOn(i.dataset.layer as Layer3d)));
-  const syncShowAll = () => ($('a3-showall').hidden = !scene.hasHidden());
+      .forEach(
+        (i) => (i.checked = scene?.layerOn(i.dataset.layer as Layer3d) ?? true),
+      );
+  const syncShowAll = () => ($('a3-showall').hidden = !scene?.hasHidden());
+  const onVisibility = () => {
+    syncLayerInputs();
+    syncShowAll();
+  };
 
   section
     .querySelectorAll<HTMLInputElement>('[data-layer]')
     .forEach((input) =>
       input.addEventListener('change', () =>
-        scene.setLayer(input.dataset.layer as Layer3d, input.checked),
+        scene?.setLayer(input.dataset.layer as Layer3d, input.checked),
       ),
     );
-  $('a3-reset').addEventListener('click', () => scene.resetView());
+  $('a3-reset').addEventListener('click', () => scene?.resetView());
   $('a3-showall').addEventListener('click', () => {
-    scene.showAll();
+    scene?.showAll();
     syncShowAll();
   });
 
-  const explore = initExplore(model, scene, byId, () => {
-    syncLayerInputs();
-    syncShowAll();
-  });
-  const find = initFind(model, scene, byId, () => {
-    syncLayerInputs();
-    syncShowAll();
-  });
+  const explore = initExplore(
+    model,
+    () => scene,
+    withScene,
+    byId,
+    onVisibility,
+  );
+  const find = initFind(model, () => scene!, byId, onVisibility);
 
   // підказка з назвою під курсором — лише в огляді, щоб не підказувати в завданнях
   let mode: 'explore' | 'find' = 'explore';
   const tip = $('a3-tip');
-  scene.onHover = (id, x, y) => {
-    const s = id ? byId.get(id) : null;
-    tip.hidden = !s || mode !== 'explore';
-    if (s && mode === 'explore') {
-      tip.textContent = s.nameUk;
-      tip.style.transform = `translate(${x + 14}px, ${y + 14}px)`;
-    }
-  };
-  scene.onPick = (id) =>
-    mode === 'explore' ? explore.pick(id) : find.pick(id);
+  function bindScene(s: AnatomyScene) {
+    s.onHover = (id, x, y) => {
+      const st = id ? byId.get(id) : null;
+      tip.hidden = !st || mode !== 'explore';
+      if (st && mode === 'explore') {
+        tip.textContent = st.nameUk;
+        tip.style.transform = `translate(${x + 14}px, ${y + 14}px)`;
+      }
+    };
+    s.onPick = (id) => (mode === 'explore' ? explore.pick(id) : find.pick(id));
+    // структуру могли вибрати в списку, поки 3D ще вантажилось
+    explore.sync();
+  }
 
   const setMode = (next: typeof mode) => {
     if (next === mode) return;
@@ -171,30 +242,41 @@ export async function initViewer(): Promise<void> {
     section
       .querySelectorAll<HTMLElement>('[data-panel]')
       .forEach((p) => (p.hidden = p.dataset.panel !== mode));
-    scene.clearMarks();
+    scene?.clearMarks();
     tip.hidden = true;
     qs('#a3-float')!.hidden = mode !== 'find';
     explore.pick(null);
     if (mode === 'find') find.start();
   };
-  section
-    .querySelectorAll<HTMLButtonElement>('[data-mode]')
-    .forEach((tab) =>
-      tab.addEventListener('click', () =>
-        setMode(tab.dataset.mode as typeof mode),
-      ),
-    );
-  // з «Мій прогрес» можна прийти одразу в завдання — після повного завантаження
-  if (queryParam('mode') === 'find') {
+  /** Завдання шукаються на моделі: спершу відкрити її і дочекатися всіх файлів */
+  const startFind = async () => {
+    if (!(await open())) return;
     await loading.catch(() => undefined);
     setMode('find');
-  }
+  };
+  section.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((tab) =>
+    tab.addEventListener('click', () => {
+      const next = tab.dataset.mode as typeof mode;
+      if (next === 'find' && !scene) void startFind();
+      else setMode(next);
+    }),
+  );
+
+  openBtn.addEventListener('click', () => void open());
+
+  // з «Мій прогрес» можна прийти одразу в завдання — тоді модель відкривається без кнопки
+  if (queryParam('mode') === 'find') return startFind();
+
+  // Комп'ютер: three.js і модель тихо довантажуються, коли сторінка вже готова, — кнопка відкриває одразу.
+  // Телефон, планшет, економія трафіку чи повільне з'єднання — нічого у фоні, лише з кнопки.
+  if (canPreload()) whenIdle(() => void preload(model.files));
 }
 
 /** Огляд: список структур з пошуком і опис вибраної */
 function initExplore(
   model: Model3d,
-  scene: AnatomyScene,
+  scene: () => AnatomyScene | null,
+  withScene: (fn: (s: AnatomyScene) => void) => void,
   byId: Map<string, Structure3d>,
   onVisibility: () => void,
 ) {
@@ -233,14 +315,14 @@ function initExplore(
   // Модель лишається на екрані: назва і «Сховати» з'являються поверх неї,
   // а до опису (на телефоні він під моделлю) — кнопкою «Опис ↓»
   const pick = (id: string | null) => {
-    if (selected) scene.mark(selected, null);
+    if (selected) scene()?.mark(selected, null);
     selected = id && byId.has(id) ? id : null;
     listWrap.hidden = !!selected;
     infoWrap.hidden = !selected;
     selBar.hidden = !selected;
     if (hint) hint.hidden = !!selected;
     if (!selected) return;
-    scene.mark(selected, 'select');
+    scene()?.mark(selected, 'select');
     const s = byId.get(selected)!;
     qs('#a3-sel-name')!.textContent = s.nameUk;
     qs('#a3-info')!.innerHTML = infoHtml(s);
@@ -249,8 +331,19 @@ function initExplore(
   const hideSelected = () => {
     if (!selected) return;
     const id = selected;
-    pick(null);
-    scene.hide(id);
+    withScene((s) => {
+      if (selected === id) pick(null);
+      s.hide(id);
+      onVisibility();
+    });
+  };
+
+  /** 3D щойно відкрилось: показати на моделі те, що вже вибрано в списку */
+  const sync = () => {
+    const s = scene();
+    if (!s || !selected) return;
+    s.reveal(selected);
+    s.mark(selected, 'select');
     onVisibility();
   };
 
@@ -259,9 +352,14 @@ function initExplore(
     const id = (e.target as HTMLElement).closest<HTMLElement>('[data-id]')
       ?.dataset.id;
     if (!id) return;
-    scene.reveal(id);
-    onVisibility();
+    const s = scene();
+    if (s) {
+      s.reveal(id);
+      onVisibility();
+    }
     pick(id);
+    // опис видно одразу; модель відкриваємо, якщо ще ні, — тоді sync() її підсвітить
+    if (!s) withScene(() => undefined);
   });
   qs('#a3-back')!.addEventListener('click', () => pick(null));
   qs('#a3-hide')!.addEventListener('click', hideSelected);
@@ -272,13 +370,13 @@ function initExplore(
   );
 
   renderList();
-  return { pick };
+  return { pick, sync };
 }
 
 /** «Знайди м'яз»: завдання по черзі, відповідь видно лише після влучання або «Пропустити» */
 function initFind(
   model: Model3d,
-  scene: AnatomyScene,
+  getScene: () => AnatomyScene,
   byId: Map<string, Structure3d>,
   onVisibility: () => void,
 ) {
@@ -297,7 +395,7 @@ function initFind(
     const t = tasks[index];
     mistakes = 0;
     answered = false;
-    scene.clearMarks();
+    getScene().clearMarks();
     $('a3-count').textContent = `Завдання ${index + 1} з ${tasks.length}`;
     $('a3-bar').style.setProperty('--v', `${(index / tasks.length) * 100}%`);
     $('a3-prompt').textContent = t.prompt;
@@ -366,11 +464,14 @@ function initFind(
     $('a3-done').hidden = false;
     $('a3-float-prompt').textContent = 'Завдання пройдено';
     feedback('', '');
-    scene.clearMarks();
+    getScene().clearMarks();
   };
 
   const start = (
-    list = shuffle(model.tasks.filter((t) => scene.has(t.id))).slice(0, LIMIT),
+    list = shuffle(model.tasks.filter((t) => getScene().has(t.id))).slice(
+      0,
+      LIMIT,
+    ),
   ) => {
     tasks = list;
     index = 0;
@@ -387,7 +488,7 @@ function initFind(
     const correct = await check3dAnswer(t.id, id);
     checking = false;
     if (correct) {
-      scene.mark(id, 'ok');
+      getScene().mark(id, 'ok');
       const outcome: Result = mistakes ? 'hard' : 'ok';
       results.set(t.id, outcome);
       void progress.saveFind3dAnswer(model.id, t.id, outcome);
@@ -398,7 +499,7 @@ function initFind(
       showAnswer(id);
     } else {
       mistakes++;
-      scene.flash(id, 'bad');
+      getScene().flash(id, 'bad');
       // назву того, на що натиснули, показуємо — це не підказує правильну відповідь
       feedback(
         `Ні, це ${byId.get(id)?.nameUk.toLowerCase() ?? 'інша структура'}. Спробуйте ще.`,
@@ -412,9 +513,9 @@ function initFind(
     const t = tasks[index];
     results.set(t.id, 'no');
     void progress.saveFind3dAnswer(model.id, t.id, 'no');
-    scene.reveal(t.id);
+    getScene().reveal(t.id);
     onVisibility();
-    scene.mark(t.id, 'reveal');
+    getScene().mark(t.id, 'reveal');
     feedback('Ось де ця структура (підсвічено жовтим).', 'reveal');
     showAnswer(t.id);
   });

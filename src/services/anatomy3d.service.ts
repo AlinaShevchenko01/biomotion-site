@@ -100,6 +100,7 @@ export async function getModel3d(id: string): Promise<Model3d | null> {
     mirrorFiles: row.files
       .map((f, i) => (row.mirror_files?.includes(f) ? urls[i]! : ''))
       .filter(Boolean),
+    preview: await fileUrl('model-previews', row.preview),
     credit: row.credit,
     source: row.source,
     structures: own.map((s) => toStructure(s, sourceMap)),

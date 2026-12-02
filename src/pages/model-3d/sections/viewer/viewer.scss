@@ -240,6 +240,76 @@ $c-bone: #d9c9a6;
   }
 }
 
+/* Прев'ю до відкриття 3D: картинка моделі і кнопка; шари, інструменти й підказка з'являються після відкриття */
+.a3-stage.is-preview {
+  .a3-layers,
+  .a3-tools,
+  .a3-hint {
+    display: none;
+  }
+}
+
+.a3-preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.35s ease;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.a3-preview-pic {
+  position: absolute;
+  inset: 24px 16px 84px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.a3-open {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgb(31 95 209 / 0.28);
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+}
+
+/* модель вантажиться: прев'ю тьмяніє під індикатором, кнопка зникає */
+.a3-stage.is-opening {
+  .a3-preview {
+    opacity: 0.35;
+  }
+
+  .a3-open {
+    display: none;
+  }
+}
+
+/* 3D готове: прев'ю плавно зникає */
+.a3-stage.is-open .a3-preview {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .a3-loading {
   position: absolute;
   inset: 0;

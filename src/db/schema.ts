@@ -213,6 +213,11 @@ export interface Model3dRow extends CatalogRow {
   includes?: string[];
   /** Файли з правою рукою чи ногою: для них дзеркально домальовується лівий бік */
   mirror_files?: string[];
+  /**
+   * Статичне прев'ю (рендер цієї ж моделі, прозоре тло) з бакета model-previews.
+   * Його видно одразу, а three.js і .glb вантажаться лише після кнопки «Відкрити 3D-модель».
+   */
+  preview: string;
   credit: string;
   /** Сторінка набору даних і ліцензії */
   source: string;
@@ -346,5 +351,7 @@ export type Bucket =
   | 'guide-images'
   /** Обкладинки карток у каталогах */
   | 'covers'
+  /** Прев'ю 3D-моделей до їх відкриття */
+  | 'model-previews'
   /** 3D-моделі (.glb, стиснені meshopt) */
   | 'models';
