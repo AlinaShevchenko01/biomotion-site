@@ -40,6 +40,8 @@ export interface LocalStore<T> {
    * На відміну від merge, вони стають «вихідними» — сервер їх ще не бачив.
    */
   importRecords(records: StoredRecord<T>[]): number;
+  /** Стерти все локально (після виходу з акаунта: дані лишаються на сервері) */
+  clear(): void;
 }
 
 const PREFIX = 'bm-store:';
@@ -137,6 +139,14 @@ export function createStore<T>(name: string): LocalStore<T> {
         }),
       );
       return changed;
+    },
+    clear() {
+      storage.remove(key);
+      window.dispatchEvent(
+        new CustomEvent(STORE_CHANGED, {
+          detail: { store: name, local: false },
+        }),
+      );
     },
   };
 }

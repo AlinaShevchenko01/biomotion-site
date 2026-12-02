@@ -25,8 +25,9 @@ async function syncStore(store: LocalStore<unknown>): Promise<void> {
     await remote.push(store.name, pending);
     store.markSent(pending.map((r) => r.id));
   }
-  const startedAt = new Date().toISOString();
-  store.merge(await remote.pull(store.name, store.pulledAt()), startedAt);
+  const since = store.pulledAt();
+  const { records, cursor } = await remote.pull(store.name, since);
+  store.merge(records, cursor ?? since ?? '');
 }
 
 /** Синхронізувати всі сховища. Повторні виклики під час роботи чекають на поточний обмін */

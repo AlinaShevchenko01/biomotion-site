@@ -46,7 +46,7 @@
           зберуться в окремий список.
         </p>
 
-        <button type="button" class="btn-social">
+        <button type="button" class="btn-social" data-google="signup">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               fill="#4285F4"
@@ -66,6 +66,7 @@
             /></svg
           >Продовжити з Google
         </button>
+        <small class="field__error" data-google-error></small>
         <div class="auth-or"><span>або через email</span></div>
 
         <div class="auth-row">
@@ -175,8 +176,11 @@
 
         <label class="check"
           ><input type="checkbox" name="terms" required /><span
-            >Я погоджуюсь з <a href="#">умовами користування</a> і
-            <a href="#">політикою конфіденційності</a></span
+            >Я погоджуюсь з
+            <a href="/terms/" target="_blank">умовами користування</a> і
+            <a href="/privacy/" target="_blank"
+              >політикою конфіденційності</a
+            ></span
           ></label
         >
         <small class="field__error field__error--terms"></small>
@@ -208,7 +212,7 @@
         <p class="auth-panel__lead">
           Увійдіть, щоб продовжити тести і повторити флеш-картки.
         </p>
-        <button type="button" class="btn-social">
+        <button type="button" class="btn-social" data-google="login">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               fill="#4285F4"
@@ -228,6 +232,13 @@
             /></svg
           >Увійти через Google
         </button>
+        <p class="auth-fine">
+          Якщо акаунта ще немає, вхід через Google створить його. Продовжуючи,
+          ви погоджуєтесь з
+          <a href="/terms/" target="_blank">умовами користування</a> і
+          <a href="/privacy/" target="_blank">політикою конфіденційності</a>.
+        </p>
+        <small class="field__error" data-google-error></small>
         <div class="auth-or"><span>або через email</span></div>
         <div class="field">
           <label for="li-email">Email</label>
@@ -273,7 +284,9 @@
               >Запам'ятати мене</span
             ></label
           >
-          <a href="#" class="auth-link">Забули пароль?</a>
+          <button type="button" class="auth-link" data-auth-tab="forgot">
+            Забули пароль?
+          </button>
         </div>
         <button type="submit" class="btn btn--primary btn--lg btn--block">
           Увійти
@@ -282,6 +295,56 @@
           Ще немає акаунта?
           <button type="button" data-auth-tab="signup">Зареєструватися</button>
         </p>
+      </form>
+
+      <!-- Відновлення пароля: лист з посиланням -->
+      <form class="auth-panel" id="auth-forgot" novalidate hidden>
+        <h2 class="auth-panel__title">Відновлення пароля</h2>
+        <p class="auth-panel__lead">
+          Вкажіть email акаунта, і ми надішлемо посилання, за яким можна задати
+          новий пароль.
+        </p>
+        <div class="field">
+          <label for="fg-email">Email</label>
+          <input
+            id="fg-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="name@example.com"
+          />
+          <small class="field__error"></small>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg btn--block">
+          Надіслати посилання
+        </button>
+        <p class="auth-switch">
+          Згадали пароль?
+          <button type="button" data-auth-tab="login">Увійти</button>
+        </p>
+      </form>
+
+      <!-- Новий пароль: після переходу за посиланням з листа -->
+      <form class="auth-panel" id="auth-newpass" novalidate hidden>
+        <h2 class="auth-panel__title">Новий пароль</h2>
+        <p class="auth-panel__lead">Придумайте новий пароль для акаунта.</p>
+        <div class="field">
+          <label for="np-pass">Новий пароль</label>
+          <input
+            id="np-pass"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            required
+            minlength="8"
+            placeholder="Мінімум 8 символів"
+          />
+          <small class="field__error"></small>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg btn--block">
+          Зберегти пароль
+        </button>
       </form>
 
       <!-- Готово -->

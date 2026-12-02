@@ -184,13 +184,22 @@ Inter і Manrope лежать у `src/assets/fonts` (змінна вага, ли
 
 ## Прогрес і синхронізація
 
-Результати тестів і атласу, оцінки карток і серія днів зберігаються в `src/storage` (localStorage) і готові до обміну з Supabase:
+Результати тестів і атласу, оцінки карток і серія днів зберігаються в `src/storage` (localStorage) і синхронізуються з акаунтом Supabase:
 
 - `local-store.ts` — записи з часом зміни і чергою невідправлених змін; при злитті перемагає новіший запис;
-- `remote.ts` — інтерфейс `RemoteAdapter` (`pull` / `push`), приклад для Supabase — у коментарі файлу;
+- `remote.ts` — інтерфейс `RemoteAdapter` (`pull` / `push`), `supabase-remote.ts` — реалізація для Supabase;
 - `sync.ts` — синхронізує після змін, при поверненні мережі і при поверненні на вкладку.
 
-Щоб увімкнути Supabase, після входу користувача викличте `setRemote(supabaseAdapter)`, після виходу — `setRemote(null)`.
+Після входу `services/auth.service.ts` підключає сервер (`setRemote`), після виходу відключає і стирає локальну копію.
+
+## Supabase (база, акаунти, контент)
+
+Як налаштувати — покроково в [supabase/README.md](supabase/README.md). Коротко:
+
+- `supabase/migrations/` — таблиці й правила доступу; `npm run db:seed` → `supabase/seed.sql` з контентом із `src/db/tables`.
+- `.env` (див. `.env.example`): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `CONTENT_SOURCE=local|supabase`.
+- `CONTENT_SOURCE=supabase` — під час збірки контент і SEO-сторінки беруться з бази (`plugins/content.ts`).
+- Без змінних Supabase сайт працює як раніше: без акаунтів, контент із `src/db/tables`.
 
 ## Ширина сторінок
 

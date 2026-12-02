@@ -4,7 +4,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # кнопка «Run workflow» у вкладці Actions: перезібрати сайт після змін контенту в Supabase
   workflow_dispatch:
+  # щопонеділка: свіжий контент із бази, а безкоштовний проєкт Supabase не «засинає» через тиждень без запитів
+  schedule:
+    - cron: '0 6 * * 1'
 
 permissions:
   contents: read
@@ -35,6 +39,12 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ''
           # токен з Cloudflare → Web Analytics → Add a site (статистика відвідувань без cookies)
           CF_ANALYTICS_TOKEN: ''
+          # Supabase: Settings → Secrets and variables → Actions → вкладка Variables (не Secrets — ключ публічний)
+          # Поки змінних немає, сайт збирається з src/db/tables і працює без акаунтів, як раніше.
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          # контент і SEO-сторінки — з бази; змінна CONTENT_SOURCE=supabase ставиться після заповнення бази (npm run db:seed)
+          CONTENT_SOURCE: ${{ vars.CONTENT_SOURCE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

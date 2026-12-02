@@ -29,7 +29,20 @@
                 Як просувається навчання: результати за темами, структури, з
                 якими найчастіше помиляєтесь, серія днів та історія тестів.
               </p>
-              <p class="cab-local">
+              <p class="cab-local" data-signed-in>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M7 18a5 5 0 0 1-.6-10A6 6 0 0 1 18 8.5 4.5 4.5 0 0 1 17.5 18z"
+                  />
+                  <path d="m9.5 13 2 2 3.5-3.5" />
+                </svg>
+                <span
+                  >Прогрес зберігається у вашому акаунті і однаковий на всіх
+                  пристроях, де ви увійшли.
+                  <a href="#cab-data">Акаунт і дані</a></span
+                >
+              </p>
+              <p class="cab-local" data-signed-out>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="12" rx="2" />
                   <path d="M8 20h8M12 16v4" />
@@ -49,8 +62,14 @@
               </div>
               <p class="cab-streak__hint" data-streak-hint></p>
               <ul>
-                <li><b class="ok" data-streak-best>0</b><span>найдовша серія</span></li>
-                <li><b data-streak-days>0</b><span data-streak-days-label>днів з навчанням</span></li>
+                <li>
+                  <b class="ok" data-streak-best>0</b
+                  ><span>найдовша серія</span>
+                </li>
+                <li>
+                  <b data-streak-days>0</b
+                  ><span data-streak-days-label>днів з навчанням</span>
+                </li>
               </ul>
             </aside>
           </div>
@@ -71,7 +90,11 @@
           </div>
         </section>
 
-        <section class="cab-tiles" aria-label="Підсумок" data-cab-tiles></section>
+        <section
+          class="cab-tiles"
+          aria-label="Підсумок"
+          data-cab-tiles
+        ></section>
 
         <section class="cab-block" aria-labelledby="cab-cal-title">
           <div class="cab-block__head">
@@ -103,7 +126,10 @@
         <section class="cab-block" aria-labelledby="cab-hist-title">
           <div class="cab-block__head">
             <h2 id="cab-hist-title">Історія тестів</h2>
-            <a class="btn btn--outline btn--sm" href="/mistakes/" data-cab-mistakes-btn
+            <a
+              class="btn btn--outline btn--sm"
+              href="/mistakes/"
+              data-cab-mistakes-btn
               >Робота над помилками</a
             >
           </div>
@@ -113,9 +139,56 @@
           </button>
         </section>
 
-        <section class="cab-block cab-data" id="cab-data" aria-labelledby="cab-data-title">
+        <section
+          class="cab-block cab-data"
+          id="cab-data"
+          aria-labelledby="cab-data-title"
+        >
           <h2 id="cab-data-title">Ваші дані</h2>
-          <p>
+          <div class="cab-account" data-signed-in>
+            <p>
+              Ви увійшли як <b data-account-name></b>
+              <span data-account-email></span>. Прогрес зберігається в акаунті і
+              синхронізується між пристроями. Як ми обробляємо дані — у
+              <a href="/privacy/">політиці конфіденційності</a>.
+            </p>
+            <div class="cab-data__actions">
+              <button
+                type="button"
+                class="btn btn--outline btn--sm"
+                data-account-signout
+              >
+                Вийти з акаунта
+              </button>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm cab-account__delete"
+                data-account-delete
+              >
+                Видалити акаунт
+              </button>
+            </div>
+            <p class="cab-data__status" data-account-status role="status"></p>
+          </div>
+          <p data-signed-out>
+            <button
+              type="button"
+              class="cab-account__link"
+              data-auth-open="signup"
+            >
+              Зареєструйтесь
+            </button>
+            або
+            <button
+              type="button"
+              class="cab-account__link"
+              data-auth-open="login"
+            >
+              увійдіть</button
+            >, і прогрес із цього браузера перенесеться в акаунт та буде
+            доступний на всіх пристроях.
+          </p>
+          <p data-signed-out>
             Прогрес зберігається в пам’яті браузера (localStorage) лише на цьому
             пристрої. Він зникне, якщо очистити дані сайту або історію з
             cookies; у приватному режимі — після закриття вкладки; Safari на
@@ -124,12 +197,20 @@
             файл і потім відкрийте його там.
           </p>
           <div class="cab-data__actions">
-            <button type="button" class="btn btn--primary btn--sm" data-cab-export>
+            <button
+              type="button"
+              class="btn btn--primary btn--sm"
+              data-cab-export
+            >
               Завантажити копію прогресу
             </button>
             <label class="btn btn--outline btn--sm cab-import">
               Відновити з файлу
-              <input type="file" accept="application/json,.json" data-cab-import />
+              <input
+                type="file"
+                accept="application/json,.json"
+                data-cab-import
+              />
             </label>
           </div>
           <p class="cab-data__status" data-cab-data-status role="status"></p>

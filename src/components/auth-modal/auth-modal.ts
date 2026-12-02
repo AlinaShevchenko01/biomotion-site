@@ -1,14 +1,21 @@
-import { auth, type Level, type Role } from '@/services/auth.service';
+import {
+  auth,
+  PASSWORD_RECOVERY,
+  type Level,
+  type Role,
+} from '@/services/auth.service';
 import { isEmail, passwordScore } from '@/utils/validators';
 import { qs, qsa } from '@/utils/qs';
 
 /*
- * Спливаюче вікно реєстрації / входу.
- * Відправка йде через services/auth.service.ts — там зараз заглушка,
- * пізніше там буде Supabase. Цей файл міняти не доведеться.
+ * Спливаюче вікно реєстрації / входу, відновлення пароля і нового пароля.
+ * Відправка йде через services/auth.service.ts (Supabase).
  */
 
-export type AuthTab = 'signup' | 'login';
+export type AuthTab = 'signup' | 'login' | 'forgot' | 'newpass';
+const TABS: AuthTab[] = ['signup', 'login', 'forgot', 'newpass'];
+const asTab = (v: string | undefined | null): AuthTab =>
+  TABS.includes(v as AuthTab) ? (v as AuthTab) : 'signup';
 
 const STRENGTH_LABELS = [
   'Надійність пароля',
@@ -45,7 +52,9 @@ function validateInput(input: HTMLInputElement): boolean {
 
 function showTab(tab: AuthTab): void {
   if (!dialog) return;
-  dialog.querySelector<HTMLElement>('.auth-tabs')!.hidden = false;
+  // вкладки «Реєстрація / Вхід» — лише для цих двох форм
+  dialog.querySelector<HTMLElement>('.auth-tabs')!.hidden =
+    tab !== 'signup' && tab !== 'login';
   dialog.querySelector<HTMLElement>('#auth-done')!.hidden = true;
   dialog.querySelectorAll<HTMLElement>('form.auth-panel').forEach((form) => {
     form.hidden = form.id !== `auth-${tab}`;
@@ -74,45 +83,75 @@ export function closeAuth(): void {
   dialog?.close();
 }
 
-async function submitAuth(form: HTMLFormElement): Promise<void> {
+function showDone(title: string, text: string, toQuizzes = true): void {
   const d = dialog!;
-  const data = new FormData(form);
-  const str = (k: string) => String(data.get(k) ?? '').trim();
-  const isLogin = form.id === 'auth-login';
-  const submit = qs<HTMLButtonElement>('[type="submit"]', form)!;
-  submit.disabled = true;
-
-  const result = isLogin
-    ? await auth.signIn({
-        email: str('email'),
-        password: str('password'),
-        remember: data.has('remember'),
-      })
-    : await auth.signUp({
-        name: str('name'),
-        email: str('email'),
-        password: str('password'),
-        role: str('role') as Role,
-        level: str('level') as Level,
-        newsletter: data.has('news'),
-      });
-
-  submit.disabled = false;
-  if (result.error) {
-    const err = qs('.field__error', form);
-    if (err) err.textContent = result.error;
-    return;
-  }
-
   const done = qs('#auth-done', d)!;
-  qs('[data-done-title]', done)!.textContent = isLogin
-    ? 'Ви увійшли!'
-    : 'Акаунт створено!';
-  qs('[data-done-text]', done)!.textContent = isLogin
-    ? 'Продовжимо з того місця, де ви зупинились.'
-    : `Ми надіслали лист для підтвердження на ${str('email')}. А поки можна почати перший тест.`;
+  qs('[data-done-title]', done)!.textContent = title;
+  qs('[data-done-text]', done)!.textContent = text;
+  qs<HTMLElement>('.auth-done__actions .btn--green', done)!.hidden = !toQuizzes;
   qsa('form.auth-panel, .auth-tabs', d).forEach((el) => (el.hidden = true));
   done.hidden = false;
+}
+
+async function submitAuth(form: HTMLFormElement): Promise<void> {
+  const data = new FormData(form);
+  const str = (k: string) => String(data.get(k) ?? '').trim();
+  const submit = qs<HTMLButtonElement>('[type="submit"]', form)!;
+  submit.disabled = true;
+  const showError = (msg: string) => {
+    const err = qsa('.field__error', form).at(-1);
+    if (err) err.textContent = msg;
+  };
+
+  try {
+    if (form.id === 'auth-forgot') {
+      const r = await auth.resetPassword(str('email'));
+      if (r.error) return showError(r.error);
+      return showDone(
+        'Перевірте пошту',
+        `Якщо акаунт з адресою ${str('email')} існує, ми надіслали на неї посилання для нового пароля.`,
+        false,
+      );
+    }
+
+    if (form.id === 'auth-newpass') {
+      const r = await auth.updatePassword(str('password'));
+      if (r.error) return showError(r.error);
+      return showDone('Пароль змінено', 'Ви увійшли з новим паролем.');
+    }
+
+    const isLogin = form.id === 'auth-login';
+    const result = isLogin
+      ? await auth.signIn({
+          email: str('email'),
+          password: str('password'),
+          remember: data.has('remember'),
+        })
+      : await auth.signUp({
+          name: str('name'),
+          email: str('email'),
+          password: str('password'),
+          role: str('role') as Role,
+          level: str('level') as Level,
+          newsletter: data.has('news'),
+        });
+    if (result.error) return showError(result.error);
+
+    if (isLogin)
+      showDone('Ви увійшли!', 'Продовжимо з того місця, де ви зупинились.');
+    else if (result.needsConfirmation)
+      showDone(
+        'Майже готово!',
+        `Ми надіслали лист на ${str('email')}. Перейдіть за посиланням у ньому, щоб підтвердити email, і акаунт запрацює. Прогрес, який ви вже маєте в цьому браузері, перенесеться в акаунт після першого входу.`,
+      );
+    else
+      showDone(
+        'Акаунт створено!',
+        'Прогрес із цього браузера вже переноситься в акаунт.',
+      );
+  } finally {
+    submit.disabled = false;
+  }
 }
 
 function bindForm(form: HTMLFormElement): void {
@@ -159,7 +198,7 @@ export function initAuthModal(): void {
     );
     if (!trigger) return;
     e.preventDefault();
-    openAuth(trigger.dataset.authOpen === 'login' ? 'login' : 'signup');
+    openAuth(asTab(trigger.dataset.authOpen));
   });
 
   d.querySelectorAll('[data-auth-close]').forEach((b) =>
@@ -181,9 +220,7 @@ export function initAuthModal(): void {
     ),
   );
   d.querySelectorAll<HTMLButtonElement>('[data-auth-tab]').forEach((b) =>
-    b.addEventListener('click', () =>
-      showTab(b.dataset.authTab === 'login' ? 'login' : 'signup'),
-    ),
+    b.addEventListener('click', () => showTab(asTab(b.dataset.authTab))),
   );
 
   // показати / сховати пароль
@@ -208,11 +245,50 @@ export function initAuthModal(): void {
   });
 
   qsa<HTMLFormElement>('form.auth-panel', d).forEach(bindForm);
-  qsa<HTMLButtonElement>('.btn-social', d).forEach((b) =>
-    b.addEventListener('click', () => void auth.signInWithGoogle()),
+  qsa<HTMLButtonElement>('[data-google]', d).forEach((b) =>
+    b.addEventListener('click', async () => {
+      const form = b.closest('form')!;
+      const err = qs('[data-google-error]', form);
+      let acceptTerms = false;
+      if (b.dataset.google === 'signup') {
+        // і для Google потрібна згода з умовами
+        const terms = qs<HTMLInputElement>('[name="terms"]', form)!;
+        const termsErr = qs('.field__error--terms', form);
+        if (termsErr)
+          termsErr.textContent = terms.checked ? '' : MESSAGES.terms;
+        if (!terms.checked) {
+          terms.focus();
+          return;
+        }
+        acceptTerms = true;
+      }
+      b.disabled = true;
+      const r = await auth.signInWithGoogle(acceptTerms);
+      // при успіху браузер уже переходить на сторінку Google
+      b.disabled = false;
+      if (err) err.textContent = r.error ?? '';
+    }),
   );
+
+  // посилання з листа «Відновити пароль»: Supabase уже впустив людину — просимо новий пароль
+  window.addEventListener(PASSWORD_RECOVERY, () => openAuth('newpass'));
 
   // посилання виду /#login або /quizzes/#signup відкривають вікно одразу
   const hash = location.hash.slice(1);
   if (hash === 'login' || hash === 'signup') openAuth(hash);
+
+  // посилання з листа застаріло або вже використане
+  const params = new URLSearchParams(
+    hash.includes('error') ? hash : location.search,
+  );
+  if (params.get('error_description')) {
+    const expired = params.get('error_code') === 'otp_expired';
+    history.replaceState(history.state, '', location.pathname);
+    openAuth('login');
+    const err = qsa('#auth-login .field__error', d).at(-1);
+    if (err)
+      err.textContent = expired
+        ? 'Посилання з листа застаріло або вже використане. Увійдіть або попросіть новий лист через «Забули пароль?»'
+        : 'Не вдалося увійти. Спробуйте ще раз';
+  }
 }

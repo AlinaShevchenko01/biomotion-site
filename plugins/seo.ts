@@ -11,34 +11,37 @@
  *    працює і без JavaScript.
  * 3. sitemap.xml і robots.txt.
  *
- * Дані беруться з тих самих таблиць src/db/tables, що й на сайті.
+ * Дані беруться з того самого джерела, що й на сайті: src/db/tables або Supabase (plugins/content.ts).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import type { ArticleBlock, Level } from '../src/db/schema';
-import { rows as articles } from '../src/db/tables/articles';
-import { rows as articleSources } from '../src/db/tables/article_sources';
-import { rows as atlases } from '../src/db/tables/atlases';
-import { rows as decks } from '../src/db/tables/decks';
-import { rows as guideSources } from '../src/db/tables/guide_sources';
-import { rows as guideStructures } from '../src/db/tables/guide_structures';
-import { rows as guideTopics } from '../src/db/tables/guide_topics';
-import { rows as models3d } from '../src/db/tables/models3d';
-import { rows as questions } from '../src/db/tables/questions';
+import { getContent, type Content } from './content';
 import { plainTermText } from '../src/features/term-lang/term-markup';
-import { rows as quizzes } from '../src/db/tables/quizzes';
-import { rows as topics } from '../src/db/tables/topics';
-import { rows as anatomyTerms } from '../src/db/tables/anatomy_terms';
-import { rows as atlasTargets } from '../src/db/tables/atlas_targets';
-import { rows as cards } from '../src/db/tables/cards';
-import { rows as structures3d } from '../src/db/tables/structures3d';
 import {
   buildGraph,
   relatedTo,
   type RelKind,
 } from '../src/features/related/related-graph';
 import { relatedItemsHtml } from '../src/components/related/related-html';
+
+/** Таблиці контенту: з файлів або з Supabase (див. plugins/content.ts), заповнюються на початку closeBundle */
+let articles: Content['articles'] = [];
+let articleSources: Content['article_sources'] = [];
+let atlases: Content['atlases'] = [];
+let decks: Content['decks'] = [];
+let guideSources: Content['guide_sources'] = [];
+let guideStructures: Content['guide_structures'] = [];
+let guideTopics: Content['guide_topics'] = [];
+let models3d: Content['models3d'] = [];
+let questions: Content['questions'] = [];
+let quizzes: Content['quizzes'] = [];
+let topics: Content['topics'] = [];
+let anatomyTerms: Content['anatomy_terms'] = [];
+let atlasTargets: Content['atlas_targets'] = [];
+let cards: Content['cards'] = [];
+let structures3d: Content['structures3d'] = [];
 
 export interface SeoOptions {
   /** Повна адреса сайту з кінцевим слешем, напр. https://alinashevchenko01.github.io/biomotion-site/ */
@@ -516,8 +519,24 @@ export function seo(opts: SeoOptions): Plugin {
     // після html-partials: сторінки вже лежать як dist/<сторінка>/index.html
     closeBundle: {
       order: 'post',
-      handler() {
+      async handler() {
         if (command !== 'build' || !fs.existsSync(outDir)) return;
+        const c = await getContent();
+        articles = c.articles;
+        articleSources = c.article_sources;
+        atlases = c.atlases;
+        decks = c.decks;
+        guideSources = c.guide_sources;
+        guideStructures = c.guide_structures;
+        guideTopics = c.guide_topics;
+        models3d = c.models3d;
+        questions = c.questions;
+        quizzes = c.quizzes;
+        topics = c.topics;
+        anatomyTerms = c.anatomy_terms;
+        atlasTargets = c.atlas_targets;
+        cards = c.cards;
+        structures3d = c.structures3d;
         const assetsDir = path.join(outDir, 'assets');
         assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
 

@@ -3,6 +3,9 @@
   try {
     if (localStorage.getItem('bm-theme') === 'dark')
       document.documentElement.dataset.theme = 'dark';
+    // людина вже входила: одразу ховаємо «Увійти / Реєстрація», щоб кнопки не блимали (точно перевіряє auth.service.ts)
+    if (localStorage.getItem('bm-auth') || sessionStorage.getItem('bm-auth'))
+      document.documentElement.dataset.auth = 'in';
   } catch (e) {}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

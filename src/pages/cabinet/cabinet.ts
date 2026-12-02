@@ -1,5 +1,11 @@
 import { initLayout } from '@/core/layout';
 import {
+  auth,
+  AUTH_CHANGED,
+  currentAccount,
+  type User,
+} from '@/services/auth.service';
+import {
   getCabinetData,
   type CabinetData,
   type WeakSpot,
@@ -242,10 +248,9 @@ async function render(): Promise<void> {
 function initDataTools(): void {
   const status = qs('[data-cab-data-status]')!;
   qs('[data-cab-export]')!.addEventListener('click', () => {
-    const blob = new Blob(
-      [JSON.stringify(progress.exportBackup(), null, 1)],
-      { type: 'application/json' },
-    );
+    const blob = new Blob([JSON.stringify(progress.exportBackup(), null, 1)], {
+      type: 'application/json',
+    });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = `biomotion-progress-${new Date().toLocaleDateString('sv')}.json`;
@@ -273,7 +278,47 @@ function initDataTools(): void {
   });
 }
 
+function renderAccount(user: User | null): void {
+  if (!user) return;
+  qs('[data-account-name]')!.textContent = user.name || user.email;
+  qs('[data-account-email]')!.textContent = user.name ? `(${user.email})` : '';
+}
+
+function initAccountTools(): void {
+  const status = qs('[data-account-status]')!;
+  renderAccount(currentAccount());
+  window.addEventListener(AUTH_CHANGED, (e) => {
+    renderAccount((e as CustomEvent<User | null>).detail);
+    void render();
+  });
+
+  const signOut = qs<HTMLButtonElement>('[data-account-signout]')!;
+  signOut.addEventListener('click', async () => {
+    signOut.disabled = true;
+    await auth.signOut();
+    signOut.disabled = false;
+    qs('[data-cab-data-status]')!.textContent =
+      'Ви вийшли. Прогрес лишився в акаунті і повернеться, коли ви знову увійдете.';
+  });
+
+  const del = qs<HTMLButtonElement>('[data-account-delete]')!;
+  del.addEventListener('click', async () => {
+    const ok = window.confirm(
+      'Видалити акаунт? Профіль і весь прогрес на сервері буде стерто назавжди, відновити їх не вийде.\n\nПорада: спершу можна завантажити копію прогресу у файл.',
+    );
+    if (!ok) return;
+    del.disabled = true;
+    const r = await auth.deleteAccount();
+    del.disabled = false;
+    if (r.error) status.textContent = `Не вдалося видалити: ${r.error}.`;
+    else
+      qs('[data-cab-data-status]')!.textContent =
+        'Акаунт і весь прогрес на сервері видалено.';
+  });
+}
+
 initDataTools();
+initAccountTools();
 void render();
 // дані змінилися в іншій вкладці — оновлюємо
 window.addEventListener('storage', (e) => {

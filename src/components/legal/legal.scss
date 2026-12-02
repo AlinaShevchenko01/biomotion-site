@@ -1,0 +1,68 @@
+// Юридичні сторінки: «Політика конфіденційності» і «Умови користування»
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+@use '@/components/page-intro/page-intro';
+
+.legal {
+  max-width: 78ch;
+  padding: 40px 0 80px;
+  font-size: 16px;
+  line-height: 1.7;
+
+  h2 {
+    font-size: 22px;
+    margin: 36px 0 10px;
+  }
+  h2:first-child {
+    margin-top: 0;
+  }
+  p,
+  ul {
+    margin-bottom: 12px;
+  }
+  ul {
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+  a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  code {
+    font-size: 0.9em;
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: var(--bg-soft);
+  }
+}
+
+.legal-date {
+  color: var(--text-muted);
+}
+
+.legal-table {
+  width: 100%;
+  margin: 8px 0 16px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+
+  th,
+  td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-soft);
+  }
+
+  @include down(sm) {
+    display: block;
+    overflow-x: auto;
+  }
+}

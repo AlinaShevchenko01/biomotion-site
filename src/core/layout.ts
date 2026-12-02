@@ -11,6 +11,7 @@ import { initI18n } from '@/i18n/i18n';
 import { initThemeToggle } from '@/components/theme-toggle/theme-toggle';
 import { initLazyImages } from '@/utils/lazy-images';
 import { initSync } from '@/storage/sync';
+import { initAuth } from '@/services/auth.service';
 
 export function initLayout(): void {
   const page = document.body.dataset.page ?? '';
@@ -21,4 +22,5 @@ export function initLayout(): void {
   initThemeToggle();
   initLazyImages();
   initSync();
+  initAuth();
 }
