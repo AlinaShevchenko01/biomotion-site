@@ -40,6 +40,15 @@ export function initStudy(
     .querySelectorAll('[data-deck-title]')
     .forEach((el) => (el.textContent = deck.title));
 
+  // скільки карток колоди ще чекають сьогодні: нові і ті, що пора повторити
+  const updateLeft = () => {
+    const p = deckProgress(deck.cardIds, reviews);
+    const left = p.due + p.fresh;
+    $('study-left').textContent = left
+      ? `${left} ${pluralUk(left, ['лишилась', 'лишилось', 'лишилось'])} на сьогодні`
+      : 'на сьогодні все ✓';
+  };
+
   const render = () => {
     const c = cards[index];
     images.forEach((img) => {
@@ -63,11 +72,7 @@ export function initStudy(
       `${((index + 1) / cards.length) * 100}%`,
     );
 
-    const p = deckProgress(deck.cardIds, reviews);
-    const left = p.due + p.fresh;
-    $('study-left').textContent = left
-      ? `${left} ${pluralUk(left, ['лишилась', 'лишилось', 'лишилось'])} на сьогодні`
-      : 'на сьогодні все ✓';
+    updateLeft();
 
     // наступну картинку вантажимо заздалегідь, щоб не було паузи при перегортанні
     const next = cards[index + 1]?.image;
@@ -97,6 +102,8 @@ export function initStudy(
     $('sd-retry').hidden = ok === cards.length;
     $('study-pos').textContent = `Пройдено ${cards.length} з ${cards.length}`;
     $('study-bar').style.setProperty('--v', '100%');
+    // render() рахував до оцінки останньої картки — оновлюємо після неї
+    updateLeft();
     stage.hidden = true;
     done.hidden = false;
     if (section.getBoundingClientRect().top < 0)
