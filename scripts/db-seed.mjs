@@ -52,7 +52,39 @@ if (missing.length) {
   process.exit(1);
 }
 
-const ident = (c) => (/^[a-z_][a-z0-9_]*$/.test(c) && c !== 'group' ? c : `"${c}"`);
+// Зарезервовані слова SQL, які трапляються як назви колонок, беруться в лапки
+const RESERVED = new Set([
+  'group',
+  'check',
+  'order',
+  'user',
+  'default',
+  'table',
+  'select',
+  'where',
+  'limit',
+  'offset',
+  'primary',
+  'references',
+  'end',
+  'case',
+  'when',
+  'from',
+  'to',
+  'all',
+  'and',
+  'or',
+  'not',
+  'null',
+  'desc',
+  'asc',
+  'column',
+  'constraint',
+  'unique',
+  'grant',
+]);
+const ident = (c) =>
+  /^[a-z_][a-z0-9_]*$/.test(c) && !RESERVED.has(c) ? c : `"${c}"`;
 
 const parts = [
   '-- Згенеровано: npm run db:seed (scripts/db-seed.mjs). Не редагуйте вручну.',
@@ -62,7 +94,9 @@ const parts = [
 let total = 0;
 
 for (const table of ORDER) {
-  const mod = await import(pathToFileURL(path.join(tablesDir, `${table}.ts`)).href);
+  const mod = await import(
+    pathToFileURL(path.join(tablesDir, `${table}.ts`)).href
+  );
   const rows = mod.rows;
   if (!Array.isArray(rows) || !rows.length) continue;
 
@@ -77,7 +111,8 @@ for (const table of ORDER) {
 
   const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
   const json = JSON.stringify(rows);
-  if (json.includes('$json$')) throw new Error(`${table}: текст містить $json$`);
+  if (json.includes('$json$'))
+    throw new Error(`${table}: текст містить $json$`);
   const list = cols.map(ident).join(', ');
   const update = cols
     .filter((c) => c !== 'id')
