@@ -10,34 +10,83 @@
     <nav class="main-nav" id="main-nav" aria-label="Головне меню">
       <ul class="main-nav__list">
         <li><a href="/" data-nav="home" data-i18n="nav.home">Головна</a></li>
-        <li>
-          <a href="/quizzes/" data-nav="quizzes" data-i18n="nav.quizzes"
-            >Тести</a
+        <li class="nav-group" data-nav-group>
+          <button
+            type="button"
+            class="nav-group__toggle"
+            aria-expanded="false"
+            aria-controls="nav-practice"
           >
+            <span data-i18n="nav.practice">Практика</span>
+            <svg class="nav-group__chev" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M3 4.5 6 7.5 9 4.5" />
+            </svg>
+          </button>
+          <ul class="nav-group__menu" id="nav-practice">
+            <li>
+              <a href="/quizzes/" data-nav="quizzes">
+                <b data-i18n="nav.quizzes">Тести</b>
+                <small data-i18n="nav.quizzesDesc"
+                  >Питання з поясненням відповіді</small
+                >
+              </a>
+            </li>
+            <li>
+              <a href="/flashcards/" data-nav="flashcards">
+                <b data-i18n="nav.flashcards">Флеш-картки</b>
+                <small data-i18n="nav.flashcardsDesc"
+                  >Терміни з інтервальним повторенням</small
+                >
+              </a>
+            </li>
+            <li>
+              <a href="/atlas/" data-nav="atlas">
+                <b data-i18n="nav.atlas">Атлас</b>
+                <small data-i18n="nav.atlasDesc"
+                  >Знайдіть м'яз чи кістку на малюнку</small
+                >
+              </a>
+            </li>
+          </ul>
         </li>
-        <li>
-          <a
-            href="/flashcards/"
-            data-nav="flashcards"
-            data-i18n="nav.flashcards"
-            >Флеш-картки</a
+        <li class="nav-group" data-nav-group>
+          <button
+            type="button"
+            class="nav-group__toggle"
+            aria-expanded="false"
+            aria-controls="nav-theory"
           >
-        </li>
-        <li>
-          <a href="/guide/" data-nav="guide" data-i18n="nav.guide">Довідник</a>
-        </li>
-        <li>
-          <a href="/articles/" data-nav="articles" data-i18n="nav.articles"
-            >Статті</a
-          >
-        </li>
-        <li>
-          <a href="/atlas-3d/" data-nav="atlas3d" data-i18n="nav.atlas3d"
-            >3D-моделі</a
-          >
-        </li>
-        <li>
-          <a href="/atlas/" data-nav="atlas" data-i18n="nav.atlas">Атлас</a>
+            <span data-i18n="nav.theory">Теорія</span>
+            <svg class="nav-group__chev" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M3 4.5 6 7.5 9 4.5" />
+            </svg>
+          </button>
+          <ul class="nav-group__menu" id="nav-theory">
+            <li>
+              <a href="/guide/" data-nav="guide">
+                <b data-i18n="nav.guide">Довідник</b>
+                <small data-i18n="nav.guideDesc"
+                  >Кістки, м'язи, суглоби і рухи</small
+                >
+              </a>
+            </li>
+            <li>
+              <a href="/articles/" data-nav="articles">
+                <b data-i18n="nav.articles">Статті</b>
+                <small data-i18n="nav.articlesDesc"
+                  >Біомеханіка вправ з джерелами</small
+                >
+              </a>
+            </li>
+            <li>
+              <a href="/atlas-3d/" data-nav="atlas3d">
+                <b data-i18n="nav.atlas3d">3D-моделі</b>
+                <small data-i18n="nav.atlas3dDesc"
+                  >Ділянки тіла, які можна обертати</small
+                >
+              </a>
+            </li>
+          </ul>
         </li>
         <li>
           <a href="/about/" data-nav="about" data-i18n="nav.about"

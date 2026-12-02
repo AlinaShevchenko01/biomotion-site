@@ -1,7 +1,8 @@
 @use '@/styles/tokens' as *;
 @use '@/styles/mixins' as *;
 
-$nav-burger: 1240px;
+// нижче цієї ширини меню ховається під бургер; та сама межа — MOBILE у header.ts
+$nav-burger: 1023.98px;
 
 .site-header {
   position: sticky;
@@ -27,24 +28,36 @@ $nav-burger: 1240px;
 
   &__list {
     display: flex;
-    // відступи й шрифт стискаються разом з екраном, пункти не переносяться в два рядки
-    gap: clamp(12px, 1.3vw, 22px);
+    align-items: center;
+    gap: clamp(4px, 0.8vw, 12px);
     margin-left: clamp(8px, 1.6vw, 28px);
 
-    a {
+    > li > a,
+    .nav-group__toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
       white-space: nowrap;
-      font-weight: 500;
-      font-size: clamp(14px, 1.05vw, 15px);
+      font: 500 15px $font-body;
       color: var(--text-muted);
-      transition: color 0.2s;
+      transition:
+        color 0.2s,
+        background 0.2s;
 
-      &:hover,
-      &[aria-current='page'] {
+      &:hover {
         color: var(--blue);
       }
-      &[aria-current='page'] {
-        font-weight: 600;
+      &:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 1px;
       }
+    }
+    > li > a[aria-current='page'],
+    .nav-group.is-current > .nav-group__toggle {
+      color: var(--blue);
+      font-weight: 600;
     }
   }
 
@@ -57,13 +70,11 @@ $nav-burger: 1240px;
     .lang-switch {
       margin-right: 2px;
     }
-    // компактніші кнопки, щоб 8 пунктів меню вмістилися в один рядок
     .btn {
       padding-inline: 16px;
     }
   }
 
-  // нижче цієї ширини 8 пунктів меню і кнопки вже не вміщаються в один рядок — вмикаємо бургер
   @include down($nav-burger) {
     position: absolute;
     inset: $header-h 0 auto 0;
@@ -76,15 +87,21 @@ $nav-burger: 1240px;
     padding: 16px 20px 24px;
     box-shadow: 0 20px 30px rgba(11, 31, 68, 0.08);
 
+    // довге меню на низькому екрані прокручується, а не обрізається
+    max-height: calc(100dvh - #{$header-h});
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
     &.is-open {
       display: flex;
     }
     &__list {
       flex-direction: column;
+      align-items: stretch;
       gap: 4px;
       margin: 0;
 
-      a {
+      > li > a {
         display: block;
         padding: 10px 0;
         font-size: 17px;
@@ -93,6 +110,140 @@ $nav-burger: 1240px;
     &__actions {
       margin: 0;
       flex-wrap: wrap;
+    }
+  }
+}
+
+// Випадні групи «Практика» і «Теорія»
+.nav-group {
+  position: relative;
+
+  &__toggle {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  &__chev {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+  &.is-open &__toggle {
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+  &.is-open &__chev {
+    transform: rotate(180deg);
+  }
+
+  &__menu {
+    position: absolute;
+    top: 100%;
+    left: -8px;
+    z-index: 10;
+    display: none;
+    min-width: 290px;
+    margin-top: 8px;
+    padding: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px var(--shadow-color, rgba(11, 31, 68, 0.14));
+
+    // невидимий місток над меню: курсор переходить з кнопки на меню, і воно не закривається
+    &::before {
+      content: '';
+      position: absolute;
+      inset: -10px 0 auto;
+      height: 10px;
+    }
+
+    a {
+      display: grid;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: background 0.15s;
+
+      b {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--text);
+      }
+      small {
+        font-size: 13px;
+        color: var(--text-faint);
+      }
+      &:hover,
+      &:focus-visible {
+        background: var(--surface-2);
+        b {
+          color: var(--blue);
+        }
+      }
+      &:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: -2px;
+      }
+      &[aria-current='page'] {
+        background: var(--blue-soft);
+        b {
+          color: var(--blue);
+        }
+      }
+    }
+  }
+  &.is-open &__menu {
+    display: block;
+  }
+
+  // у мобільному меню групи завжди розгорнуті: назва групи — підпис над пунктами
+  @include down($nav-burger) {
+    &__toggle {
+      cursor: default;
+      padding: 14px 0 4px !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-faint) !important;
+      background: none !important;
+    }
+    &__chev {
+      display: none;
+    }
+    &__menu {
+      position: static;
+      display: block;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: none;
+
+      &::before {
+        content: none;
+      }
+      a {
+        padding: 9px 12px;
+        margin-inline: -12px;
+
+        b {
+          font-size: 17px;
+          font-weight: 500;
+          color: var(--text-muted);
+        }
+        // на телефоні без пояснень — меню коротше
+        small {
+          display: none;
+        }
+      }
     }
   }
 }
