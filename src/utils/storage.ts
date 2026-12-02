@@ -11,7 +11,14 @@ export const storage = {
     try {
       localStorage.setItem(key, value);
     } catch {
-      /* приватний режим — просто не зберігаємо */
+      /* приватний режим або сховище заповнене — просто не зберігаємо */
+    }
+  },
+  remove(key: string): void {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      /* приватний режим */
     }
   },
 };

@@ -1,0 +1,500 @@
+// Сторінка «Мій кабінет»
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+@use '@/components/page-intro/page-intro';
+
+.cab-hero .qhero-copy > p.cab-local {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 56ch;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-muted);
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  a {
+    color: var(--blue);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+// серія днів — у тій самій картці, що «Мій прогрес» у тестах
+.cab-streak {
+  grid-template-columns: 1fr;
+
+  .cab-streak__big {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+
+    b {
+      font-family: $font-head;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--streak);
+    }
+    span {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+  }
+  .cab-streak__hint {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted);
+    margin: 4px 0 8px;
+  }
+  ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  li b.ok {
+    color: var(--green-text);
+  }
+}
+
+.cab {
+  display: grid;
+  gap: 28px;
+  padding-block: 32px 72px;
+
+  h2 {
+    font-size: 21px;
+    font-weight: 800;
+  }
+}
+
+.cab-empty {
+  text-align: center;
+  padding: 32px 20px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+
+  p {
+    max-width: 56ch;
+    margin: 8px auto 18px;
+    color: var(--text-muted);
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+// ---- плитки підсумку
+.cab-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+
+  @include down(1000px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @include down(560px) {
+    grid-template-columns: 1fr 1fr;
+
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+.cab-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.35;
+  transition: border-color 0.2s;
+
+  b {
+    font-family: $font-head;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--blue);
+
+    small {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-faint);
+    }
+    &.ok {
+      color: var(--ok-fg);
+    }
+    &.mid {
+      color: var(--warn-fg);
+    }
+    &.low {
+      color: var(--err-fg);
+    }
+  }
+}
+a.cab-tile:hover {
+  border-color: var(--blue);
+}
+
+// ---- блоки
+.cab-block {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  @include down(560px) {
+    padding: 18px 16px;
+  }
+  > h2 {
+    margin-bottom: 14px;
+  }
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 16px;
+  }
+}
+.cab-sub {
+  margin: -6px 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.cab-none {
+  font-size: 14.5px;
+  color: var(--text-muted);
+
+  a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+}
+
+.cab-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+
+  @include down(900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---- календар
+$cal-levels: (
+  0: var(--line),
+  1: color-mix(in srgb, var(--ok-fg) 28%, var(--surface)),
+  2: color-mix(in srgb, var(--ok-fg) 50%, var(--surface)),
+  3: color-mix(in srgb, var(--ok-fg) 75%, var(--surface)),
+  4: var(--ok-fg),
+);
+
+.cab-cal {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 3px; // місце для рамки «сьогодні»
+
+  &__days {
+    display: grid;
+    grid-template-rows: repeat(7, 16px);
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-faint);
+
+    span {
+      line-height: 16px;
+    }
+  }
+  &__grid {
+    display: grid;
+    grid-template-rows: repeat(7, 16px);
+    grid-auto-flow: column;
+    grid-auto-columns: 16px;
+    gap: 4px;
+  }
+  &__grid i {
+    border-radius: 4px;
+  }
+  i.is-today {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
+}
+.cab-cal i,
+.cab-legend i {
+  @each $l, $c in $cal-levels {
+    &[data-l='#{$l}'] {
+      background: $c;
+    }
+  }
+  &[data-l='f'] {
+    background: transparent;
+    border: 1px dashed var(--line);
+  }
+}
+.cab-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-faint);
+
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+}
+
+// ---- смужки
+.cab-bar {
+  @include progress-bar(8px);
+  --fill: var(--blue);
+
+  i {
+    background: var(--fill);
+  }
+
+  &.ok {
+    --fill: var(--ok-fg);
+  }
+  &.mid {
+    --fill: var(--warn-fg);
+  }
+  &.low {
+    --fill: var(--err-fg);
+  }
+}
+
+// ---- теми
+.cab-topics {
+  display: grid;
+  gap: 18px;
+}
+.cab-topic {
+  h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 4px 12px;
+    align-items: center;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+
+    > span {
+      color: var(--text-muted);
+      grid-row: span 2;
+    }
+    em {
+      font-style: normal;
+      color: var(--text-muted);
+
+      b {
+        color: var(--text);
+      }
+    }
+  }
+  &__extra {
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+}
+
+// ---- слабкі місця
+.cab-weak {
+  display: grid;
+  gap: 12px;
+}
+.cab-weak__item {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+
+  > a {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--blue);
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+.cab-weak__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+
+  b {
+    font-size: 15.5px;
+  }
+  i {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+}
+.cab-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.cab-weak__stat {
+  display: grid;
+  grid-template-columns: minmax(60px, 160px) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+// ---- історія
+.cab-history {
+  display: grid;
+}
+.cab-hist {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 0;
+  }
+  &__score {
+    flex: none;
+    width: 56px;
+    text-align: center;
+    padding: 6px 0;
+    border-radius: 10px;
+    font-family: $font-head;
+    font-weight: 800;
+    font-size: 15px;
+    border: 1px solid;
+
+    &.ok {
+      color: var(--ok-fg);
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+    &.mid {
+      color: var(--warn-fg);
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    &.low {
+      color: var(--err-fg);
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+  }
+  &__main {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+
+    a,
+    span {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    a:hover {
+      color: var(--blue);
+    }
+    small {
+      font-size: 13px;
+      color: var(--text-faint);
+    }
+  }
+}
+.cab-more {
+  margin-top: 8px;
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+// ---- дані
+.cab-data {
+  p {
+    max-width: 75ch;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  &__status {
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--text) !important;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+.cab-import {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  &:focus-within {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+}

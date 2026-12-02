@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Робота над помилками — BioMotion</title>
+    <meta
+      name="description"
+      content="Питання з тестів, де ви помилилися: правильна відповідь, пояснення і повторне проходження."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./mistakes.scss" />
+  </head>
+  <body data-page="cabinet" data-title-en="Review mistakes — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <section class="qhero">
+        <div class="container">
+          <nav class="crumbs" aria-label="Навігація">
+            <a href="/">Головна</a><span>/</span
+            ><a href="/cabinet/">Мій кабінет</a><span>/</span
+            ><span aria-current="page">Робота над помилками</span>
+          </nav>
+          <div class="mis-hero">
+            <div>
+              <h1>Робота над помилками</h1>
+              <p>
+                Тут збираються питання з усіх тестів, де ваша остання відповідь
+                була помилковою. Перегляньте правильну відповідь і пояснення, а
+                потім пройдіть ці питання ще раз: правильна відповідь прибирає
+                питання зі списку.
+              </p>
+            </div>
+            <div class="mis-cta" data-mis-cta hidden>
+              <b data-mis-count>0</b>
+              <span data-mis-count-label>питань чекають</span>
+              <a
+                class="btn btn--primary btn--lg"
+                data-mis-start
+                href="/quiz/?id=mistakes"
+                >Пройти всі →</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container mis">
+        <p class="mis-loading" data-mis-loading>Завантаження…</p>
+        <section class="mis-empty" data-mis-empty hidden>
+          <h2>Помилок немає 🎉</h2>
+          <p>
+            Або ви ще не проходили тестів, або всі помилки вже виправлено. Нові
+            з’являться тут після наступного тесту.
+          </p>
+          <div class="mis-empty__actions">
+            <a class="btn btn--primary" href="/quizzes/">До тестів</a>
+            <a class="btn btn--outline" href="/cabinet/">Мій кабінет</a>
+          </div>
+        </section>
+        <div class="mis-groups" data-mis-groups></div>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./mistakes.ts"></script>
+  </body>
+</html>

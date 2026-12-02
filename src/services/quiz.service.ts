@@ -106,3 +106,40 @@ export async function getArticleQuiz(
   const questions = await select('questions', { quiz_id: row.id });
   return questions.length ? toMeta(row, questions.length) : null;
 }
+
+/**
+ * «Робота над помилками»: один тест з питань різних тестів.
+ * refs — питання з відкритими помилками (у потрібному порядку); quizOf — з якого тесту кожне питання.
+ * Supabase: from('questions').select('*').in('id', ids)
+ */
+export async function getMistakesQuiz(
+  refs: { questionId: string; quizId: string }[],
+): Promise<{ quiz: Quiz; quizOf: Record<string, string> } | null> {
+  const quizIds = [...new Set(refs.map((r) => r.quizId))];
+  const quizzes = (await Promise.all(quizIds.map(getQuiz))).filter(
+    (q): q is Quiz => q !== null,
+  );
+  const byId = new Map(
+    quizzes.flatMap((q) => q.questions.map((qq) => [qq.id, { q, qq }] as const)),
+  );
+  const picked = refs
+    .map((r) => byId.get(r.questionId))
+    .filter((x) => x !== undefined);
+  if (!picked.length) return null;
+
+  return {
+    quiz: {
+      ...picked[0].q,
+      id: 'mistakes',
+      title: 'Робота над помилками',
+      description: 'Питання з різних тестів, де ваша остання відповідь була помилковою.',
+      articleId: undefined,
+      guideId: undefined,
+      questionCount: picked.length,
+      minutes: Math.max(1, Math.ceil(picked.length * MINUTES_PER_QUESTION)),
+      terms: Object.assign({}, ...quizzes.map((q) => q.terms)),
+      questions: picked.map((p) => p.qq),
+    },
+    quizOf: Object.fromEntries(picked.map((p) => [p.qq.id, p.q.id])),
+  };
+}

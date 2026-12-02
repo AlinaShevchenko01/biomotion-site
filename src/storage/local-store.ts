@@ -33,6 +33,13 @@ export interface LocalStore<T> {
   /** Злити записи з сервера: перемагає новіший updatedAt */
   merge(remote: StoredRecord<T>[], pulledAt: string): number;
   pulledAt(): string | null;
+  /** Усі записи разом із часом зміни — для резервної копії */
+  records(): StoredRecord<T>[];
+  /**
+   * Додати записи з резервної копії: перемагає новіший updatedAt.
+   * На відміну від merge, вони стають «вихідними» — сервер їх ще не бачив.
+   */
+  importRecords(records: StoredRecord<T>[]): number;
 }
 
 const PREFIX = 'bm-store:';
@@ -108,5 +115,28 @@ export function createStore<T>(name: string): LocalStore<T> {
       return changed;
     },
     pulledAt: () => read().pulledAt,
+    records: () => Object.values(read().records),
+    importRecords(incoming) {
+      const s = read();
+      let changed = 0;
+      incoming.forEach((r) => {
+        if (!r || typeof r.id !== 'string' || typeof r.updatedAt !== 'string')
+          return;
+        const mine = s.records[r.id];
+        if (!mine || mine.updatedAt < r.updatedAt) {
+          s.records[r.id] = { id: r.id, data: r.data, updatedAt: r.updatedAt };
+          if (!s.outbox.includes(r.id)) s.outbox.push(r.id);
+          changed++;
+        }
+      });
+      if (!changed) return 0;
+      write(s);
+      window.dispatchEvent(
+        new CustomEvent(STORE_CHANGED, {
+          detail: { store: name, local: true },
+        }),
+      );
+      return changed;
+    },
   };
 }

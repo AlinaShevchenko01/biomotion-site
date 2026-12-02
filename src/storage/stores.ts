@@ -1,23 +1,53 @@
 /**
- * Сховища даних користувача. Назва = назва таблиці в Supabase.
+ * Сховища даних користувача — єдине місце, де визначено, що зберігається в браузері.
+ * Назва сховища = назва таблиці в Supabase (див. remote.ts), ключ у localStorage = 'bm-store:<назва>'.
+ * Сторінки сюди не ходять: вони читають і пишуть через services/progress.service.ts.
+ *
+ * Схема (версія SCHEMA_VERSION):
+ *   quiz_attempts     id = quizId              QuizResult       — останній результат кожного тесту
+ *   quiz_history      id = quizId@finishedAt   QuizHistoryEntry — усі проходження (лише додаються)
+ *   question_stats    id = questionId          QuestionStat     — як відповідали на питання; відкриті помилки
+ *   card_reviews      id = cardId              CardReview       — остання оцінка картки
+ *   review_days       id = РРРР-ММ-ДД          true             — дні з повтореннями карток
+ *   activity_days     id = РРРР-ММ-ДД          ActivityDay      — дні з будь-яким навчанням (серія в кабінеті)
+ *   atlas_attempts    id = atlasId             AtlasResult
+ *   model3d_attempts  id = modelId             Model3dResult
+ *   find3d_stats      id = modelId:structureId Find3dStat
+ *
  * Нове сховище: createStore + registerStore тут — і воно саме синхронізуватиметься.
+ * Змінили формат даних — підніміть SCHEMA_VERSION і допишіть крок у migrations.ts.
  */
 import type {
+  ActivityDay,
   AtlasResult,
   CardReview,
   Find3dStat,
   Model3dResult,
+  QuestionStat,
+  QuizHistoryEntry,
   QuizResult,
 } from '@/services/progress.service';
-import { storage } from '@/utils/storage';
 import { createStore } from './local-store';
+import { runMigrations } from './migrations';
 import { registerStore } from './sync';
 
 export const quizAttempts = registerStore(
   createStore<QuizResult>('quiz_attempts'),
 );
+export const quizHistory = registerStore(
+  createStore<QuizHistoryEntry>('quiz_history'),
+);
+export const questionStats = registerStore(
+  createStore<QuestionStat>('question_stats'),
+);
 export const cardReviews = registerStore(
   createStore<CardReview>('card_reviews'),
+);
+/** Дні з повтореннями (id = РРРР-ММ-ДД) — для серії днів поспіль у флеш-картках */
+export const reviewDays = registerStore(createStore<true>('review_days'));
+/** Дні з будь-яким навчанням: тести, картки, атлас, 3D (id = РРРР-ММ-ДД) */
+export const activityDays = registerStore(
+  createStore<ActivityDay>('activity_days'),
 );
 export const atlasAttempts = registerStore(
   createStore<AtlasResult>('atlas_attempts'),
@@ -30,34 +60,28 @@ export const model3dAttempts = registerStore(
 export const find3dStats = registerStore(
   createStore<Find3dStat>('find3d_stats'),
 );
-/** Дні з повтореннями (id = РРРР-ММ-ДД) — для серії днів поспіль */
-export const reviewDays = registerStore(createStore<true>('review_days'));
 
-// перенесення прогресу зі старого формату (до появи сховища), один раз
-function migrate<T>(
-  oldKey: string,
-  put: (id: string, v: T) => void,
-  toEntries: (raw: unknown) => [string, T][],
-) {
-  const raw = storage.get(oldKey);
-  if (!raw) return;
-  try {
-    toEntries(JSON.parse(raw)).forEach(([id, v]) => put(id, v));
-  } catch {
-    /* пошкоджені старі дані просто пропускаємо */
-  }
-  try {
-    localStorage.removeItem(oldKey);
-  } catch {
-    /* приватний режим */
-  }
-}
-migrate<QuizResult>('bm-quiz-results', quizAttempts.put, (r) =>
-  Object.entries(r as Record<string, QuizResult>),
-);
-migrate<CardReview>('bm-card-reviews', cardReviews.put, (r) =>
-  Object.entries(r as Record<string, CardReview>),
-);
-migrate<true>('bm-review-days', reviewDays.put, (r) =>
-  (r as string[]).map((d) => [d, true]),
-);
+/** Усі сховища з даними користувача — для резервної копії */
+export const allStores = [
+  quizAttempts,
+  quizHistory,
+  questionStats,
+  cardReviews,
+  reviewDays,
+  activityDays,
+  atlasAttempts,
+  model3dAttempts,
+  find3dStats,
+];
+
+runMigrations({
+  quizAttempts,
+  quizHistory,
+  questionStats,
+  cardReviews,
+  reviewDays,
+  activityDays,
+  atlasAttempts,
+  model3dAttempts,
+  find3dStats,
+});

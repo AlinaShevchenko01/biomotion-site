@@ -3,14 +3,15 @@ import { progress } from '@/services/progress.service';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs } from '@/utils/qs';
 
-/** «Мій прогрес»: скільки тестів пройдено, середній результат і кількість помилок — з реальних даних. */
+/** «Мій прогрес»: скільки тестів пройдено, середній результат і відкриті помилки — з реальних даних. */
 export async function initMyStats(): Promise<void> {
   const box = qs('.mystats');
   if (!box) return;
 
-  const [quizzes, results] = await Promise.all([
+  const [quizzes, results, open] = await Promise.all([
     listQuizzes(),
     progress.getAllQuizResults(),
+    progress.getOpenMistakes(),
   ]);
   const done = quizzes.map((q) => results[q.id]).filter(Boolean);
   const avg = done.length
@@ -19,7 +20,8 @@ export async function initMyStats(): Promise<void> {
           done.length,
       )
     : null;
-  const mistakes = done.reduce((s, r) => s + r!.mistakes.length, 0);
+  // питання, де остання відповідь — помилка (правильна відповідь у «Роботі над помилками» їх прибирає)
+  const mistakes = open.length;
 
   qs('[data-stat-done]', box)!.textContent = String(done.length);
   qs('[data-stat-total]', box)!.textContent = `з ${quizzes.length}`;

@@ -595,7 +595,9 @@ export function seo(opts: SeoOptions): Plugin {
             file,
             html.replace('</head>', `  ${tags}\n  </head>`),
           );
-          sitemap.push({ route, priority: route === '' ? '1.0' : '0.9' });
+          // особисті сторінки (кабінет, помилки) мають <meta name="robots" content="noindex"> — не в sitemap
+          if (!/<meta\s+name="robots"\s+content="noindex/.test(html))
+            sitemap.push({ route, priority: route === '' ? '1.0' : '0.9' });
         }
 
         // 3. sitemap.xml і robots.txt

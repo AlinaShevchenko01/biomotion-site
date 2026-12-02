@@ -154,4 +154,26 @@
     grid-column: 1 / -1;
     margin-top: 12px;
   }
+  // кнопка + тихе посилання в кабінет під нею
+  .mystats-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-top: 12px;
+
+    .btn {
+      margin-top: 0;
+    }
+  }
+  .mystats-cabinet {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }

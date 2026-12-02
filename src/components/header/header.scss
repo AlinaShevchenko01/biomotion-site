@@ -334,3 +334,69 @@ $nav-burger: 1023.98px;
     }
   }
 }
+
+// Особистий кабінет: кругла кнопка з іконкою; у мобільному меню — з підписом
+.cabinet-link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+
+  &:hover,
+  &[aria-current='page'] {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+  &[aria-current='page'] {
+    background: var(--blue-soft);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @include down($nav-burger) {
+    width: auto;
+    padding: 0 16px 0 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+
+    .cabinet-link__label {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+  }
+}

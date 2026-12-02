@@ -68,6 +68,10 @@
   font-size: 13.5px !important;
   color: var(--text-faint) !important;
 
+  a {
+    color: var(--blue);
+    font-weight: 600;
+  }
   button {
     border: 0;
     background: none;

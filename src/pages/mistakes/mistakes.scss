@@ -1,0 +1,180 @@
+// Сторінка «Робота над помилками»
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+@use '@/components/page-intro/page-intro';
+
+.mis-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+
+  @include down(900px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+}
+.mis-cta {
+  display: grid;
+  justify-items: start;
+  gap: 2px 0;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: $shadow;
+
+  &[hidden] {
+    display: none;
+  }
+  b {
+    font-family: $font-head;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--err-fg);
+  }
+  span {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  @include down(560px) {
+    justify-items: stretch;
+  }
+}
+
+.mis {
+  padding-block: 32px 72px;
+}
+.mis-loading {
+  color: var(--text-muted);
+}
+.mis-empty {
+  text-align: center;
+  padding: 32px 20px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+
+  p {
+    max-width: 56ch;
+    margin: 8px auto 18px;
+    color: var(--text-muted);
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+.mis-groups {
+  display: grid;
+  gap: 36px;
+}
+.mis-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+
+  h2 {
+    font-size: 21px;
+    font-weight: 800;
+
+    span {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 9px;
+      border-radius: 999px;
+      font-size: 14px;
+      vertical-align: middle;
+      color: var(--err-fg);
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+    }
+  }
+}
+.mis-list {
+  display: grid;
+  gap: 12px;
+}
+// картка питання — як у результатах тесту
+.mistake {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 18px;
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+
+  > div {
+    min-width: 0;
+  }
+  img {
+    width: 120px;
+    height: 130px;
+    object-fit: contain;
+    background: #fff; // атласні картинки — на білому в обох темах
+    border-radius: 10px;
+    padding: 6px;
+  }
+  @include down(560px) {
+    grid-template-columns: 1fr;
+
+    img {
+      width: 100%;
+      max-width: 220px;
+      height: 160px;
+    }
+  }
+  h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+  }
+  p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+  &__right {
+    color: var(--ok-fg);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  &.no-media {
+    grid-template-columns: 1fr;
+  }
+}
+.mis-meta,
+.mis-credit {
+  display: block;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.mis-credit {
+  margin-top: 2px;
+}
+
+// довгі хлібні крихти на телефоні переносяться цілими пунктами
+.qhero .crumbs {
+  flex-wrap: wrap;
+
+  a,
+  span {
+    white-space: nowrap;
+  }
+}

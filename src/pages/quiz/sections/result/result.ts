@@ -36,6 +36,11 @@ export function showResult(
   quiz: Quiz,
   answers: Answers,
   onRetry: () => void,
+  opts: {
+    /** Скільки питань зараз чекає в «Роботі над помилками» (по всіх тестах) */
+    openMistakes?: number;
+    retryLabel?: string;
+  } = {},
 ): void {
   const root = qs('#result')!;
   const total = quiz.questions.length;
@@ -91,7 +96,17 @@ export function showResult(
     toGuide.hidden = false;
   }
 
-  qs('[data-r-retry]', root)!.onclick = onRetry;
+  const toMistakes = qs<HTMLAnchorElement>('[data-r-to-mistakes]', root)!;
+  const open = opts.openMistakes ?? 0;
+  toMistakes.hidden = open === 0;
+  toMistakes.textContent = `Робота над помилками (${open})`;
+  if (open === 0 && quiz.id === 'mistakes') {
+    qs('[data-r-retry]', root)!.hidden = true;
+  }
+
+  const retry = qs<HTMLButtonElement>('[data-r-retry]', root)!;
+  if (opts.retryLabel) retry.textContent = opts.retryLabel;
+  retry.onclick = onRetry;
   root.hidden = false;
   root.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

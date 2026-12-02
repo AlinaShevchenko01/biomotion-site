@@ -23,6 +23,7 @@ export const en: Record<string, string> = {
   'nav.atlas3dDesc': 'Body regions you can rotate',
   'nav.login': 'Log in',
   'nav.signup': 'Sign up',
+  'nav.cabinet': 'My dashboard',
   'nav.contacts': 'Contacts',
 
   'hero.tagline':
