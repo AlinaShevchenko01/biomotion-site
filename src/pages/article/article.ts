@@ -1,3 +1,4 @@
+import { initRelated } from '@/components/related/related';
 import { initLightbox } from '@/components/lightbox/lightbox';
 import { initLayout } from '@/core/layout';
 import { getArticle } from '@/services/article.service';
@@ -26,6 +27,7 @@ async function start(): Promise<void> {
     topics.find((t) => t.id === article.topicId),
   );
   if (quiz) renderArticleQuiz(quiz);
+  initRelated('article', article.id);
 }
 
 void start();

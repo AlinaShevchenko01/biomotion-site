@@ -11,6 +11,7 @@ import {
 import { escapeHtml } from '@/utils/escape-html';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs } from '@/utils/qs';
+import { nextStepsBox, renderNextSteps } from '@/components/related/related';
 
 /**
  * Картки колоди: клік або пробіл — перевернути, 1/2/3 — оцінити і перейти далі.
@@ -106,6 +107,15 @@ export function initStudy(
     updateLeft();
     stage.hidden = true;
     done.hidden = false;
+    // мало «знаю» — що перечитати про ці структури; багато — наступний крок
+    void renderNextSteps(nextStepsBox($('study-done').lastElementChild!), {
+      kind: 'deck',
+      id: deck.id,
+      score: (ok + hard / 2) / cards.length,
+      wrong: {
+        cards: [...answers].filter(([, r]) => r < 3).map(([id]) => id),
+      },
+    });
     if (section.getBoundingClientRect().top < 0)
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('sd-retry').hidden ? $('sd-again').focus() : $('sd-retry').focus();

@@ -6,6 +6,9 @@
  *    створюється окрема сторінка з власною адресою: /quiz/skeleton-overview/, /article/atp-resynthesis/ …
  *    У ній уже є свій <title>, опис, структуровані дані (schema.org) і основний текст,
  *    тож пошуковик бачить зміст ще до запуску JavaScript. Далі сторінку, як і раніше, малює її .ts-файл.
+ *    Унизу кожної такої сторінки — блок «Пов'язане» з готовими посиланнями на довідник, статті, тести,
+ *    картки, атлас і 3D з тієї самої теми (features/related/related-graph.ts): внутрішня перелінковка
+ *    працює і без JavaScript.
  * 3. sitemap.xml і robots.txt.
  *
  * Дані беруться з тих самих таблиць src/db/tables, що й на сайті.
@@ -26,6 +29,16 @@ import { rows as questions } from '../src/db/tables/questions';
 import { plainTermText } from '../src/features/term-lang/term-markup';
 import { rows as quizzes } from '../src/db/tables/quizzes';
 import { rows as topics } from '../src/db/tables/topics';
+import { rows as anatomyTerms } from '../src/db/tables/anatomy_terms';
+import { rows as atlasTargets } from '../src/db/tables/atlas_targets';
+import { rows as cards } from '../src/db/tables/cards';
+import { rows as structures3d } from '../src/db/tables/structures3d';
+import {
+  buildGraph,
+  relatedTo,
+  type RelKind,
+} from '../src/features/related/related-graph';
+import { relatedItemsHtml } from '../src/components/related/related-html';
 
 export interface SeoOptions {
   /** Повна адреса сайту з кінцевим слешем, напр. https://alinashevchenko01.github.io/biomotion-site/ */
@@ -45,6 +58,16 @@ const SECTIONS: Record<string, { route: string; name: string }> = {
   deck: { route: 'flashcards/', name: 'Флеш-картки' },
   'atlas-task': { route: 'atlas/', name: 'Інтерактивний атлас' },
   'model-3d': { route: 'atlas-3d/', name: '3D-моделі' },
+};
+
+/** Яка сторінка — який вид матеріалу в карті зв'язків */
+const PAGE_KIND: Record<string, RelKind> = {
+  quiz: 'quiz',
+  article: 'article',
+  'guide-topic': 'guide',
+  deck: 'deck',
+  'atlas-task': 'atlas',
+  'model-3d': 'model3d',
 };
 
 const LEVELS: Record<Level, string> = {
@@ -509,6 +532,21 @@ export function seo(opts: SeoOptions): Plugin {
           [];
 
         const details = detailPages();
+        const graph = buildGraph({
+          topics,
+          guide_topics: guideTopics,
+          guide_structures: guideStructures,
+          articles,
+          quizzes,
+          questions,
+          anatomy_terms: anatomyTerms,
+          decks,
+          cards,
+          atlases,
+          atlas_targets: atlasTargets,
+          models3d,
+          structures3d,
+        });
         const pages = fs
           .readdirSync(outDir, { withFileTypes: true })
           .filter(
@@ -539,6 +577,16 @@ export function seo(opts: SeoOptions): Plugin {
             ),
           );
           for (const p of list) {
+            // «Пов'язане»: ті самі посилання, що намалює скрипт сторінки
+            const related = relatedTo(
+              graph,
+              PAGE_KIND[page],
+              p.route.split('/')[1],
+            );
+            p.fill = [
+              ...(p.fill ?? []),
+              ['data-related-list', relatedItemsHtml(related, base)],
+            ];
             write(p.route, applyPage(template, p));
             sitemap.push({
               route: p.route,

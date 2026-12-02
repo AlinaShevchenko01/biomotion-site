@@ -1,4 +1,5 @@
 import { pageUrl } from '@/utils/url';
+import { nextStepsBox, renderNextSteps } from '@/components/related/related';
 import type { Quiz } from '@/services/content.types';
 import type { Answers } from '../player/player';
 import { qs } from '@/utils/qs';
@@ -83,6 +84,14 @@ export function showResult(
         )
         .join('')
     : '<li class="result-perfect">Помилок немає — тут порожньо 🙂</li>';
+
+  // слабкий результат — що саме перечитати; гарний — наступний крок
+  void renderNextSteps(nextStepsBox(qs('.result-head', root)!), {
+    kind: 'quiz',
+    id: quiz.id === 'mistakes' ? '' : quiz.id,
+    score: correct / total,
+    wrong: { questions: mistakes.map(({ q }) => q.id) },
+  });
 
   const toArticle = qs<HTMLAnchorElement>('[data-r-article]', root)!;
   if (quiz.articleId) {

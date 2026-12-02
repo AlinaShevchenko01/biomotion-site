@@ -3,3 +3,4 @@
 @use '../article/sections/content/content';
 @use './sections/content/content' as guide;
 @use '@/components/lightbox/lightbox';
+@use '@/components/related/related';

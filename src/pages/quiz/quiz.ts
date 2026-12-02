@@ -1,3 +1,4 @@
+import { initRelated } from '@/components/related/related';
 import { initLayout } from '@/core/layout';
 import { getMistakesQuiz, getQuiz } from '@/services/quiz.service';
 import type { Quiz } from '@/services/content.types';
@@ -44,6 +45,7 @@ async function start(): Promise<void> {
   }
   const { quiz, quizOf } = loaded;
   const isMistakes = quiz.id === MISTAKES_QUIZ_ID;
+  initRelated('quiz', isMistakes ? '' : quiz.id);
 
   runQuiz(quiz, async (answers) => {
     const results = quiz.questions.map((q, i) => ({

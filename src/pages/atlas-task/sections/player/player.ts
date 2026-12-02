@@ -4,6 +4,7 @@ import { progress } from '@/services/progress.service';
 import { escapeHtml } from '@/utils/escape-html';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs } from '@/utils/qs';
+import { nextStepsBox, renderNextSteps } from '@/components/related/related';
 
 /** На вузькому екрані панель стоїть над картинкою — після відповіді прокручуємо до пояснення */
 const narrow = () => window.matchMedia('(max-width: 960px)').matches;
@@ -36,7 +37,8 @@ export function runAtlas(atlas: Atlas): void {
 
   const total = atlas.targets.length;
   let index = 0;
-  let results: { name: string; correct: boolean; tries: number }[] = [];
+  let results: { id: string; name: string; correct: boolean; tries: number }[] =
+    [];
   let answered = false;
   let tries = 0;
   let busy = false;
@@ -75,7 +77,12 @@ export function runAtlas(atlas: Atlas): void {
     zones.dataset.state = correct ? 'ok' : 'skip';
     drawZones(res);
     stage.classList.add('is-answered');
-    results.push({ name: res.name, correct, tries });
+    results.push({
+      id: atlas.targets[index].id,
+      name: res.name,
+      correct,
+      tries,
+    });
 
     $('verdict').textContent = correct
       ? tries > 1
@@ -143,6 +150,15 @@ export function runAtlas(atlas: Atlas): void {
           `<li class="${r.correct ? 'is-ok' : 'is-err'}"><b>${r.correct ? '✓' : '—'}</b> ${escapeHtml(r.name)}<span>${r.correct ? (r.tries > 1 ? `з ${r.tries}-ї спроби` : 'з першої спроби') : 'пропущено'}</span></li>`,
       )
       .join('');
+    // що повторити про пропущені структури або наступний крок
+    void renderNextSteps(nextStepsBox(qs('.atlas-actions', root)!), {
+      kind: 'atlas',
+      id: atlas.id,
+      score: correct / total,
+      wrong: {
+        atlasTargets: results.filter((r) => !r.correct).map((r) => r.id),
+      },
+    });
   };
 
   // pointerdown каже, чим натиснули (миша, палець, стилус), click — що це було саме натискання, а не прокрутка

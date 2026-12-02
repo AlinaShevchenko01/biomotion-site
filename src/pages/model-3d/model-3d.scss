@@ -2,6 +2,7 @@
 @use '@/components/crumbs/crumbs';
 @use '@/components/progress-bar/progress-bar';
 @use './sections/viewer/viewer';
+@use '@/components/related/related';
 
 .a3-page {
   background: linear-gradient(

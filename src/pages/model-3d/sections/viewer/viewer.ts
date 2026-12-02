@@ -213,6 +213,10 @@ export async function initViewer(): Promise<void> {
     onVisibility,
   );
   const find = initFind(model, () => scene!, byId, onVisibility);
+  // ?s=<id структури> — прийшли з «Знайди в 3D» (довідник, результати тесту): одразу опис цієї структури,
+  // а на моделі вона підсвітиться, щойно 3D відкриють
+  const preselect = queryParam('s');
+  if (preselect && byId.has(preselect)) explore.pick(preselect);
 
   // підказка з назвою під курсором — лише в огляді, щоб не підказувати в завданнях
   let mode: 'explore' | 'find' = 'explore';

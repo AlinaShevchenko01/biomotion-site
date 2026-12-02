@@ -1,3 +1,4 @@
+import { initRelated } from '@/components/related/related';
 import { initLayout } from '@/core/layout';
 import { getDeck } from '@/services/deck.service';
 import { progress } from '@/services/progress.service';
@@ -14,6 +15,7 @@ async function start(): Promise<void> {
   if (!deck) return showDeckError();
   setItemTitle(`${deck.title} — флеш-картки BioMotion`);
   initStudy(deck, reviews);
+  initRelated('deck', deck.id);
 }
 
 void start();
