@@ -174,8 +174,8 @@ export async function initViewer(): Promise<void> {
     scene.clearMarks();
     tip.hidden = true;
     qs('#a3-float')!.hidden = mode !== 'find';
+    explore.pick(null);
     if (mode === 'find') find.start();
-    else explore.pick(null);
   };
   section
     .querySelectorAll<HTMLButtonElement>('[data-mode]')
@@ -227,17 +227,31 @@ function initExplore(
         .join('') || '<p class="a3-empty">Нічого не знайдено</p>';
   };
 
+  const selBar = qs('#a3-sel')!;
+  const hint = qs('#a3-hint');
+
+  // Модель лишається на екрані: назва і «Сховати» з'являються поверх неї,
+  // а до опису (на телефоні він під моделлю) — кнопкою «Опис ↓»
   const pick = (id: string | null) => {
     if (selected) scene.mark(selected, null);
     selected = id && byId.has(id) ? id : null;
     listWrap.hidden = !!selected;
     infoWrap.hidden = !selected;
+    selBar.hidden = !selected;
+    if (hint) hint.hidden = !!selected;
     if (!selected) return;
     scene.mark(selected, 'select');
-    qs('#a3-info')!.innerHTML = infoHtml(byId.get(selected)!);
-    // на телефоні панель під моделлю — прокручуємо до опису
-    if (window.matchMedia('(max-width: 960px)').matches)
-      infoWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const s = byId.get(selected)!;
+    qs('#a3-sel-name')!.textContent = s.nameUk;
+    qs('#a3-info')!.innerHTML = infoHtml(s);
+  };
+
+  const hideSelected = () => {
+    if (!selected) return;
+    const id = selected;
+    pick(null);
+    scene.hide(id);
+    onVisibility();
   };
 
   search.addEventListener('input', renderList);
@@ -250,13 +264,12 @@ function initExplore(
     pick(id);
   });
   qs('#a3-back')!.addEventListener('click', () => pick(null));
-  qs('#a3-hide')!.addEventListener('click', () => {
-    if (!selected) return;
-    const id = selected;
-    pick(null);
-    scene.hide(id);
-    onVisibility();
-  });
+  qs('#a3-hide')!.addEventListener('click', hideSelected);
+  qs('#a3-sel-hide')!.addEventListener('click', hideSelected);
+  qs('#a3-sel-close')!.addEventListener('click', () => pick(null));
+  qs('#a3-sel-more')!.addEventListener('click', () =>
+    infoWrap.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+  );
 
   renderList();
   return { pick };

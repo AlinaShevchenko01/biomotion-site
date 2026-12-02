@@ -59,6 +59,25 @@
         структуру
       </p>
       <div class="a3-tip" id="a3-tip" hidden></div>
+      <!-- вибрана структура: назва і дії прямо над моделлю (на телефоні панель з описом нижче) -->
+      <div class="a3-sel" id="a3-sel" hidden>
+        <span class="a3-sel-name" id="a3-sel-name"></span>
+        <button type="button" class="a3-sel-btn" id="a3-sel-hide">
+          Сховати
+        </button>
+        <button type="button" class="a3-sel-btn a3-sel-more" id="a3-sel-more">
+          Опис ↓
+        </button>
+        <button
+          type="button"
+          class="a3-sel-x"
+          id="a3-sel-close"
+          aria-label="Зняти вибір"
+          title="Зняти вибір"
+        >
+          ✕
+        </button>
+      </div>
       <!-- на телефоні завдання дублюється поверх моделі, щоб не гортати до панелі -->
       <div class="a3-float" id="a3-float" hidden>
         <b id="a3-float-prompt"></b>

@@ -277,9 +277,13 @@ export class AnatomyScene {
     if (box.isEmpty()) return;
     const center = box.getCenter(new Vector3());
     const size = box.getSize(new Vector3());
-    const fov = (this.camera.fov * Math.PI) / 180;
-    // відстань, з якої модель цілком вміщується за висотою
-    const dist = (size.y / 2 / Math.tan(fov / 2)) * 1.12;
+    const tan = Math.tan((this.camera.fov * Math.PI) / 180 / 2);
+    // відстань, з якої модель цілком вміщується і за висотою, і за шириною (вузький екран телефона);
+    // запас — щоб модель не ховалася під кнопками шарів угорі та підказкою внизу
+    const margin = this.camera.aspect < 0.8 ? 1.3 : 1.12;
+    const dist =
+      Math.max(size.y / 2 / tan, size.x / 2 / (tan * this.camera.aspect)) *
+      margin;
     this.home.target.copy(center);
     this.home.position.set(center.x, center.y, center.z + dist);
     this.controls.minDistance = dist * 0.12;
@@ -293,6 +297,8 @@ export class AnatomyScene {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
+    // поки користувач не крутив модель, кадр підлаштовується під новий розмір (поворот телефона)
+    if (!this.userMoved && this.byMesh.size) this.fit();
     this.needsRender = true;
   }
 
