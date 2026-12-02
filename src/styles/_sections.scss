@@ -1,0 +1,58 @@
+@use 'mixins' as *;
+
+// Загальна розмітка розділів сторінки
+.section {
+  padding-block: 80px;
+
+  &--tight {
+    padding-top: 0;
+  }
+
+  @include down(md) {
+    padding-block: 56px;
+    &--tight {
+      padding-top: 0;
+    }
+  }
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+
+  h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 800;
+  }
+  p {
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  @include down(md) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.link-more {
+  color: var(--blue);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  @include down(lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
+}

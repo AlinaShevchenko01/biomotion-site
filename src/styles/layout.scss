@@ -1,0 +1,7 @@
+// Спільні стилі всіх сторінок: база, кнопки, шапка, підвал, вікно входу.
+// Підключається тегом <link> у components/head/head.html — так стилі готові до першого показу сторінки
+// і нічого не «смикається» під час переходу між розділами.
+@use './global';
+@use '@/components/header/header';
+@use '@/components/footer/footer';
+@use '@/components/auth-modal/auth-modal';

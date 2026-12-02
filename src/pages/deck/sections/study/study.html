@@ -1,0 +1,90 @@
+<!-- Картки однієї колоди. Дані підставляє study.ts -->
+<section class="study" id="study" aria-busy="true">
+  <nav class="crumbs" aria-label="Навігація">
+    <a href="/">Головна</a><span>/</span><a href="/flashcards/">Флеш-картки</a
+    ><span>/</span>
+    <span aria-current="page" data-deck-title></span>
+  </nav>
+
+  <header class="study-top">
+    <div>
+      <h1 class="study-title" data-deck-title></h1>
+      <p class="study-count">
+        <span id="study-pos"></span> · <span id="study-left"></span>
+      </p>
+    </div>
+    <ul class="study-keys">
+      <li><kbd>Пробіл</kbd> перевернути</li>
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> відповісти</li>
+    </ul>
+  </header>
+  <div class="qbar study-bar"><i id="study-bar" style="--v: 0%"></i></div>
+
+  <div class="study-stage" id="study-stage">
+    <button
+      class="fcard"
+      id="fcard"
+      type="button"
+      aria-label="Перевернути картку"
+    >
+      <span class="fcard-inner">
+        <span class="fcard-face fcard-front">
+          <span class="fcard-tag">Термін</span>
+          <span class="fcard-media"><img id="fc-img" alt="" /></span>
+          <span class="fcard-text">
+            <span class="fcard-term" id="fc-term"></span>
+            <span class="fcard-sub" id="fc-sub"></span>
+          </span>
+          <span class="fcard-tap">↻ Натисніть, щоб перевернути</span>
+        </span>
+        <span class="fcard-face fcard-back">
+          <span class="fcard-tag tag-green">Пояснення</span>
+          <span class="fcard-media"><img id="fc-img-back" alt="" /></span>
+          <span class="fcard-text">
+            <span class="fcard-def" id="fc-def"></span>
+            <span class="fcard-ex" id="fc-ex"></span>
+          </span>
+        </span>
+      </span>
+    </button>
+    <p class="fcard-credit" id="fc-credit"></p>
+
+    <div class="rate" role="group" aria-label="Як добре ви знали відповідь?">
+      <button type="button" class="rate-btn r-no" data-rate="1">
+        <b>Пропустити</b>
+      </button>
+      <button type="button" class="rate-btn r-hard" data-rate="2">
+        <b>Сумніваюсь</b>
+      </button>
+      <button type="button" class="rate-btn r-ok" data-rate="3">
+        <b>Знаю</b>
+      </button>
+    </div>
+  </div>
+
+  <!-- Підсумок після останньої картки -->
+  <div class="study-done" id="study-done" hidden>
+    <p class="study-done-tag">Колоду пройдено</p>
+    <h2 class="study-done-title" id="sd-title"></h2>
+    <ul class="study-done-stats">
+      <li class="sd-ok"><b id="sd-ok">0</b><span>знаю</span></li>
+      <li class="sd-hard"><b id="sd-hard">0</b><span>сумніваюсь</span></li>
+      <li class="sd-no"><b id="sd-no">0</b><span>пропущено</span></li>
+    </ul>
+    <div class="study-done-actions">
+      <button type="button" class="btn btn--primary" id="sd-retry">
+        Повторити помилки
+      </button>
+      <button type="button" class="btn btn--outline" id="sd-again">
+        Пройти ще раз
+      </button>
+      <a class="btn btn--outline" href="/flashcards/">До колод</a>
+    </div>
+  </div>
+</section>
+
+<section class="study-error" id="deck-error" hidden>
+  <h1>Колоду не знайдено</h1>
+  <p>Можливо, посилання застаріло. Оберіть колоду зі списку.</p>
+  <a class="btn btn--primary" href="/flashcards/">До всіх колод</a>
+</section>

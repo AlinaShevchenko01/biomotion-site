@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Атлас — BioMotion</title>
+    <meta
+      name="description"
+      content="Знайдіть структуру на картинці з анатомічного атласу і отримайте коротке пояснення."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./atlas-task.scss" />
+  </head>
+  <body data-page="atlas" data-title-en="Atlas — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main" class="atlas-page">
+      <div class="container atlas-wrap">
+        <include src="./sections/player/player.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./atlas-task.ts"></script>
+  </body>
+</html>

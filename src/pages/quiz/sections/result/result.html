@@ -1,0 +1,49 @@
+<!-- Результат тесту: відсоток, помилки з поясненнями, кнопки -->
+<section class="result" id="result" hidden aria-live="polite">
+  <div class="result-head">
+    <div class="ring result-ring">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" class="ring-bg" />
+        <circle
+          cx="60"
+          cy="60"
+          r="50"
+          class="ring-fg"
+          data-r-ring
+          style="--p: 0"
+        />
+      </svg>
+      <div class="ring-txt">
+        <b data-r-percent>0%</b><span data-r-count>0 з 10</span>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow result-eyebrow" data-r-quiz></span>
+      <h1 data-r-title>Готово!</h1>
+      <p data-r-text></p>
+      <div class="result-actions">
+        <button type="button" class="btn btn--primary btn--lg" data-r-retry>
+          Пройти ще раз
+        </button>
+        <a class="btn btn--outline btn--lg" href="/quizzes/">До всіх тестів</a>
+        <a
+          class="btn btn--outline btn--lg"
+          data-r-article
+          hidden
+          href="/articles/"
+          >← До статті</a
+        >
+      </div>
+      <p class="result-save">
+        Результат збережено в цьому браузері.
+        <button type="button" data-auth-open="signup">Зареєструйтесь</button>,
+        щоб він був на всіх пристроях.
+      </p>
+    </div>
+  </div>
+
+  <div class="result-mistakes" data-r-mistakes-wrap>
+    <h2>Робота над помилками</h2>
+    <ol data-r-mistakes></ol>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+<a class="skip-link" href="#main" data-i18n="skip">Перейти до змісту</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="/" aria-label="BioMotion — головна">
+      <img src="@/assets/images/logo.svg" alt="" width="40" height="40" />
+      <span>Bio<b>Motion</b></span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Головне меню">
+      <ul class="main-nav__list">
+        <li><a href="/" data-nav="home" data-i18n="nav.home">Головна</a></li>
+        <li>
+          <a href="/quizzes/" data-nav="quizzes" data-i18n="nav.quizzes"
+            >Тести</a
+          >
+        </li>
+        <li>
+          <a
+            href="/flashcards/"
+            data-nav="flashcards"
+            data-i18n="nav.flashcards"
+            >Флеш-картки</a
+          >
+        </li>
+        <li>
+          <a href="/articles/" data-nav="articles" data-i18n="nav.articles"
+            >Статті</a
+          >
+        </li>
+        <li>
+          <a href="/atlas-3d/" data-nav="atlas3d" data-i18n="nav.atlas3d"
+            >3D-моделі</a
+          >
+        </li>
+        <li>
+          <a href="/atlas/" data-nav="atlas" data-i18n="nav.atlas">Атлас</a>
+        </li>
+        <li>
+          <a href="/about/" data-nav="about" data-i18n="nav.about"
+            >Про проєкт</a
+          >
+        </li>
+      </ul>
+      <div class="main-nav__actions">
+        <div class="lang-switch" role="group" aria-label="Мова / Language">
+          <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Увімкнути темну тему"
+          title="Увімкнути темну тему"
+        >
+          <svg
+            class="theme-toggle__moon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"
+            />
+          </svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="btn btn--outline"
+          data-auth-open="login"
+          data-i18n="nav.login"
+        >
+          Увійти
+        </button>
+        <button
+          type="button"
+          class="btn btn--primary"
+          data-auth-open="signup"
+          data-i18n="nav.signup"
+        >
+          Реєстрація
+        </button>
+      </div>
+    </nav>
+
+    <button
+      class="burger"
+      type="button"
+      aria-controls="main-nav"
+      aria-expanded="false"
+      aria-label="Меню"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,12 @@
+// Хлібні крихти: Головна / Тести / …
+.crumbs {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-faint);
+  margin-bottom: 20px;
+
+  a:hover {
+    color: var(--blue);
+  }
+}

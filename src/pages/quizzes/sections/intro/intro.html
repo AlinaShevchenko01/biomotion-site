@@ -1,0 +1,60 @@
+<section class="qhero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Навігація">
+      <a href="/">Головна</a><span>/</span
+      ><span aria-current="page">Тести</span>
+    </nav>
+    <div class="qhero-row">
+      <div class="qhero-copy">
+        <h1>Тести</h1>
+        <p>
+          Перевірте знання з анатомії та біомеханіки. Після кожної відповіді є
+          коротке пояснення, тож тест — це теж навчання.
+        </p>
+        <label class="search"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" /></svg
+          ><input
+            type="search"
+            id="qsearch"
+            placeholder="Знайти тест: коліно, стопа, femur…"
+            aria-label="Пошук тестів"
+        /></label>
+      </div>
+      <aside class="mystats" aria-label="Мій прогрес">
+        <h2>Мій прогрес</h2>
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="ring-bg" />
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              class="ring-fg"
+              data-stat-ring
+              style="--p: 0"
+            />
+          </svg>
+          <div class="ring-txt">
+            <b data-stat-done>0</b><span data-stat-total>пройдено</span>
+          </div>
+        </div>
+        <ul>
+          <li><b data-stat-avg>—</b><span>середній результат</span></li>
+          <li>
+            <b class="err" data-stat-mistakes>0</b
+            ><span data-stat-mistakes-label>питань з помилками</span>
+          </li>
+        </ul>
+        <button
+          type="button"
+          class="btn btn--outline btn--sm"
+          data-auth-open="signup"
+        >
+          Робота над помилками →
+        </button>
+      </aside>
+    </div>
+  </div>
+</section>

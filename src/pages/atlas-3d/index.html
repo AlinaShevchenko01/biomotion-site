@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D-моделі — BioMotion</title>
+    <meta
+      name="description"
+      content="3D-моделі ділянок тіла: обертайте, вмикайте шари кісток і м'язів, натискайте на структури й перевіряйте себе в режимі «Знайди м'яз»."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./atlas-3d.scss" />
+  </head>
+  <body data-page="atlas3d" data-title-en="3D models — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <include src="./sections/intro/intro.html"></include>
+
+      <div class="container">
+        <include src="./sections/how/how.html"></include>
+        <include src="./sections/catalog/catalog.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./atlas-3d.ts"></script>
+  </body>
+</html>

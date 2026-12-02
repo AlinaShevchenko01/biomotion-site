@@ -1,0 +1,80 @@
+/**
+ * Англійські переклади. Українська — основна мова, тексти беруться прямо з HTML.
+ * Щоб перекласти текст: дайте елементу data-i18n="ключ" (або data-i18n-html для тексту з тегами)
+ * і допишіть ключ сюди.
+ */
+export const en: Record<string, string> = {
+  skip: 'Skip to content',
+  'nav.home': 'Home',
+  'nav.quizzes': 'Tests',
+  'nav.flashcards': 'Flashcards',
+  'nav.articles': 'Articles',
+  'nav.atlas3d': '3D models',
+  'nav.atlas': 'Atlas',
+  'nav.about': 'About',
+  'nav.login': 'Log in',
+  'nav.signup': 'Sign up',
+  'nav.contacts': 'Contacts',
+
+  'hero.tagline':
+    '<em>Anatomy</em> and <i>biomechanics</i> of movement, made simple',
+  'hero.text':
+    'Tests, flashcards and articles that explain what happens in the body during movement. For coaches, instructors and anyone who works with movement without a medical degree.',
+  'hero.cta1': 'Take your first test →',
+  'hero.cta2': 'Browse flashcards',
+  'hero.p1': 'No medical degree needed',
+  'hero.p2': 'Every answer explained',
+  'hero.p3': 'Free',
+
+  'formats.title': 'How to learn',
+  'formats.sub': 'Three formats that work together',
+  'formats.q': 'Tests',
+  'formats.qText': 'Test your knowledge by topic.',
+  'formats.q1': 'Bones and joints',
+  'formats.q2': 'Muscles and their functions',
+  'formats.q3': 'Biomechanics basics',
+  'formats.qBtn': 'Go to tests →',
+  'formats.f': 'Flashcards',
+  'formats.fText': 'Learn the terms fast, a few minutes a day.',
+  'formats.f1': 'Anatomical terms',
+  'formats.f2': 'Planes and axes of motion',
+  'formats.f3': 'Types of muscle work',
+  'formats.fBtn': 'Go to flashcards →',
+  'formats.a': 'Articles',
+  'formats.aText':
+    'Topic explainers and research reviews you can follow without a medical degree.',
+  'formats.a1': 'Topic explainers',
+  'formats.a2': 'New research',
+  'formats.a3': 'Practice for coaches',
+  'formats.aBtn': 'Read articles →',
+
+  'progress.title': 'Save your progress',
+  'progress.text':
+    'Create a free account to see your results and come back to the questions you got wrong.',
+  'progress.f1': 'Results history',
+  'progress.f2': 'Review your mistakes',
+  'progress.f3': 'Progress by topic',
+  'progress.f4': 'Recommended articles',
+  'progress.btn': 'Sign up for free',
+  'progress.my': 'My progress',
+  'progress.t1': 'Bones and joints',
+  'progress.t2': 'Muscles',
+  'progress.t3': 'Biomechanics',
+  'progress.mistakes': '✕ 7 questions to review →',
+
+  'articles.title': 'New articles',
+  'articles.sub': 'Topic explainers and research reviews',
+  'articles.all': 'All articles →',
+
+  'soon.pill': 'Coming soon',
+  'soon.title': 'Difficulty levels',
+  'soon.text':
+    'Tests will be split into levels, from basics for beginners to in-depth movement analysis.',
+  'soon.l1': 'Basic',
+  'soon.l2': 'Intermediate',
+  'soon.l3': 'Advanced',
+
+  'footer.dev': 'Developed by',
+  'footer.disclaimer':
+    'BioMotion materials are for education only and do not replace a doctor’s consultation, diagnosis or treatment.',
+};

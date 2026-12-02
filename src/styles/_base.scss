@@ -1,0 +1,168 @@
+@use 'tokens' as *;
+
+// Запасні шрифти з підігнаними розмірами: поки Inter і Manrope вантажаться з Google Fonts,
+// текст займає те саме місце, тож після підвантаження сторінка не «смикається».
+// Цифри пораховані з метрик самих шрифтів відносно Arial.
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 107.48%;
+  ascent-override: 90.14%;
+  descent-override: 22.44%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 100.58%;
+  ascent-override: 105.98%;
+  descent-override: 29.83%;
+  line-gap-override: 0%;
+}
+
+:root {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+  --radius: #{$radius};
+  --radius-lg: #{$radius-lg};
+  --shadow: #{$shadow};
+  --font-head: #{$font-head};
+  --font-body: #{$font-body};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  // місце під смугу прокрутки зарезервоване завжди — сторінки різної довжини не зсуваються вбік
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: $font-head;
+  margin: 0;
+  line-height: 1.2;
+}
+p {
+  margin: 0;
+}
+
+.container {
+  width: min(#{$container}, 100% - 40px);
+
+  @media (min-width: 1280px) {
+    width: min(#{$container}, 100% - 96px);
+  }
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 100;
+  background: var(--navy-bg);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+
+  &:focus {
+    left: 12px;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: $font-head;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--navy);
+
+  b {
+    color: var(--green);
+  }
+
+  &--light {
+    color: #fff;
+
+    b {
+      color: var(--mint);
+    }
+  }
+}
+
+.lang-switch {
+  display: flex;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+
+  button {
+    border: 0;
+    background: transparent;
+    padding: 8px 11px;
+    cursor: pointer;
+    font: 700 13px $font-body;
+    color: var(--text-faint);
+
+    &[aria-pressed='true'] {
+      background: var(--blue);
+      color: #fff;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

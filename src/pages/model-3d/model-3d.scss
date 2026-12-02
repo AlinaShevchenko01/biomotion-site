@@ -1,0 +1,17 @@
+// Сторінка однієї 3D-моделі
+@use '@/components/crumbs/crumbs';
+@use '@/components/progress-bar/progress-bar';
+@use './sections/viewer/viewer';
+
+.a3-page {
+  background: linear-gradient(
+    180deg,
+    var(--page-top) 0,
+    var(--page-mid) 320px,
+    var(--bg) 640px
+  );
+}
+
+.a3-wrap {
+  padding-block: 32px 0;
+}

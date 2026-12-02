@@ -1,0 +1,446 @@
+@use 'sass:list';
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.deck-page {
+  background: linear-gradient(
+    180deg,
+    var(--page-top) 0,
+    var(--page-mid) 320px,
+    var(--bg) 640px
+  );
+}
+
+.deck-wrap {
+  max-width: 1040px;
+  padding-block: 32px 80px;
+}
+
+// поки дані вантажаться, блок не показуємо — щоб сторінка не стрибала
+.study[aria-busy='true'] {
+  visibility: hidden;
+  min-height: 100vh;
+}
+
+.study-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.study-title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.study-count {
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.study-keys {
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+
+  @include down(lg) {
+    display: none;
+  }
+}
+
+.study-bar {
+  height: 8px;
+  margin-bottom: 24px;
+
+  i {
+    transition: width 0.3s;
+  }
+}
+
+// темна панель, на якій лежить картка
+.study-stage {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 40px 40px 32px;
+  @include navy-panel;
+
+  @include down(md) {
+    padding: 22px 14px 24px;
+  }
+}
+
+.study-error {
+  text-align: center;
+  padding: 80px 0;
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+}
+
+// автор і ліцензія картинки
+.fcard-credit {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #a9bdd8;
+  text-align: center;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  &:empty {
+    display: none;
+  }
+}
+
+/* ---------- Картка ---------- */
+.fcard {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 440px;
+  perspective: 1400px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+
+  // «стос» карток позаду
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    height: 100%;
+    border-radius: 22px;
+  }
+  &::before {
+    left: 4%;
+    right: 4%;
+    bottom: -10px;
+    z-index: 0;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  &::after {
+    left: 8%;
+    right: 8%;
+    bottom: -20px;
+    z-index: -1;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 6px;
+    border-radius: 22px;
+  }
+  &.flipped .fcard-inner {
+    transform: rotateY(180deg);
+  }
+
+  @include down(md) {
+    height: 520px;
+  }
+}
+
+.fcard-inner {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+// лицьовий і зворотний бік: картинка з атласу зліва, текст справа
+.fcard-face {
+  @include paper;
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: #fff;
+  backface-visibility: hidden;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 56px 36px 44px;
+  text-align: left;
+  box-shadow: 0 18px 50px rgba(5, 15, 40, 0.35);
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px minmax(0, 1fr);
+    gap: 14px;
+    padding: 52px 18px 40px;
+    text-align: center;
+  }
+}
+
+.fcard-text {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+
+  @include down(md) {
+    justify-items: center;
+    align-self: start;
+  }
+}
+
+.fcard-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #fff, #f2fbf6);
+}
+
+.fcard-tag {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 4px 9px;
+  border-radius: 6px;
+
+  &.tag-green {
+    color: var(--green-dark);
+    background: var(--green-soft);
+  }
+}
+
+.fcard-media {
+  position: relative;
+  align-self: stretch;
+  min-height: 0;
+  display: block;
+  border-radius: 14px;
+  background: transparent;
+  overflow: hidden;
+
+  &[hidden] {
+    display: none;
+  }
+  // картинка вписується в рамку цілком, якою б високою не була
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.fcard-term {
+  font-family: $font-head;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.fcard-sub {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.fcard-tap {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.fcard-def {
+  font-family: $font-head;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  max-width: 40ch;
+
+  @include down(md) {
+    font-size: 17px;
+  }
+}
+.fcard-ex {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  background: var(--green-soft);
+  border-radius: 12px;
+  padding: 10px 14px;
+  max-width: 44ch;
+
+  b {
+    color: var(--green-dark);
+  }
+}
+
+/* ---------- Самооцінка ---------- */
+.rate {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+  margin-top: 10px;
+  @include down(md) {
+    gap: 8px;
+  }
+}
+
+.rate-btn {
+  display: grid;
+  gap: 2px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  padding: 15px 8px;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+  b {
+    font-size: 15px;
+  }
+
+  $variants: (
+    'r-no': (
+      var(--err-bg),
+      var(--err-fg),
+      var(--err-border),
+    ),
+    'r-hard': (
+      var(--warn-bg),
+      var(--warn-fg),
+      var(--warn-border),
+    ),
+    'r-ok': (
+      var(--ok-bg),
+      var(--ok-fg),
+      var(--ok-border),
+    ),
+  );
+  @each $name, $c in $variants {
+    &.#{$name} {
+      background: list.nth($c, 1);
+      color: list.nth($c, 2);
+      border-color: list.nth($c, 3);
+    }
+  }
+}
+
+/* ---------- Підсумок ---------- */
+.study-done {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 48px 32px 44px;
+  text-align: center;
+  @include navy-panel;
+
+  &[hidden] {
+    display: none;
+  }
+  @include down(md) {
+    padding: 32px 16px;
+  }
+}
+
+.study-done-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.study-done-title {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  color: #fff;
+}
+
+.study-done-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 150px));
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+
+  li {
+    display: grid;
+    gap: 2px;
+    padding: 16px 8px;
+    border-radius: 14px;
+    border: 1.5px solid;
+  }
+  b {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  span {
+    font-size: 14px;
+  }
+  .sd-ok {
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    border-color: var(--ok-border);
+  }
+  .sd-hard {
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    border-color: var(--warn-border);
+  }
+  .sd-no {
+    background: var(--err-bg);
+    color: var(--err-fg);
+    border-color: var(--err-border);
+  }
+  @include down(md) {
+    gap: 8px;
+    b {
+      font-size: 26px;
+    }
+  }
+}
+
+.study-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+
+  .btn--outline {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.55);
+    background: transparent;
+  }
+  .btn[hidden] {
+    display: none;
+  }
+}

@@ -1,0 +1,58 @@
+<!-- Проходження тесту. Вміст заповнює player.ts з даних src/data/quizzes -->
+<section class="player" id="player" aria-live="polite">
+  <nav class="crumbs" aria-label="Навігація">
+    <a href="/">Головна</a><span>/</span><a href="/quizzes/">Тести</a
+    ><span>/</span>
+    <span aria-current="page" data-quiz-title>Завантаження…</span>
+  </nav>
+
+  <header class="player-top">
+    <div>
+      <h1 class="player-title" data-quiz-title>Завантаження…</h1>
+      <p class="player-count">
+        <span data-q-pos>Питання 1 з 10</span> ·
+        <span data-q-score>0 правильних</span>
+      </p>
+    </div>
+    <ol class="player-dots" data-q-dots aria-hidden="true"></ol>
+  </header>
+  <div class="qbar player-bar"><i data-q-bar style="--v: 0%"></i></div>
+
+  <article class="qbox">
+    <figure class="qbox-media" data-q-media>
+      <img data-q-image alt="" width="320" height="420" fetchpriority="high" />
+      <figcaption class="qbox-credit" data-q-credit></figcaption>
+    </figure>
+
+    <div class="qbox-body">
+      <span class="eyebrow qbox-eyebrow" data-q-num>Питання 1</span>
+      <h2 class="qbox-text" data-q-text></h2>
+      <div
+        class="qbox-options"
+        data-q-options
+        role="group"
+        aria-label="Варіанти відповіді"
+      ></div>
+
+      <div class="qbox-feedback" data-q-feedback hidden>
+        <b data-q-verdict></b>
+        <p data-q-explain></p>
+      </div>
+
+      <div class="qbox-actions">
+        <span class="qbox-keys"
+          ><kbd>1</kbd>–<kbd>4</kbd> відповісти · <kbd>Enter</kbd> далі</span
+        >
+        <button type="button" class="btn btn--primary" data-q-next disabled>
+          Далі →
+        </button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="player-error" id="quiz-error" hidden>
+  <h1>Тест не знайдено</h1>
+  <p>Можливо, посилання застаріло. Оберіть тест зі списку.</p>
+  <a class="btn btn--primary" href="/quizzes/">До всіх тестів</a>
+</section>

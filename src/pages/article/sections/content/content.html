@@ -1,0 +1,94 @@
+<!-- Стаття. Текст, картинки і джерела підставляє content.ts з бази (src/db/tables/articles.ts і article_sources.ts) -->
+<article class="post" data-post aria-busy="true">
+  <header class="post-head">
+    <div class="container post-grid">
+      <div class="post-head-text">
+        <nav class="crumbs" aria-label="Навігація">
+          <a href="/">Головна</a><span>/</span><a href="/articles/">Статті</a
+          ><span>/</span><span aria-current="page" data-post-crumb></span>
+        </nav>
+        <span class="post-topic" data-post-topic></span>
+        <h1 data-post-title></h1>
+        <p class="post-lead" data-post-lead></p>
+        <ul class="post-meta" data-post-meta></ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="container post-grid">
+    <!-- Зміст статті: будується із заголовків, на широких екранах закріплений зліва -->
+    <nav class="post-toc" aria-label="Зміст статті">
+      <span class="post-toc-title">Зміст</span>
+      <ol data-post-toc></ol>
+    </nav>
+
+    <div class="post-main">
+      <div class="post-body" data-post-body></div>
+
+      <!-- «Перевір себе»: з'являється, якщо до статті є тест (quizzes.article_id) -->
+      <aside
+        class="post-check"
+        data-post-check
+        hidden
+        aria-labelledby="check-title"
+      >
+        <div>
+          <span class="eyebrow">Тест до статті</span>
+          <h2 id="check-title">Перевір себе</h2>
+          <p data-post-check-meta></p>
+        </div>
+        <a
+          class="btn btn--primary btn--lg"
+          data-post-check-link
+          href="/quizzes/"
+          >Пройти тест →</a
+        >
+      </aside>
+
+      <section class="post-sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Джерела</h2>
+        <ol data-post-sources></ol>
+      </section>
+
+      <!-- Підписка на канал: на комп'ютері QR для телефону, на телефоні лише кнопка -->
+      <aside class="post-tg" aria-labelledby="tg-title">
+        <div class="post-tg-text">
+          <h2 id="tg-title">Підписуйтесь на канал</h2>
+          <p>
+            Нові статті, тести і короткі розбори техніки в Telegram
+            @LearnBioMotion.
+          </p>
+          <a
+            class="btn btn--primary post-tg-btn"
+            href="https://t.me/LearnBioMotion"
+            target="_blank"
+            rel="noopener"
+            >Відкрити в Telegram ↗</a
+          >
+        </div>
+        <figure class="post-tg-qr">
+          <img
+            src="@/assets/images/telegram-qr.webp"
+            alt="QR-код Telegram-каналу @LearnBioMotion"
+            width="140"
+            height="140"
+            loading="lazy"
+          />
+          <figcaption>Наведіть камеру телефону</figcaption>
+        </figure>
+      </aside>
+
+      <p class="post-disclaimer">
+        Матеріал має освітню мету і не замінює консультацію лікаря чи
+        індивідуальну програму від фахівця.
+      </p>
+      <a class="btn btn--outline" href="/articles/">← Усі статті</a>
+    </div>
+  </div>
+</article>
+
+<section class="container post-error" data-post-error hidden>
+  <h1>Статтю не знайдено</h1>
+  <p>Можливо, посилання застаріло. Перегляньте всі статті.</p>
+  <a class="btn btn--primary" href="/articles/">До статей →</a>
+</section>

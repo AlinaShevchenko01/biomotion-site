@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BioMotion — анатомія та біомеханіка руху простою мовою</title>
+    <meta
+      name="description"
+      content="Тести, флеш-картки і статті з анатомії та біомеханіки руху для тренерів, інструкторів і всіх, хто працює з рухом без медичної освіти."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./home.scss" />
+  </head>
+  <body
+    data-page="home"
+    data-title-en="BioMotion — anatomy and biomechanics of movement, made simple"
+  >
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <include src="./sections/hero/hero.html"></include>
+      <include src="./sections/formats/formats.html"></include>
+      <include src="./sections/progress/progress.html"></include>
+      <include src="./sections/articles/articles.html"></include>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./home.ts"></script>
+  </body>
+</html>

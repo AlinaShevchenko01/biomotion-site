@@ -1,0 +1,6 @@
+// «Нові статті» на головній: картки ті самі, що в каталозі статей
+@use '@/components/topic-card/topic-card';
+
+#articles .qgrid {
+  position: relative;
+}

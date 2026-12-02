@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D-модель ноги — BioMotion</title>
+    <meta
+      name="description"
+      content="Обертайте 3D-модель ноги, вмикайте шари кісток і м'язів і натискайте на структури: назва, початок, прикріплення і функція з посиланням на підручник."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./model-3d.scss" />
+  </head>
+  <body data-page="atlas3d" data-title-en="3D models — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main" class="a3-page">
+      <div class="container a3-wrap">
+        <include src="./sections/viewer/viewer.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./model-3d.ts"></script>
+  </body>
+</html>

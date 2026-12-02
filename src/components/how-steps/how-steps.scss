@@ -1,0 +1,47 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+// Блок «Як це працює» з трьома кроками: стоїть над каталогом, щоб його було видно за будь-якої кількості карток
+.how {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 40px 0 0;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
+
+  > div {
+    padding: 8px;
+  }
+  h3 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+}
+
+.how-n {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-family: $font-head;
+  font-weight: 800;
+  margin-bottom: 12px;
+
+  &.n2 {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+}

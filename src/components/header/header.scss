@@ -1,0 +1,181 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+$nav-burger: 1180px;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--header-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    height: $header-h;
+    gap: 24px;
+  }
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 24px;
+
+  &__list {
+    display: flex;
+    // відступи й шрифт стискаються разом з екраном, пункти не переносяться в два рядки
+    gap: clamp(14px, 1.9vw, 32px);
+    margin-left: clamp(12px, 2.4vw, 40px);
+
+    a {
+      white-space: nowrap;
+      font-weight: 500;
+      font-size: clamp(14px, 1.05vw, 15px);
+      color: var(--text-muted);
+      transition: color 0.2s;
+
+      &:hover,
+      &[aria-current='page'] {
+        color: var(--blue);
+      }
+      &[aria-current='page'] {
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .lang-switch {
+      margin-right: 4px;
+    }
+  }
+
+  // нижче цієї ширини 6 пунктів меню і кнопки вже не вміщаються в один рядок — вмикаємо бургер
+  @include down($nav-burger) {
+    position: absolute;
+    inset: $header-h 0 auto 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px 24px;
+    box-shadow: 0 20px 30px rgba(11, 31, 68, 0.08);
+
+    &.is-open {
+      display: flex;
+    }
+    &__list {
+      flex-direction: column;
+      gap: 4px;
+      margin: 0;
+
+      a {
+        display: block;
+        padding: 10px 0;
+        font-size: 17px;
+      }
+    }
+    &__actions {
+      margin: 0;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+.burger {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 10px;
+
+  span {
+    display: block;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    margin: 5px 0;
+    transition:
+      transform 0.25s,
+      opacity 0.25s;
+  }
+
+  &[aria-expanded='true'] {
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+    }
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
+  @include down($nav-burger) {
+    display: block;
+  }
+}
+
+// Перемикач теми: місяць у світлій темі, сонце — у темній
+.theme-toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+
+  &:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  &__sun {
+    display: none;
+  }
+  &[aria-pressed='true'] {
+    .theme-toggle__moon {
+      display: none;
+    }
+    .theme-toggle__sun {
+      display: block;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+// Глобальні стилі: підключаються один раз у src/core/layout.ts
+@use 'base';
+@use 'theme';
+@use 'buttons';
+@use 'sections';
+@use 'typography';

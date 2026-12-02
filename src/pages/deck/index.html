@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Колода флеш-карток — BioMotion</title>
+    <meta
+      name="description"
+      content="Флеш-картки з анатомії руху з картинками з анатомічних атласів і повторенням через проміжки часу."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./deck.scss" />
+  </head>
+  <body data-page="flashcards" data-title-en="Flashcards — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main" class="deck-page">
+      <div class="container deck-wrap">
+        <include src="./sections/study/study.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./deck.ts"></script>
+  </body>
+</html>

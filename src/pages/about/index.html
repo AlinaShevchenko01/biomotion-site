@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Про проєкт — BioMotion</title>
+    <meta
+      name="description"
+      content="BioMotion пояснює анатомію і біомеханіку руху простою мовою. Лише рецензовані дослідження з посиланнями та ілюстрації з анатомічних атласів."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./about.scss" />
+  </head>
+  <body data-page="about" data-title-en="About — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <include src="./sections/intro/intro.html"></include>
+
+      <div class="container">
+        <include src="./sections/principles/principles.html"></include>
+        <include src="./sections/formats/formats.html"></include>
+        <include src="./sections/team/team.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./about.ts"></script>
+  </body>
+</html>

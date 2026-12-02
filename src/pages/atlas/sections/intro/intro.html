@@ -1,0 +1,62 @@
+<section class="qhero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Навігація">
+      <a href="/">Головна</a><span>/</span
+      ><span aria-current="page">Атлас</span>
+    </nav>
+    <div class="qhero-row">
+      <div class="qhero-copy">
+        <h1>Інтерактивний атлас</h1>
+        <p>
+          Картинка з анатомічного атласу і завдання: знайдіть потрібну кістку чи
+          м'яз і позначте її. Одразу видно, чи влучили, і що це за структура.
+        </p>
+        <label class="search"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" /></svg
+          ><input
+            type="search"
+            id="qsearch"
+            placeholder="Знайти: скелет, ключиця, femur…"
+            aria-label="Пошук в атласі"
+        /></label>
+      </div>
+      <aside class="mystats" aria-label="Мій прогрес в атласі">
+        <h2>Мій прогрес</h2>
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="ring-bg" />
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              class="ring-fg"
+              data-stat-ring
+              style="--p: 0"
+            />
+          </svg>
+          <div class="ring-txt">
+            <b data-stat-found>0</b><span data-stat-total>знайдено</span>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <b data-stat-done>0</b
+            ><span data-stat-done-label>вправ пройдено</span>
+          </li>
+          <li>
+            <b class="err" data-stat-missed>0</b
+            ><span data-stat-missed-label>структур не знайдено</span>
+          </li>
+        </ul>
+        <a
+          class="btn btn--outline btn--sm"
+          href="/atlas/#catalog"
+          data-stat-next
+          >Почати першу вправу →</a
+        >
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,302 @@
+@use 'sass:list';
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+// Блок «Зараз вчите»: картка, що перевертається, і кнопки самооцінки
+.study {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: center;
+  margin: 28px 0 8px;
+  padding: 36px 40px;
+  @include navy-panel;
+
+  h2 {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+  .qbar {
+    background: rgba(255, 255, 255, 0.15);
+
+    i {
+      transition: width 0.3s;
+    }
+  }
+
+  @include down(lg) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px;
+  }
+  @include down(md) {
+    padding: 22px 18px 26px;
+  }
+}
+
+.study-info p {
+  font-size: 14px;
+  color: #a9bdd8;
+}
+
+.study kbd {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.study-keys {
+  margin-top: 26px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: #a9bdd8;
+
+  @include down(lg) {
+    display: none;
+  }
+}
+
+.study-main {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}
+
+/* ---------- Картка ---------- */
+.fcard {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 300px;
+  perspective: 1400px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+
+  // «стос» карток позаду
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    height: 100%;
+    border-radius: 22px;
+  }
+  &::before {
+    left: 4%;
+    right: 4%;
+    bottom: -10px;
+    z-index: 0;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  &::after {
+    left: 8%;
+    right: 8%;
+    bottom: -20px;
+    z-index: -1;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 6px;
+    border-radius: 22px;
+  }
+  &.flipped .fcard-inner {
+    transform: rotateY(180deg);
+  }
+
+  @include down(md) {
+    height: 280px;
+  }
+}
+
+.fcard-inner {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+  transform-style: preserve-3d;
+}
+
+.fcard-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  background: #fff;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 36px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(5, 15, 40, 0.35);
+
+  @include down(md) {
+    padding: 40px 20px 30px;
+  }
+}
+
+.fcard-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #fff, #f2fbf6);
+}
+
+.fcard-tag {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 4px 9px;
+  border-radius: 6px;
+
+  &.tag-green {
+    color: var(--green-dark);
+    background: var(--green-soft);
+  }
+}
+
+.fcard-ic {
+  width: 58px;
+  height: 78px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+
+  svg {
+    width: 40px;
+    height: 58px;
+  }
+
+  // картинка картки (якщо є в базі) замість силуету
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+  }
+}
+
+.fcard-term {
+  font-family: $font-head;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.fcard-sub {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+.fcard-tap {
+  position: absolute;
+  bottom: 16px;
+  font-size: 12.5px;
+  color: var(--text-faint);
+}
+.fcard-def {
+  font-family: $font-head;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+  max-width: 40ch;
+
+  @include down(md) {
+    font-size: 17px;
+  }
+}
+.fcard-ex {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  background: var(--green-soft);
+  border-radius: 12px;
+  padding: 10px 14px;
+  max-width: 44ch;
+
+  b {
+    color: var(--green-dark);
+  }
+}
+
+/* ---------- Самооцінка ---------- */
+.rate {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 14px;
+  transition: opacity 0.25s;
+
+  &.locked {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  @include down(md) {
+    gap: 8px;
+  }
+}
+
+.rate-btn {
+  display: grid;
+  gap: 2px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  padding: 12px 8px;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+  b {
+    font-size: 15px;
+  }
+  span {
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  $variants: (
+    'r-no': (
+      #fdecec,
+      #b42318,
+      #f7b4b6,
+    ),
+    'r-hard': (
+      #fef5e4,
+      #9a5b00,
+      #f8d79a,
+    ),
+    'r-ok': (
+      #e7f6ec,
+      #15803d,
+      #9eddb4,
+    ),
+  );
+  @each $name, $c in $variants {
+    &.#{$name} {
+      background: list.nth($c, 1);
+      color: list.nth($c, 2);
+      border-color: list.nth($c, 3);
+    }
+  }
+}

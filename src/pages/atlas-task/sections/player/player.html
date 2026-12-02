@@ -1,0 +1,77 @@
+<!-- Вправа атласу: картинка, на якій треба позначити структуру. Дані підставляє player.ts -->
+<section class="atlas" id="atlas" aria-busy="true">
+  <nav class="crumbs" aria-label="Навігація">
+    <a href="/">Головна</a><span>/</span><a href="/atlas/">Атлас</a
+    ><span>/</span>
+    <span aria-current="page" data-atlas-title></span>
+  </nav>
+
+  <div class="atlas-grid">
+    <figure class="atlas-figure">
+      <div class="atlas-stage" data-atlas-stage>
+        <img data-atlas-img alt="" draggable="false" />
+        <svg
+          class="atlas-zones"
+          data-atlas-zones
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        ></svg>
+        <span class="atlas-mark" data-atlas-mark hidden></span>
+      </div>
+      <figcaption class="atlas-credit" data-atlas-credit></figcaption>
+    </figure>
+
+    <div class="atlas-panel">
+      <h1 class="atlas-title" data-atlas-title></h1>
+      <p class="atlas-count">
+        <span data-atlas-pos></span> · <span data-atlas-score></span>
+      </p>
+      <div class="qbar atlas-bar"><i data-atlas-bar style="--v: 0%"></i></div>
+
+      <!-- завдання -->
+      <div class="atlas-task" data-atlas-task>
+        <span class="eyebrow">Завдання</span>
+        <h2 class="atlas-prompt" data-atlas-prompt></h2>
+        <p class="atlas-hint">
+          Клікніть або торкніться картинки там, де розташована ця структура.
+        </p>
+        <p class="atlas-verdict is-err" data-atlas-miss hidden>
+          ✗ Не тут. Спробуйте ще раз
+        </p>
+        <button type="button" class="btn btn--outline btn--sm" data-atlas-skip>
+          Пропустити
+        </button>
+      </div>
+
+      <!-- пояснення після відповіді -->
+      <div class="atlas-feedback" data-atlas-feedback hidden aria-live="polite">
+        <p class="atlas-verdict" data-atlas-verdict></p>
+        <h3 data-atlas-name></h3>
+        <p data-atlas-explanation></p>
+        <button type="button" class="btn btn--primary" data-atlas-next>
+          Далі →
+        </button>
+      </div>
+
+      <!-- підсумок -->
+      <div class="atlas-result" data-atlas-result hidden>
+        <span class="eyebrow">Результат</span>
+        <h2 data-atlas-total></h2>
+        <ul class="atlas-summary" data-atlas-summary></ul>
+        <div class="atlas-actions">
+          <button type="button" class="btn btn--primary" data-atlas-again>
+            Ще раз
+          </button>
+          <a class="btn btn--outline" href="/atlas/">До атласу</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atlas-error" id="atlas-error" hidden>
+  <h1>Вправу не знайдено</h1>
+  <p>Можливо, посилання застаріло. Оберіть вправу зі списку.</p>
+  <a class="btn btn--primary" href="/atlas/">До атласу</a>
+</section>

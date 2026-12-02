@@ -1,0 +1,45 @@
+// Дизайн-токени BioMotion. Палітра 60-30-10, шрифти Manrope + Inter.
+// Кольори доступні і як SCSS-змінні, і як CSS-змінні (для інлайн-стилів і JS).
+
+$colors: (
+  'blue': #1f5fd1,
+  'blue-dark': #174aa8,
+  'navy': #0b1f44,
+  'green': #0e9258,
+  'green-dark': #0b7a49,
+  'mint': #3ddc97,
+  'bg': #ffffff,
+  'bg-soft': #f5f7fa,
+  'blue-soft': #e3ecfb,
+  'green-soft': #e4f7ee,
+  'border': #dce5f2,
+  'text': #0b1f44,
+  'text-muted': #52627a,
+  'text-faint': #7a889c,
+  'ok': #16a34a,
+  'error': #e5484d,
+  'hint': #f5a524,
+);
+
+$font-head: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
+$font-body:
+  'Inter',
+  'Inter Fallback',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  sans-serif;
+
+$radius: 16px;
+$radius-lg: 24px;
+$shadow: 0 18px 50px rgba(11, 31, 68, 0.1);
+// Ширина вмісту сторінок (розрахована на екрани 1920 px). Щоб повернути попередній, вужчий варіант — поставте 1200px.
+$container: 1200px;
+$header-h: 76px;
+
+$breakpoints: (
+  'xl': 1100px,
+  'lg': 960px,
+  'md': 640px,
+  'sm': 560px,
+);

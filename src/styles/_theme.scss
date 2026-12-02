@@ -1,0 +1,54 @@
+// Світла (за замовчуванням) і темна тема. Кольори — лише через CSS-змінні,
+// тож тема перемикається одним атрибутом <html data-theme="dark">.
+// Темна — не чорна, а глибока синя (як «нічні» режими GitHub і Slack).
+@use 'mixins' as *;
+
+:root {
+  @include light-vars;
+  // темні плашки (футер, «нічні» панелі) — однакові в обох темах
+  --navy-bg: #0b1f44;
+  --navy-bg-2: #163c86;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f1b33;
+  --bg-soft: #14223d;
+  --surface: #172742;
+  --surface-2: #1d2f4f;
+  --border: #2a3d60;
+  --line: #24365a;
+  --line-strong: #36507a;
+  --text: #e4ebf7;
+  --text-muted: #a5b3ca;
+  --text-faint: #7c8ba5;
+  --navy: #e4ebf7;
+  --blue: #4d84ec;
+  --blue-dark: #3a6fd6;
+  --blue-soft: #1e3560;
+  --green-dark: #3ddc97;
+  --green-soft: #133b30;
+  --page-top: #13223f;
+  --page-mid: #0f1b33;
+  --grid-line: rgba(120, 160, 230, 0.07);
+  --header-bg: rgba(15, 27, 51, 0.88);
+  --chip-bg: rgba(23, 39, 66, 0.92);
+  --chip-on: #3a6fd6;
+  --hero-glow: #1b3260;
+  --stage-1: #22365a;
+  --stage-2: #18294a;
+  --stage-3: #111f3a;
+  --ok-bg: #123a2a;
+  --ok-fg: #5fe0a0;
+  --ok-border: #1f6b48;
+  --warn-bg: #3a2d12;
+  --warn-fg: #f5b955;
+  --warn-border: #6e5523;
+  --err-bg: #3e1b22;
+  --err-fg: #ff8a8a;
+  --err-border: #7a3039;
+  --mark-bg: #4a3f14;
+  --shadow-color: rgba(0, 0, 0, 0.35);
+  --navy-bg: #0a1529;
+  --navy-bg-2: #1a3570;
+  color-scheme: dark;
+}

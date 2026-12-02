@@ -1,0 +1,27 @@
+// Блок «Як ми пишемо» праворуч від заголовка
+.principles-list {
+  grid-column: 1 / -1;
+  display: grid !important;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: block !important;
+    padding-left: 26px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-muted);
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--green);
+      font-weight: 800;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!-- Картки обраної колоди. Дані підставляє study.ts -->
+<section class="study" id="study" aria-label="Повторення" hidden>
+  <div class="study-info">
+    <span class="eyebrow">Зараз вчите</span>
+    <h2 data-study-title></h2>
+    <div class="qbar"><i id="study-bar" style="--v: 0%"></i></div>
+    <p><span id="study-pos"></span> · <span id="study-left"></span></p>
+    <ul class="study-keys">
+      <li><kbd>Пробіл</kbd> перевернути</li>
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> оцінити</li>
+    </ul>
+  </div>
+  <div class="study-main">
+    <button
+      class="fcard"
+      id="fcard"
+      type="button"
+      aria-label="Перевернути картку"
+    >
+      <span class="fcard-inner">
+        <span class="fcard-face fcard-front">
+          <span class="fcard-tag">Термін</span>
+          <span class="fcard-ic" id="fc-ic"></span>
+          <span class="fcard-term" id="fc-term"></span>
+          <span class="fcard-sub" id="fc-sub"></span>
+          <span class="fcard-tap">↻ Натисніть, щоб перевернути</span>
+        </span>
+        <span class="fcard-face fcard-back">
+          <span class="fcard-tag tag-green">Пояснення</span>
+          <span class="fcard-def" id="fc-def"></span>
+          <span class="fcard-ex" id="fc-ex"></span>
+        </span>
+      </span>
+    </button>
+    <div class="rate" role="group" aria-label="Як добре ви знали відповідь?">
+      <button type="button" class="rate-btn r-no" data-rate="1">
+        <b>Не знаю</b><span>&lt; 1 хв</span>
+      </button>
+      <button type="button" class="rate-btn r-hard" data-rate="2">
+        <b>Важко</b><span>10 хв</span>
+      </button>
+      <button type="button" class="rate-btn r-ok" data-rate="3">
+        <b>Знаю</b><span>3 дні</span>
+      </button>
+    </div>
+  </div>
+</section>

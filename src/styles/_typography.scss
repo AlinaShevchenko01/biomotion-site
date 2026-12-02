@@ -1,0 +1,19 @@
+@use 'tokens' as *;
+@use 'mixins' as *;
+
+// Дрібні текстові елементи, спільні для всього сайту
+.eyebrow {
+  @include eyebrow;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font: 600 12px $font-body;
+  text-align: center;
+}

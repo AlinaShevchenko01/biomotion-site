@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Статті — BioMotion</title>
+    <meta
+      name="description"
+      content="Статті з анатомії, біомеханіки і фізіології руху, засновані лише на рецензованих наукових дослідженнях."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./articles.scss" />
+  </head>
+  <body data-page="articles" data-title-en="Articles — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <include src="./sections/intro/intro.html"></include>
+
+      <div class="container">
+        <include src="./sections/catalog/catalog.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./articles.ts"></script>
+  </body>
+</html>

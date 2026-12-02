@@ -1,0 +1,63 @@
+<section class="qhero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Навігація">
+      <a href="/">Головна</a><span>/</span
+      ><span aria-current="page">3D-моделі</span>
+    </nav>
+    <div class="qhero-row">
+      <div class="qhero-copy">
+        <h1>3D-моделі</h1>
+        <p>
+          Оберіть ділянку тіла: обертайте модель, вмикайте шари кісток і м'язів,
+          натискайте на структури. А в режимі «Знайди м'яз» перевірте, чи
+          впізнаєте їх самі.
+        </p>
+        <label class="search"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" /></svg
+          ><input
+            type="search"
+            id="qsearch"
+            placeholder="Знайти: плече, хребет, біцепс…"
+            aria-label="Пошук 3D-моделей"
+        /></label>
+      </div>
+      <aside class="mystats" aria-label="Мій прогрес у 3D-моделях">
+        <h2>Мій прогрес</h2>
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="ring-bg" />
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              class="ring-fg"
+              data-stat-ring
+              style="--p: 0"
+            />
+          </svg>
+          <div class="ring-txt">
+            <b data-stat-found>0</b><span data-stat-total>знайдено</span>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <b data-stat-done>0</b
+            ><span data-stat-done-label>моделей пройдено</span>
+          </li>
+          <li>
+            <b class="err" data-stat-missed>0</b
+            ><span data-stat-missed-label>структур не знайдено</span>
+          </li>
+        </ul>
+        <a
+          class="btn btn--outline btn--sm"
+          href="/atlas-3d/#catalog"
+          data-stat-next
+          >Почати першу модель →</a
+        >
+      </aside>
+    </div>
+  </div>
+</section>

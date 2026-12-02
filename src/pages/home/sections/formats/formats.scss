@@ -1,0 +1,92 @@
+// Картки трьох форматів навчання
+.card {
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  h3 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  p {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+  ul {
+    font-size: 14px;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  li {
+    padding: 3px 0;
+
+    &::before {
+      content: '• ';
+    }
+  }
+
+  &-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+
+    svg {
+      width: 28px;
+      height: 28px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &-blue,
+  &-green {
+    color: #fff;
+
+    .card-icon {
+      background: rgba(255, 255, 255, 0.18);
+    }
+  }
+  &-blue {
+    background: var(--blue);
+    p,
+    li {
+      color: #dbe6ff;
+    }
+  }
+  &-green {
+    background: var(--green);
+    p,
+    li {
+      color: #ddf6ea;
+    }
+    .btn--white {
+      color: var(--green);
+
+      &:hover {
+        background: #e8f7ef;
+      }
+    }
+  }
+  &-light {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    p,
+    li {
+      color: var(--text-muted);
+    }
+    .card-icon {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+  }
+}

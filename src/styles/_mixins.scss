@@ -1,0 +1,103 @@
+@use 'sass:map';
+@use 'tokens' as *;
+
+/// Медіазапит "до ширини": @include down(lg) { … }
+@mixin down($bp) {
+  $w: $bp;
+  @if map.has-key($breakpoints, $bp) {
+    $w: map.get($breakpoints, $bp);
+  }
+  @media (max-width: $w) {
+    @content;
+  }
+}
+
+/// Сітка в клітинку, як на шапках сторінок
+@mixin grid-bg($color: var(--grid-line), $size: 40px) {
+  background-image:
+    linear-gradient($color 1px, transparent 1px),
+    linear-gradient(90deg, $color 1px, transparent 1px);
+  background-size: $size $size;
+}
+
+/// Синя «нічна» плашка (блоки «Продовжити», «Зараз вчите»)
+@mixin navy-panel {
+  background: linear-gradient(135deg, var(--navy-bg), var(--navy-bg-2));
+  color: #fff;
+  border-radius: $radius-lg;
+}
+
+/// Прогрес-бар з градієнтом синій → зелений
+@mixin progress-bar($h: 6px) {
+  height: $h;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+
+  i {
+    display: block;
+    height: 100%;
+    width: var(--v);
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    border-radius: 4px;
+  }
+}
+
+@mixin eyebrow($color: var(--mint)) {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color;
+  margin-bottom: 6px;
+}
+
+/// Світлі значення. Також використовується для «паперових» блоків (картки з атласними
+/// картинками на білому тлі), які лишаються світлими навіть у темній темі.
+@mixin light-vars {
+  --bg: #ffffff;
+  --bg-soft: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #f7faff;
+  --border: #dce5f2;
+  --line: #e6ecf5;
+  --line-strong: #c9d7ee;
+  --text: #0b1f44;
+  --text-muted: #52627a;
+  --text-faint: #7a889c;
+  --navy: #0b1f44;
+  --blue: #1f5fd1;
+  --blue-dark: #174aa8;
+  --blue-soft: #e3ecfb;
+  --green-dark: #0b7a49;
+  --green-soft: #e4f7ee;
+  --page-top: #eef3fc;
+  --page-mid: #f5f7fa;
+  --grid-line: rgba(31, 95, 209, 0.06);
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --chip-bg: rgba(255, 255, 255, 0.92);
+  --chip-on: #0b1f44;
+  --hero-glow: #ffffff;
+  --stage-1: #ffffff;
+  --stage-2: #e9eff8;
+  --stage-3: #d6e0ef;
+  --ok-bg: #e7f6ec;
+  --ok-fg: #15803d;
+  --ok-border: #9eddb4;
+  --warn-bg: #fef5e4;
+  --warn-fg: #9a5b00;
+  --warn-border: #f8d79a;
+  --err-bg: #fdecec;
+  --err-fg: #b42318;
+  --err-border: #f7b4b6;
+  --mark-bg: #fff7d6;
+  --shadow-color: rgba(11, 31, 68, 0.1);
+  color-scheme: light;
+}
+
+/// Блок, що лишається світлим у будь-якій темі (картинки з атласів на білому тлі)
+@mixin paper {
+  @include light-vars;
+  color: var(--text);
+}

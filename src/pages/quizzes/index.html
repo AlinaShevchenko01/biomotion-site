@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Тести — BioMotion</title>
+    <meta
+      name="description"
+      content="Тести, флеш-картки і статті з анатомії та біомеханіки руху для тренерів, інструкторів і всіх, хто працює з рухом без медичної освіти."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./quizzes.scss" />
+  </head>
+  <body data-page="quizzes" data-title-en="Tests — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <include src="./sections/intro/intro.html"></include>
+
+      <div class="container">
+        <include src="./sections/how/how.html"></include>
+        <include src="./sections/catalog/catalog.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./quizzes.ts"></script>
+  </body>
+</html>

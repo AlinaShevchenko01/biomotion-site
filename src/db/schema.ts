@@ -1,0 +1,245 @@
+/**
+ * Схема локальної бази. Назви таблиць і колонок такі самі, як будуть у Supabase,
+ * тож при переїзді ці рядки просто імпортуються в базу (CSV або SQL insert).
+ *
+ *   topics    — теми каталогу (фільтри будуються з них)
+ *   quizzes   — тести                 questions — питання тестів (quiz_id → quizzes.id)
+ *   decks     — колоди флеш-карток    cards     — картки (deck_id → decks.id)
+ *   articles  — статті                article_sources — джерела статей (article_id → articles.id)
+ *
+ * Картинки лежать у db/storage/<bucket>/ — так само, як Supabase Storage.
+ */
+
+export type Level = 'b' | 'm' | 'a';
+
+/** Іконка: силует з підсвіченими точками [x, y, радіус] або схема (SVG path у полі 24×24). У базі — колонка jsonb. */
+export type ContentIcon =
+  | { kind: 'body'; points: [number, number, number][] }
+  | { kind: 'mech'; path: string };
+
+export interface TopicRow {
+  id: string;
+  title: string;
+  /** Порядок у фільтрі */
+  position: number;
+}
+
+/** Спільні колонки для всього, що показується в каталогах */
+interface CatalogRow {
+  id: string;
+  topic_id: string;
+  level: Level;
+  title: string;
+  description: string;
+  icon: ContentIcon;
+  /** Теги для пошуку: синоніми, латина, вправи, розмовні назви (у Supabase — text[]) */
+  tags: string[];
+  /** Обкладинка для картки в каталозі: файл у сховищі covers (лише атласи й посібники з відкритою ліцензією) */
+  cover?: string;
+  /** Автор і ліцензія обкладинки */
+  cover_credit?: string;
+  /** Дата додавання (РРРР-ММ-ДД). Нове показується першим */
+  created_at: string;
+}
+
+export interface QuizRow extends CatalogRow {
+  /** Стаття, до якої цей тест: після неї з'являється кнопка «Перевір себе» */
+  article_id?: string;
+}
+export type DeckRow = CatalogRow;
+
+/**
+ * Блок тексту статті (у базі — масив у колонці body jsonb).
+ * У тексті: **жирний** і посилання на джерела [1] або [1, 3] — номер = position у article_sources.
+ */
+export type ArticleBlock =
+  | { type: 'h2'; text: string }
+  | { type: 'p'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'note'; text: string }
+  | { type: 'table'; caption?: string; head: string[]; rows: string[][] }
+  /** Ілюстрація: image — шлях у сховищі article-images; credit — автор і ліцензія; source — сторінка оригіналу */
+  | {
+      type: 'figure';
+      image: string;
+      alt: string;
+      /** Розміри файлу в пікселях — щоб сторінка не стрибала, поки картинка вантажиться */
+      width: number;
+      height: number;
+      caption: string;
+      credit: string;
+      source: string;
+    };
+
+export interface ArticleRow extends CatalogRow {
+  /** Перший абзац під заголовком */
+  lead: string;
+  body: ArticleBlock[];
+  /** Дата останньої перевірки фактів (РРРР-ММ-ДД) */
+  reviewed_at?: string;
+}
+
+export type SourceKind =
+  | 'review'
+  | 'systematic-review'
+  | 'meta-analysis'
+  | 'study'
+  /** Позиція професійної асоціації (напр. ACSM), заснована на огляді досліджень */
+  | 'guideline';
+
+export interface ArticleSourceRow {
+  id: string;
+  article_id: string;
+  /** Номер у тексті: [1], [2]… */
+  position: number;
+  kind: SourceKind;
+  /** Бібліографічний опис: автори, назва, журнал, рік */
+  citation: string;
+  /** Посилання на оригінал (DOI або сторінка журналу) */
+  url: string;
+  /** Посилання на PubMed, якщо є */
+  pubmed?: string;
+}
+
+export interface QuestionRow {
+  id: string;
+  quiz_id: string;
+  position: number;
+  text: string;
+  /** Шлях у сховищі quiz-images */
+  image?: string;
+  image_alt?: string;
+  /** Автор і ліцензія картинки — показується підписом під нею */
+  image_credit?: string;
+  options: string[];
+  /** Номер правильної відповіді в options, з нуля */
+  correct_index: number;
+  explanation: string;
+}
+
+export interface CardRow {
+  id: string;
+  deck_id: string;
+  position: number;
+  /** Лицьовий бік: термін */
+  term: string;
+  /** Підпис під терміном (латина, синонім) */
+  subtitle?: string;
+  /** Зворотний бік: пояснення */
+  definition: string;
+  /** Приклад у вправі */
+  example?: string;
+  /** Шлях у сховищі card-images */
+  image?: string;
+  image_alt?: string;
+  /** Автор і ліцензія картинки */
+  image_credit?: string;
+  /** Сторінка оригіналу картинки */
+  image_source?: string;
+}
+
+/** Інтерактивний атлас: одна картинка, на якій треба знайти кілька структур */
+export interface AtlasRow extends CatalogRow {
+  /** Файл у сховищі atlas-images */
+  image: string;
+  image_alt: string;
+  /** Розміри файлу в пікселях: потрібні, щоб рахувати допуск однаково по обох осях */
+  image_width: number;
+  image_height: number;
+  image_credit: string;
+  image_source: string;
+}
+
+/**
+ * Структура, яку треба знайти на картинці атласу.
+ * zones — багатокутники у відсотках від ширини (x) і висоти (y) картинки, тож влучання не залежить від розміру екрана.
+ * Кілька багатокутників — коли структура є з обох боків тіла. У Supabase — jsonb, і браузер його не отримує:
+ * перевіряє серверна функція check_atlas_answer.
+ */
+export interface AtlasTargetRow {
+  id: string;
+  atlas_id: string;
+  position: number;
+  /** Завдання: «Вкажіть плечову кістку» */
+  prompt: string;
+  /** Назва структури для пояснення */
+  name: string;
+  /** Коротке пояснення: що це і що робить */
+  explanation: string;
+  zones: [number, number][][];
+}
+
+/**
+ * 3D-модель (ділянка тіла) для каталогу «3D-моделі».
+ * files — файли .glb у сховищі models; у кожному меші назва FMA<id> або BP<id> (BodyParts3D).
+ * Модель «Все тіло» вантажить файли інших ділянок по черзі й бере їхні структури (includes).
+ */
+export interface Model3dRow extends CatalogRow {
+  files: string[];
+  /** Чиї структури показувати (id моделей). Якщо немає — лише свої */
+  includes?: string[];
+  /** Файли з правою рукою чи ногою: для них дзеркально домальовується лівий бік */
+  mirror_files?: string[];
+  credit: string;
+  /** Сторінка набору даних і ліцензії */
+  source: string;
+}
+
+/** Шар моделі: його можна вмикати й вимикати */
+export type Layer3d = 'bones' | 'deep' | 'superficial';
+
+/** Довідник анатомічних джерел для 3D-атласу */
+export interface AnatomySourceRow {
+  id: string;
+  citation: string;
+  url: string;
+}
+
+/**
+ * Структура 3D-моделі: кістка чи м'яз. meshes — назви мешів у файлі моделі (м'яз може мати кілька головок).
+ * Для м'язів — початок, прикріплення й функція; для кісток — опис.
+ * prompt — завдання для режиму «Знайди м'яз»; якщо його немає, структура в завданнях не бере участі.
+ */
+export interface Structure3dRow {
+  id: string;
+  model_id: string;
+  meshes: string[];
+  kind: 'bone' | 'muscle';
+  layer: Layer3d;
+  name_uk: string;
+  name_la: string;
+  name_en: string;
+  origin?: string;
+  insertion?: string;
+  action?: string;
+  description?: string;
+  prompt?: string;
+  /** id з таблиці anatomy_sources */
+  source_id: string;
+}
+
+export interface Tables {
+  topics: TopicRow;
+  quizzes: QuizRow;
+  questions: QuestionRow;
+  decks: DeckRow;
+  cards: CardRow;
+  articles: ArticleRow;
+  article_sources: ArticleSourceRow;
+  atlases: AtlasRow;
+  atlas_targets: AtlasTargetRow;
+  models3d: Model3dRow;
+  structures3d: Structure3dRow;
+  anatomy_sources: AnatomySourceRow;
+}
+
+export type TableName = keyof Tables;
+export type Bucket =
+  | 'quiz-images'
+  | 'card-images'
+  | 'article-images'
+  | 'atlas-images'
+  /** Обкладинки карток у каталогах */
+  | 'covers'
+  /** 3D-моделі (.glb, стиснені meshopt) */
+  | 'models';

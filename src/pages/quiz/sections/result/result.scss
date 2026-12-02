@@ -1,0 +1,147 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.result {
+  padding-top: 24px;
+}
+
+.result-head {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 36px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius-lg;
+  box-shadow: $shadow;
+  padding: 36px 40px;
+
+  h1 {
+    font-size: clamp(28px, 3.2vw, 38px);
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  p {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 28px 20px;
+    gap: 20px;
+  }
+}
+
+.result-ring {
+  width: 180px;
+  height: 180px;
+
+  .ring-txt b {
+    font-size: 40px;
+  }
+  .ring-txt span {
+    font-size: 14px;
+  }
+}
+
+.result-eyebrow {
+  color: var(--blue);
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+
+  @include down(md) {
+    justify-content: center;
+  }
+}
+
+.result-save {
+  margin-top: 16px;
+  font-size: 13.5px !important;
+  color: var(--text-faint) !important;
+
+  button {
+    border: 0;
+    background: none;
+    padding: 0;
+    font: inherit;
+    color: var(--blue);
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.result-mistakes {
+  margin-top: 40px;
+
+  h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  ol {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+}
+
+.mistake {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+
+  img {
+    width: 96px;
+    height: 110px;
+    object-fit: contain;
+    background: var(--bg-soft);
+    border-radius: 10px;
+    padding: 6px;
+  }
+  h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  &__yours {
+    color: var(--err-fg);
+    font-size: 14px;
+  }
+  &__right {
+    color: var(--ok-fg);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &.no-media {
+    grid-template-columns: 1fr;
+  }
+}
+
+.result-perfect {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-weight: 600;
+}

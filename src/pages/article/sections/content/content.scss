@@ -1,0 +1,434 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+// Розкладка статті на широкому екрані: зміст | текст | ілюстрації.
+// Ширину тексту змінюйте тут; на вужчих екранах усе складається в одну колонку.
+$toc-w: 220px;
+$text-w: 720px;
+$aside-w: 380px;
+$col-gap: 56px;
+
+.post-grid {
+  @media (min-width: 1100px) {
+    display: grid;
+    grid-template-columns: $toc-w minmax(0, 1fr);
+    column-gap: $col-gap;
+  }
+}
+
+.post-head-text {
+  grid-column: 2;
+  max-width: 1000px;
+
+  @media (max-width: 1099px) {
+    max-width: $text-w;
+    margin-inline: auto;
+  }
+}
+
+.post-main {
+  grid-column: 2;
+  min-width: 0;
+
+  @media (max-width: 1099px) {
+    max-width: $text-w;
+    margin-inline: auto;
+  }
+}
+
+// Зміст зліва, закріплений під час прокрутки
+.post-toc {
+  display: none;
+
+  @media (min-width: 1100px) {
+    display: block;
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    padding-top: 28px;
+  }
+
+  ol {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2px;
+    border-left: 2px solid var(--border);
+  }
+  a {
+    display: block;
+    padding: 6px 0 6px 14px;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-muted);
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--blue);
+    }
+    &[aria-current='true'] {
+      color: var(--blue);
+      font-weight: 600;
+      border-left-color: var(--blue);
+    }
+  }
+}
+.post-toc-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+// Ілюстрації: на дуже широких екранах — праворуч від тексту, інакше — в тексті на всю ширину
+.post-figure {
+  margin: 8px 0 28px;
+  // У вузькій колонці картинка не займає весь екран
+  max-width: min(#{$text-w}, 520px);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: $radius;
+    background: #fff;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  // Картинки праворуч від тексту — лише коли сторінка достатньо широка ($container від 1500 px)
+  @if $container >= 1500px {
+    @media (min-width: 1440px) {
+      float: right;
+      clear: right;
+      width: min(#{$aside-w}, calc(100% - #{$text-w} - 48px));
+      margin: 6px 0 28px 48px;
+    }
+  }
+}
+.post-credit {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+
+  a {
+    color: var(--text-faint);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: var(--blue);
+    }
+  }
+}
+
+.post-head {
+  @include grid-bg;
+  background-color: var(--surface-2);
+  padding: 32px 0 40px;
+  border-bottom: 1px solid var(--line);
+
+  h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 8px 0 16px;
+  }
+}
+
+.post-topic {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+}
+
+.post-lead {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0 0 20px;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-faint);
+
+  li + li::before {
+    content: '·';
+    margin-right: 18px;
+  }
+}
+
+.post-body {
+  padding: 16px 0 8px;
+
+  > :not(.post-figure) {
+    max-width: $text-w;
+  }
+  &::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text);
+
+  h2 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.25;
+    margin: 44px 0 14px;
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  ul {
+    margin: 0 0 22px;
+    padding-left: 22px;
+    list-style: disc;
+  }
+  li {
+    margin-bottom: 10px;
+
+    &::marker {
+      color: var(--green);
+    }
+  }
+  strong {
+    font-weight: 700;
+  }
+}
+
+// посилання на джерело в тексті
+.ref {
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 2px;
+  white-space: nowrap;
+  color: var(--text-faint);
+
+  a {
+    color: var(--blue);
+    font-weight: 700;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.post-note {
+  margin: 8px 0 24px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 $radius $radius 0;
+  background: var(--blue-soft);
+}
+
+.post-table {
+  margin: 8px 0 24px;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  th,
+  td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-faint);
+    background: var(--bg-soft);
+  }
+  tbody th {
+    font-weight: 700;
+  }
+}
+
+.post-sources {
+  max-width: $text-w;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+
+  h2 {
+    font-size: 22px;
+    margin: 0 0 16px;
+  }
+  ol {
+    margin: 0;
+    padding-left: 24px;
+    list-style: decimal;
+    display: grid;
+    gap: 16px;
+  }
+  li {
+    font-size: 15px;
+    line-height: 1.55;
+    scroll-margin-top: 100px;
+
+    &:target {
+      background: var(--mark-bg);
+      border-radius: 6px;
+    }
+  }
+}
+
+.src-kind {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-dark);
+  background: var(--green-soft);
+}
+
+.src-links {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+
+  a {
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 14px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.post-disclaimer {
+  max-width: $text-w;
+  margin: 36px 0 20px;
+  font-size: 14px;
+  color: var(--text-faint);
+}
+
+.post {
+  padding-bottom: 72px;
+}
+
+.post-error {
+  padding: 80px 0;
+}
+
+// поки стаття вантажиться з бази — тримаємо місце і не показуємо порожній каркас (без стрибків)
+.post[aria-busy='true'] {
+  visibility: hidden;
+  min-height: 100vh;
+}
+
+// Блок підписки на Telegram-канал наприкінці статті
+.post-tg {
+  max-width: $text-w;
+  margin-top: 40px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 20px;
+  background: var(--blue-soft);
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+}
+.post-tg-qr {
+  @include paper;
+  flex: none;
+  margin: 0;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+
+  img {
+    display: block;
+    width: 140px;
+    height: 140px;
+  }
+  figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+}
+// На телефоні QR сканувати нічим — лишаємо тільки кнопку
+@media (max-width: 760px), (pointer: coarse) {
+  .post-tg-qr {
+    display: none;
+  }
+}
+
+// «Перевір себе»: тест до статті
+.post-check {
+  max-width: $text-w;
+  margin-top: 40px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--green-soft), var(--surface));
+  border: 1px solid rgba(23, 155, 92, 0.25);
+
+  h2 {
+    font-size: 24px;
+    margin: 4px 0 6px;
+  }
+  p {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 46ch;
+  }
+}
+
+.post-figure > a {
+  display: block;
+  cursor: zoom-in;
+}

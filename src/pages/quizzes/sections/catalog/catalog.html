@@ -1,0 +1,32 @@
+<!-- Перелік тестів. Фільтри і картки будує features/catalog з даних бази (src/db) -->
+<section class="qsection catalog" id="catalog" aria-labelledby="catalog-title">
+  <header class="qsection-head">
+    <div class="qsection-title">
+      <span class="qsection-ic ic-blue"></span>
+      <div>
+        <h2 id="catalog-title">Усі тести</h2>
+        <p>Анатомія і біомеханіка руху. Нові тести з'являються першими.</p>
+      </div>
+    </div>
+    <span class="qcount" data-catalog-count></span>
+  </header>
+
+  <div class="filters" data-catalog-filters></div>
+
+  <div class="qgrid" data-catalog-grid aria-live="polite"></div>
+
+  <p class="empty-msg" data-catalog-empty hidden>
+    За цим запитом тестів не знайдено. Спробуйте інше слово.
+  </p>
+
+  <div class="catalog-more">
+    <button
+      type="button"
+      class="btn btn--outline btn--lg"
+      data-catalog-more
+      hidden
+    >
+      Показати ще
+    </button>
+  </div>
+</section>

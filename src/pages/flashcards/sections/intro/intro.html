@@ -1,0 +1,61 @@
+<section class="qhero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Навігація">
+      <a href="/">Головна</a><span>/</span
+      ><span aria-current="page">Флеш-картки</span>
+    </nav>
+    <div class="qhero-row">
+      <div class="qhero-copy">
+        <h1>Флеш-картки</h1>
+        <p>
+          Термін на одному боці, пояснення на іншому. По 5–10 хвилин на день, а
+          картки, які ви знаєте гірше, повертаються частіше.
+        </p>
+        <label class="search"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" /></svg
+          ><input
+            type="search"
+            id="qsearch"
+            placeholder="Знайти колоду: квадрицепс, присід, сідниці…"
+            aria-label="Пошук колод"
+        /></label>
+      </div>
+      <aside class="mystats" aria-label="Сьогодні">
+        <h2>Сьогодні</h2>
+        <div class="ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" class="ring-bg" />
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              class="ring-fg ring-blue"
+              data-stat-ring
+              style="--p: 0"
+            />
+          </svg>
+          <div class="ring-txt">
+            <b data-stat-queue>0</b
+            ><span data-stat-queue-label>на сьогодні</span>
+          </div>
+        </div>
+        <ul>
+          <li>
+            <b class="ok" data-stat-learned>0</b
+            ><span data-stat-learned-label>карток вивчено</span>
+          </li>
+          <li><b data-stat-learning>0</b><span>в процесі</span></li>
+          <li>
+            <b class="streak" data-stat-streak>0</b
+            ><span data-stat-streak-label>днів поспіль</span>
+          </li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="/flashcards/" data-stat-cta
+          >Почати повторення →</a
+        >
+      </aside>
+    </div>
+  </div>
+</section>

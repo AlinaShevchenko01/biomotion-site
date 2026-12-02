@@ -1,0 +1,73 @@
+@use 'tokens' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-family: $font-head;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.15s;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--lg {
+    padding: 15px 28px;
+    font-size: 16px;
+  }
+  &--sm {
+    padding: 9px 16px;
+    font-size: 14px;
+  }
+  &--block {
+    width: 100%;
+  }
+
+  &--primary {
+    background: var(--blue);
+    color: #fff;
+    &:hover {
+      background: var(--blue-dark);
+    }
+  }
+  &--green {
+    background: var(--green);
+    color: #fff;
+    &:hover {
+      background: var(--green-dark);
+    }
+  }
+  &--outline {
+    background: var(--surface);
+    color: var(--blue);
+    border-color: var(--line-strong);
+    &:hover {
+      border-color: var(--blue);
+    }
+  }
+  &--white {
+    background: #fff;
+    color: var(--blue);
+    // на кольоровому тлі: кнопка трохи піднімається і світлішає
+    &:hover {
+      background: #eef3ff;
+      box-shadow: 0 8px 20px rgba(5, 15, 40, 0.22);
+      transform: translateY(-2px);
+    }
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}

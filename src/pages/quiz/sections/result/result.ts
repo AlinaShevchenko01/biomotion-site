@@ -1,0 +1,83 @@
+import { pageUrl } from '@/utils/url';
+import type { Quiz } from '@/services/content.types';
+import type { Answers } from '../player/player';
+import { qs } from '@/utils/qs';
+import { escapeHtml } from '@/utils/escape-html';
+
+function verdict(percent: number): { title: string; text: string } {
+  if (percent === 100)
+    return {
+      title: 'Ідеально! 🎉',
+      text: 'Жодної помилки. Можна переходити до наступної теми.',
+    };
+  if (percent >= 80)
+    return {
+      title: 'Чудовий результат!',
+      text: 'Ви добре знаєте тему. Перегляньте пояснення до помилок нижче.',
+    };
+  if (percent >= 50)
+    return {
+      title: 'Непогано!',
+      text: 'Основу ви знаєте. Повторіть питання з помилками і пройдіть тест ще раз.',
+    };
+  return {
+    title: 'Є над чим попрацювати',
+    text: 'Прочитайте пояснення нижче і спробуйте ще раз — з другої спроби завжди краще.',
+  };
+}
+
+/** Показує результат і список помилок з правильними відповідями та поясненнями. */
+export function showResult(
+  quiz: Quiz,
+  answers: Answers,
+  onRetry: () => void,
+): void {
+  const root = qs('#result')!;
+  const total = quiz.questions.length;
+  const correct = quiz.questions.filter(
+    (q, i) => answers[i] === q.correctIndex,
+  ).length;
+  const percent = Math.round((correct / total) * 100);
+  const v = verdict(percent);
+
+  qs('[data-r-quiz]', root)!.textContent = quiz.title;
+  qs('[data-r-title]', root)!.textContent = v.title;
+  qs('[data-r-text]', root)!.textContent = v.text;
+  qs('[data-r-percent]', root)!.textContent = `${percent}%`;
+  qs('[data-r-count]', root)!.textContent = `${correct} з ${total}`;
+  qs('[data-r-ring]', root)!.style.setProperty('--p', String(correct / total));
+
+  const list = qs('[data-r-mistakes]', root)!;
+  const mistakes = quiz.questions
+    .map((q, i) => ({ q, chosen: answers[i] }))
+    .filter(({ q, chosen }) => chosen !== q.correctIndex);
+
+  list.innerHTML = mistakes.length
+    ? mistakes
+        .map(
+          ({ q, chosen }) => `
+      <li class="mistake${q.image ? '' : ' no-media'}">
+        ${q.image ? `<img src="${q.image}" alt="" loading="lazy" decoding="async" />` : ''}
+        <div>
+          <h3>${escapeHtml(q.text)}</h3>
+          <div class="mistake__yours">✕ Ваша відповідь: ${escapeHtml(q.options[chosen] ?? '—')}</div>
+          <div class="mistake__right">✓ Правильно: ${escapeHtml(q.options[q.correctIndex])}</div>
+          <p>${escapeHtml(q.explanation)}</p>
+        </div>
+      </li>`,
+        )
+        .join('')
+    : '<li class="result-perfect">Помилок немає — тут порожньо 🙂</li>';
+
+  const toArticle = qs<HTMLAnchorElement>('[data-r-article]', root)!;
+  if (quiz.articleId) {
+    toArticle.href = pageUrl(
+      `/article/?id=${encodeURIComponent(quiz.articleId)}`,
+    );
+    toArticle.hidden = false;
+  }
+
+  qs('[data-r-retry]', root)!.onclick = onRetry;
+  root.hidden = false;
+  root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}

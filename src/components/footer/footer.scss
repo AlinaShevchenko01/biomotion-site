@@ -1,0 +1,74 @@
+@use '@/styles/mixins' as *;
+
+.site-footer {
+  // відступ від останнього блоку будь-якої сторінки, щоб він не прилипав до футера
+  margin-top: 96px;
+  background: var(--navy-bg);
+  color: #a9bdd8;
+  padding: 40px 0 28px;
+  font-size: 14px;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    @include down(md) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+
+    a:hover {
+      color: #fff;
+    }
+  }
+
+  &__side {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 12.5px;
+    color: #8fa6c9;
+  }
+  &__dev {
+    white-space: nowrap;
+  }
+}
+
+// Посилання на Telegram-канал (футер і блок підписки в статтях)
+.tg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #fff;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+.tg-icon {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}

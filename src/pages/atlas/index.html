@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Інтерактивний атлас — BioMotion</title>
+    <meta
+      name="description"
+      content="Знайдіть кістки й м'язи на картинках з анатомічних атласів: позначте місце і одразу побачите, чи влучили, та коротке пояснення."
+    />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./atlas.scss" />
+  </head>
+  <body data-page="atlas" data-title-en="Atlas — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <include src="./sections/intro/intro.html"></include>
+
+      <div class="container">
+        <include src="./sections/how/how.html"></include>
+        <include src="./sections/catalog/catalog.html"></include>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./atlas.ts"></script>
+  </body>
+</html>

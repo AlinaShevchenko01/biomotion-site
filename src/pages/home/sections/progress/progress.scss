@@ -1,0 +1,112 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+// Промо-блок «Зберігайте прогрес»
+.promo {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  background: linear-gradient(135deg, var(--navy-bg), var(--blue));
+  border-radius: $radius-lg;
+  padding: 48px 56px;
+  color: #fff;
+
+  h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    margin-bottom: 12px;
+  }
+
+  @include down(lg) {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 36px 28px;
+    gap: 32px;
+  }
+}
+
+.promo-copy {
+  flex: 1;
+
+  > p {
+    color: #c8d7f2;
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 22px;
+    max-width: 52ch;
+  }
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+  font-size: 15px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    &::before {
+      content: '✓';
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+  }
+
+  @include down(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.progress-card {
+  width: min(400px, 100%);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 18px;
+  padding: 24px;
+
+  h4 {
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  @include down(lg) {
+    width: 100%;
+  }
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+
+  b {
+    color: var(--blue);
+  }
+}
+
+.bar {
+  grid-column: 1 / -1;
+  @include progress-bar(8px);
+}
+
+.mistakes {
+  margin-top: 8px;
+  background: var(--err-bg);
+  border: 1px solid var(--err-border);
+  color: var(--err-fg);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
