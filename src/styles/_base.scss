@@ -1,7 +1,33 @@
 @use 'tokens' as *;
 
-// Запасні шрифти з підігнаними розмірами: поки Inter і Manrope вантажаться з Google Fonts,
-// текст займає те саме місце, тож після підвантаження сторінка не «смикається».
+// Шрифти лежать на нашому сайті (src/assets/fonts, ліцензія SIL OFL), а не на Google Fonts:
+// їх видно браузеру одразу з HTML (<link rel="preload"> у components/head/head.html), тож вони
+// приходять разом зі стилями. font-display: optional — якщо шрифт не встиг до першого малювання,
+// сторінка лишається на запасному шрифті до наступного відкриття, але текст ніколи не перемальовується
+// і сторінка не «смикається». Лише кирилиця і латиниця, змінна вага (variable font).
+$cyrillic: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+$latin:
+  U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+  U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+  U+2215, U+FEFF, U+FFFD;
+
+@each $family, $file, $weights in ('Inter', 'inter', 100 900),
+  ('Manrope', 'manrope', 200 800)
+{
+  @each $subset, $range in ('cyrillic', $cyrillic), ('latin', $latin) {
+    @font-face {
+      font-family: $family;
+      font-style: normal;
+      font-weight: $weights;
+      font-display: optional;
+      src: url('@/assets/fonts/#{$file}-#{$subset}-wght-normal.woff2')
+        format('woff2-variations');
+      unicode-range: $range;
+    }
+  }
+}
+
+// Запасні шрифти з підігнаними розмірами: якщо основний шрифт не встиг, текст займає те саме місце.
 // Цифри пораховані з метрик самих шрифтів відносно Arial.
 @font-face {
   font-family: 'Inter Fallback';
