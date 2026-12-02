@@ -42,12 +42,24 @@ export interface QuizQuestion {
   imageAlt?: string;
   imageCredit?: string;
   options: string[];
+  /** id термінів кожного варіанта (порожньо — варіант не перекладається) */
+  optionTerms: string[][];
   correctIndex: number;
   explanation: string;
 }
 
+/** Анатомічний термін трьома мовами (латина й англійська — за TA2) */
+export interface AnatomyTerm {
+  id: string;
+  uk: string;
+  la: string;
+  en: string;
+}
+
 export interface Quiz extends QuizMeta {
   questions: QuizQuestion[];
+  /** Терміни, які трапляються в питаннях і варіантах цього тесту */
+  terms: Record<string, AnatomyTerm>;
 }
 
 export interface DeckMeta extends CatalogItem {

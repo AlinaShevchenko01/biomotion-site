@@ -1,4 +1,4 @@
-<!-- Проходження тесту. Вміст заповнює player.ts з даних src/data/quizzes -->
+<!-- Проходження тесту. Вміст заповнює player.ts з даних quiz.service (таблиці quizzes, questions, anatomy_terms) -->
 <section class="player" id="player" aria-live="polite">
   <nav class="crumbs" aria-label="Навігація">
     <a href="/">Головна</a><span>/</span><a href="/quizzes/">Тести</a
@@ -16,6 +16,7 @@
     </div>
     <ol class="player-dots" data-q-dots aria-hidden="true"></ol>
   </header>
+  <div class="player-terms" data-q-term-switch hidden></div>
   <div class="qbar player-bar"><i data-q-bar style="--v: 0%"></i></div>
 
   <article class="qbox">
@@ -37,6 +38,7 @@
       <div class="qbox-feedback" data-q-feedback hidden>
         <b data-q-verdict></b>
         <p data-q-explain></p>
+        <p class="qbox-terms" data-q-terms hidden></p>
       </div>
 
       <div class="qbox-actions">

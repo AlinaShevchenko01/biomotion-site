@@ -109,6 +109,11 @@ export interface QuestionRow {
   id: string;
   quiz_id: string;
   position: number;
+  /**
+   * Текст питання. Анатомічний термін можна позначити як {{id терміна|українська форма}}:
+   * у режимі «Українська» показується форма з тексту, у режимах «Latina» і «English» — назва зі словника anatomy_terms.
+   * Не позначайте термін, якщо його переклад підказує відповідь.
+   */
   text: string;
   /** Шлях у сховищі quiz-images */
   image?: string;
@@ -116,9 +121,33 @@ export interface QuestionRow {
   /** Автор і ліцензія картинки — показується підписом під нею */
   image_credit?: string;
   options: string[];
+  /**
+   * Терміни варіантів відповіді (id з anatomy_terms), паралельно до options.
+   * Для варіанта з кількох структур — масив id; null — варіант не перекладається.
+   * У режимі «Українська» завжди показується текст з options.
+   */
+  option_terms?: (string | string[] | null)[];
   /** Номер правильної відповіді в options, з нуля */
   correct_index: number;
   explanation: string;
+}
+
+/**
+ * Спільний словник анатомічних термінів (тести, згодом флеш-картки і 3D).
+ * Латина й англійська — за Terminologia Anatomica 2 (FIPAT, 2019).
+ */
+export interface AnatomyTermRow {
+  id: string;
+  kind: 'bone' | 'joint' | 'muscle' | 'structure';
+  name_uk: string;
+  name_la: string;
+  name_en: string;
+  /** Номер терміна в TA2 */
+  ta2_id: number;
+  /** id з таблиці anatomy_sources */
+  source_id: string;
+  /** Пояснення, якщо термін відрізняється від звичного */
+  note?: string;
 }
 
 export interface CardRow {
@@ -301,6 +330,7 @@ export interface Tables {
   models3d: Model3dRow;
   structures3d: Structure3dRow;
   anatomy_sources: AnatomySourceRow;
+  anatomy_terms: AnatomyTermRow;
   guide_topics: GuideTopicRow;
   guide_structures: GuideStructureRow;
   guide_sources: GuideSourceRow;

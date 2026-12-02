@@ -68,4 +68,10 @@ export const rows: AnatomySourceRow[] = [
       'Betts J. G. et al. Anatomy and Physiology 2e. OpenStax, 2022. Розділ 7.4 «The Thoracic Cage».',
     url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage',
   },
+  {
+    id: 'fipat-ta2',
+    citation:
+      'FIPAT. Terminologia Anatomica. 2nd ed. Federative International Programme for Anatomical Terminology, 2019. Латинські й англійські назви в словнику термінів.',
+    url: 'https://fipat.library.dal.ca/ta2/',
+  },
 ];

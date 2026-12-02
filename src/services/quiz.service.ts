@@ -10,7 +10,8 @@ import {
   toCatalogItem,
   withCover,
 } from './catalog.mapper';
-import type { Quiz, QuizMeta } from './content.types';
+import type { AnatomyTerm, Quiz, QuizMeta } from './content.types';
+import { termIdsInText } from '@/features/term-lang/term-markup';
 
 /** Скільки хвилин закладаємо на одне питання */
 const MINUTES_PER_QUESTION = 0.5;
@@ -45,8 +46,20 @@ export async function getQuiz(id: string): Promise<Quiz | null> {
   if (!row || questions.length === 0) return null;
 
   const sorted = [...questions].sort((a, b) => a.position - b.position);
+  const optionTerms = (q: (typeof sorted)[number]) =>
+    q.options.map((_, i) => {
+      const t = q.option_terms?.[i];
+      return t ? (Array.isArray(t) ? t : [t]) : [];
+    });
+
   return {
     ...toMeta(row, sorted.length),
+    terms: await termsFor(
+      sorted.flatMap((q) => [
+        ...termIdsInText(q.text),
+        ...optionTerms(q).flat(),
+      ]),
+    ),
     questions: await Promise.all(
       sorted.map(async (q) => ({
         id: q.id,
@@ -55,11 +68,32 @@ export async function getQuiz(id: string): Promise<Quiz | null> {
         imageAlt: q.image_alt,
         imageCredit: q.image_credit,
         options: q.options,
+        optionTerms: optionTerms(q),
         correctIndex: q.correct_index,
         explanation: q.explanation,
       })),
     ),
   };
+}
+
+/** Терміни зі спільного словника, потрібні тесту.
+ * Supabase: from('anatomy_terms').select('id, name_uk, name_la, name_en').in('id', ids) */
+async function termsFor(ids: string[]): Promise<Record<string, AnatomyTerm>> {
+  if (!ids.length) return {};
+  const wanted = new Set(ids);
+  const rows = (await select('anatomy_terms')).filter((t) => wanted.has(t.id));
+  if (import.meta.env.DEV) {
+    const known = new Set(rows.map((t) => t.id));
+    const missing = [...wanted].filter((id) => !known.has(id));
+    if (missing.length)
+      console.warn(`[quiz] Немає в anatomy_terms: ${missing.join(', ')}`);
+  }
+  return Object.fromEntries(
+    rows.map((t) => [
+      t.id,
+      { id: t.id, uk: t.name_uk, la: t.name_la, en: t.name_en },
+    ]),
+  );
 }
 
 /** Тест до статті — для кнопки «Перевір себе» наприкінці статті.

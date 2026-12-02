@@ -3,6 +3,11 @@ import type { Quiz } from '@/services/content.types';
 import type { Answers } from '../player/player';
 import { qs } from '@/utils/qs';
 import { escapeHtml } from '@/utils/escape-html';
+import {
+  getTermLang,
+  termOptionHtml,
+  termTextHtml,
+} from '@/features/term-lang/term-lang';
 
 function verdict(percent: number): { title: string; text: string } {
   if (percent === 100)
@@ -48,6 +53,11 @@ export function showResult(
   qs('[data-r-ring]', root)!.style.setProperty('--p', String(correct / total));
 
   const list = qs('[data-r-mistakes]', root)!;
+  const lang = getTermLang();
+  const option = (q: Quiz['questions'][number], i: number | undefined) =>
+    i === undefined || q.options[i] === undefined
+      ? '—'
+      : termOptionHtml(q.options[i], q.optionTerms[i], quiz.terms, lang);
   const mistakes = quiz.questions
     .map((q, i) => ({ q, chosen: answers[i] }))
     .filter(({ q, chosen }) => chosen !== q.correctIndex);
@@ -59,9 +69,9 @@ export function showResult(
       <li class="mistake${q.image ? '' : ' no-media'}">
         ${q.image ? `<img src="${q.image}" alt="" loading="lazy" decoding="async" />` : ''}
         <div>
-          <h3>${escapeHtml(q.text)}</h3>
-          <div class="mistake__yours">✕ Ваша відповідь: ${escapeHtml(q.options[chosen] ?? '—')}</div>
-          <div class="mistake__right">✓ Правильно: ${escapeHtml(q.options[q.correctIndex])}</div>
+          <h3>${termTextHtml(q.text, quiz.terms, lang)}</h3>
+          <div class="mistake__yours">✕ Ваша відповідь: ${option(q, chosen)}</div>
+          <div class="mistake__right">✓ Правильно: ${option(q, q.correctIndex)}</div>
           <p>${escapeHtml(q.explanation)}</p>
         </div>
       </li>`,

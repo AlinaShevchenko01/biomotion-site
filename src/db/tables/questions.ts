@@ -11,6 +11,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Скелет ніг спереду, одну кістку виділено червоним',
     image_credit: 'BodyParts3D / Anatomography (DBCLS), CC BY-SA 2.1 JP',
     options: ['Великогомілкова', 'Стегнова', 'Малогомілкова', 'Плечова'],
+    option_terms: ['tibia', 'femur', 'fibula', 'humerus'],
     correct_index: 1,
     explanation:
       'Стегнова кістка з’єднує таз і коліно. Саме до неї кріпляться квадрицепс і задня група м’язів стегна.',
@@ -25,6 +26,7 @@ export const rows: QuestionRow[] = [
     image_credit:
       'Gray’s Anatomy (1918), ілюстрація H. V. Carter, суспільне надбання',
     options: ['Великогомілкова', 'Плечова', 'Стегнова', 'Хребет'],
+    option_terms: ['tibia', 'humerus', 'femur', 'vertebral-column'],
     correct_index: 2,
     explanation:
       'Стегнова кістка — найдовша і одна з найміцніших: це приблизно чверть зросту людини.',
@@ -33,7 +35,7 @@ export const rows: QuestionRow[] = [
     id: 'llb-03',
     quiz_id: 'lower-limb-bones',
     position: 3,
-    text: 'Як називається ця невелика кістка, що лежить попереду колінного суглоба?',
+    text: 'Як називається ця невелика кістка, що лежить попереду {{knee-joint|колінного суглоба}}?',
     image: 'patella-anterior.webp',
     image_alt:
       'Невелика пласка кістка округлої форми, вигляд спереду (атлас Грея)',
@@ -41,10 +43,11 @@ export const rows: QuestionRow[] = [
       'Gray’s Anatomy (1918), ілюстрація H. V. Carter, суспільне надбання',
     options: [
       'Наколінок',
-      'Меніск',
+      'Медіальний меніск',
       'Таранна кістка',
       'Горбистість великогомілкової кістки',
     ],
+    option_terms: ['patella', 'medial-meniscus', 'talus', 'tibial-tuberosity'],
     correct_index: 0,
     explanation:
       'Наколінок (patella) лежить у сухожилку квадрицепса. Меніск теж є в коліні, але це хрящ, а не кістка.',
@@ -53,7 +56,7 @@ export const rows: QuestionRow[] = [
     id: 'llb-04',
     quiz_id: 'lower-limb-bones',
     position: 4,
-    text: 'Наколінок розташований у сухожилку якого м’яза?',
+    text: 'У сухожилку якого м’яза лежить {{patella|наколінок}}?',
     image: 'patella-posterior.webp',
     image_alt: 'Наколінок, вигляд ззаду (атлас Грея)',
     image_credit:
@@ -62,7 +65,13 @@ export const rows: QuestionRow[] = [
       'Двоголового м’яза стегна',
       'Литкового м’яза',
       'Чотириголового м’яза стегна',
-      'Сідничного м’яза',
+      'Великого сідничного м’яза',
+    ],
+    option_terms: [
+      'biceps-femoris',
+      'gastrocnemius',
+      'quadriceps-femoris',
+      'gluteus-maximus',
     ],
     correct_index: 2,
     explanation:
@@ -77,6 +86,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Скелет ніг спереду, кістку гомілки виділено червоним',
     image_credit: 'BodyParts3D / Anatomography (DBCLS), CC BY-SA 2.1 JP',
     options: ['Малогомілкова', 'Великогомілкова', 'Стегнова', 'Ліктьова'],
+    option_terms: ['fibula', 'tibia', 'femur', 'ulna'],
     correct_index: 1,
     explanation:
       'Великогомілкова кістка (tibia) товща і лежить з внутрішнього боку гомілки. Вона передає вагу від коліна до стопи.',
@@ -90,6 +100,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Скелет ніг спереду, тонку кістку гомілки виділено червоним',
     image_credit: 'BodyParts3D / Anatomography (DBCLS), CC BY-SA 2.1 JP',
     options: ['Малогомілкова', 'Променева', 'Великогомілкова', 'П’яткова'],
+    option_terms: ['fibula', 'radius', 'tibia', 'calcaneus'],
     correct_index: 0,
     explanation:
       'Малогомілкова кістка (fibula) майже не несе ваги. Вона потрібна для кріплення м’язів і стабільності гомілковостопного суглоба.',
@@ -105,6 +116,12 @@ export const rows: QuestionRow[] = [
     image_credit:
       'Gray’s Anatomy (1918), ілюстрація H. V. Carter, суспільне надбання',
     options: ['Колінний', 'Крижово-клубовий', 'Кульшовий', 'Гомілковостопний'],
+    option_terms: [
+      'knee-joint',
+      'sacroiliac-joint',
+      'hip-joint',
+      'ankle-joint',
+    ],
     correct_index: 2,
     explanation:
       'Кульшовий суглоб утворюють голівка стегнової кістки і заглибина тазової кістки. Це кулястий суглоб, тому стегно рухається в усіх площинах.',
@@ -113,7 +130,7 @@ export const rows: QuestionRow[] = [
     id: 'llb-08',
     quiz_id: 'lower-limb-bones',
     position: 8,
-    text: 'Які кістки утворюють колінний суглоб?',
+    text: 'Які кістки утворюють {{knee-joint|колінний суглоб}}?',
     image: 'femur-lower-end.webp',
     image_alt: 'Нижній кінець стегнової кістки, вигляд знизу (атлас Грея)',
     image_credit:
@@ -123,6 +140,12 @@ export const rows: QuestionRow[] = [
       'Стегнова, малогомілкова і наколінок',
       'Великогомілкова і малогомілкова',
       'Стегнова і тазова',
+    ],
+    option_terms: [
+      ['femur', 'tibia', 'patella'],
+      ['femur', 'fibula', 'patella'],
+      ['tibia', 'fibula'],
+      ['femur', 'hip-bone'],
     ],
     correct_index: 0,
     explanation:
@@ -137,6 +160,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Скелет стоп збоку, кістку п’яти виділено червоним',
     image_credit: 'BodyParts3D / Anatomography (DBCLS), CC BY-SA 2.1 JP',
     options: ['Таранна', 'Човноподібна', 'П’яткова', 'Плеснова'],
+    option_terms: ['talus', 'navicular-bone', 'calcaneus', 'metatarsal-bone'],
     correct_index: 2,
     explanation:
       'П’яткова кістка — найбільша кістка стопи. До неї кріпиться ахіллове сухожилля литкового м’яза.',
@@ -145,16 +169,12 @@ export const rows: QuestionRow[] = [
     id: 'llb-10',
     quiz_id: 'lower-limb-bones',
     position: 10,
-    text: 'З якою кісткою стопи з’єднуються кістки гомілки в гомілковостопному суглобі?',
+    text: 'Яка кістка стопи з’єднується з кістками гомілки в {{ankle-joint|гомілковостопному суглобі}}?',
     image: 'foot-talus.webp',
     image_alt: 'Скелет стоп збоку, одну кістку виділено червоним',
     image_credit: 'BodyParts3D / Anatomography (DBCLS), CC BY-SA 2.1 JP',
-    options: [
-      'З п’ятковою',
-      'З таранною',
-      'З кубоподібною',
-      'З першою плесновою',
-    ],
+    options: ['П’яткова', 'Таранна', 'Кубоподібна', 'Перша плеснова'],
+    option_terms: ['calcaneus', 'talus', 'cuboid-bone', 'first-metatarsal'],
     correct_index: 1,
     explanation:
       'Великогомілкова і малогомілкова кістки охоплюють таранну кістку, як вилка. Цей суглоб відповідає за рух стопи вгору і вниз.',
@@ -451,6 +471,7 @@ export const rows: QuestionRow[] = [
       'Скелет спереду від таза до колін, одну довгу кістку обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Плечова', 'Великогомілкова', 'Стегнова', 'Тазова'],
+    option_terms: ['humerus', 'tibia', 'femur', 'hip-bone'],
     correct_index: 2,
     explanation:
       'Це стегнова кістка (femur) — єдина кістка стегна, найдовша і найміцніша кістка тіла.',
@@ -464,6 +485,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Скелет тулуба і руки спереду, кістку плеча обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Плечова', 'Ліктьова', 'Ключиця', 'Променева'],
+    option_terms: ['humerus', 'ulna', 'clavicle', 'radius'],
     correct_index: 0,
     explanation:
       'Це плечова кістка (humerus) — єдина кістка плеча. Нижче, у передпліччі, лежать ліктьова і променева.',
@@ -478,6 +500,7 @@ export const rows: QuestionRow[] = [
       'Грудна клітка спереду, плоску кістку посередині обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Ключиця', 'Груднина', 'Лопатка', 'Хребець'],
+    option_terms: ['clavicle', 'sternum', 'scapula', 'vertebra'],
     correct_index: 1,
     explanation:
       'Груднина (sternum) — плоска кістка спереду грудної клітки, до неї хрящами кріпляться ребра.',
@@ -492,6 +515,7 @@ export const rows: QuestionRow[] = [
       'Верхня частина скелета спереду, кістку між грудниною і плечем обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Перше ребро', 'Лопатка', 'Ключиця', 'Плечова'],
+    option_terms: ['first-rib', 'scapula', 'clavicle', 'humerus'],
     correct_index: 2,
     explanation:
       'Ключиця (clavicula) разом з лопаткою утворює плечовий пояс, що з’єднує руку з тулубом.',
@@ -505,6 +529,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Скелет тулуба ззаду, пласку трикутну кістку обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Тазова', 'Ключиця', 'Ребро', 'Лопатка'],
+    option_terms: ['hip-bone', 'clavicle', 'rib', 'scapula'],
     correct_index: 3,
     explanation:
       'Лопатка (scapula) лежить на задній поверхні грудної клітки і разом з ключицею утворює плечовий пояс.',
@@ -518,6 +543,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Гомілки спереду, більшу присередню кістку обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Малогомілкова', 'Великогомілкова', 'Стегнова', 'Наколінок'],
+    option_terms: ['fibula', 'tibia', 'femur', 'patella'],
     correct_index: 1,
     explanation:
       'Великогомілкова кістка (tibia) — більша, присередня кістка гомілки, саме вона несе вагу тіла.',
@@ -532,6 +558,7 @@ export const rows: QuestionRow[] = [
       'Права рука ззаду, кістку передпліччя з боку великого пальця обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Ліктьова', 'Плечова', 'Променева', 'Малогомілкова'],
+    option_terms: ['ulna', 'humerus', 'radius', 'fibula'],
     correct_index: 2,
     explanation:
       'Променева кістка (radius) лежить з боку великого пальця, ліктьова — з боку мізинця.',
@@ -545,6 +572,7 @@ export const rows: QuestionRow[] = [
     image_alt: 'Таз ззаду, широку кістку збоку обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Тазова', 'Крижова', 'Стегнова', 'Лопатка'],
+    option_terms: ['hip-bone', 'sacrum', 'femur', 'scapula'],
     correct_index: 0,
     explanation:
       'Тазова кістка (os coxae) утворюється зрощенням клубової, сідничної і лобкової кісток.',
@@ -559,6 +587,7 @@ export const rows: QuestionRow[] = [
       'Таз ззаду, трикутну кістку між тазовими кістками обведено червоним',
     image_credit: 'Mariana Ruiz Villarreal (LadyofHats), суспільне надбання',
     options: ['Куприк', 'Поперековий хребець', 'Тазова', 'Крижова'],
+    option_terms: ['coccyx', 'lumbar-vertebra', 'hip-bone', 'sacrum'],
     correct_index: 3,
     explanation:
       'Крижова кістка (os sacrum) утворена зрощенням п’яти крижових хребців і входить і до хребта, і до таза.',
@@ -577,8 +606,9 @@ export const rows: QuestionRow[] = [
     id: 'sko-11',
     quiz_id: 'skeleton-overview',
     position: 11,
-    text: 'Що належить до осьового скелета?',
+    text: 'Що належить до {{axial-skeleton|осьового скелета}}?',
     options: ['Лопатка', 'Стегнова кістка', 'Хребтовий стовп', 'Ключиця'],
+    option_terms: ['scapula', 'femur', 'vertebral-column', 'clavicle'],
     correct_index: 2,
     explanation:
       'Осьовий скелет — череп, хребтовий стовп і грудна клітка. Лопатка, ключиця і кістки кінцівок — додатковий скелет.',
@@ -587,7 +617,7 @@ export const rows: QuestionRow[] = [
     id: 'sko-12',
     quiz_id: 'skeleton-overview',
     position: 12,
-    text: 'Скільки пар ребер у людини?',
+    text: 'Скільки пар {{ribs|ребер}} у людини?',
     options: ['10', '11', '12', '14'],
     correct_index: 2,
     explanation:
@@ -597,7 +627,7 @@ export const rows: QuestionRow[] = [
     id: 'sko-13',
     quiz_id: 'skeleton-overview',
     position: 13,
-    text: 'Скільки шийних хребців?',
+    text: 'Скільки {{cervical-vertebrae|шийних хребців}}?',
     options: ['5', '7', '12', '24'],
     correct_index: 1,
     explanation:
@@ -607,13 +637,14 @@ export const rows: QuestionRow[] = [
     id: 'sko-14',
     quiz_id: 'skeleton-overview',
     position: 14,
-    text: 'Яка єдина рухома кістка черепа?',
+    text: 'Яка єдина рухома кістка {{cranium|черепа}}?',
     options: [
       'Нижня щелепа',
       'Лобова кістка',
       'Потилична кістка',
       'Під’язикова кістка',
     ],
+    option_terms: ['mandible', 'frontal-bone', 'occipital-bone', 'hyoid-bone'],
     correct_index: 0,
     explanation:
       'Нижня щелепа (mandibula) — одна з 22 кісток черепа і єдина рухома.',
@@ -634,6 +665,7 @@ export const rows: QuestionRow[] = [
     position: 16,
     text: 'Яка кістка гомілки не несе вагу тіла?',
     options: ['Великогомілкова', 'Малогомілкова', 'Стегнова', 'П’яткова'],
+    option_terms: ['tibia', 'fibula', 'femur', 'calcaneus'],
     correct_index: 1,
     explanation:
       'Малогомілкова кістка (fibula) — тонка, лежить з латерального боку гомілки і вагу тіла не несе.',

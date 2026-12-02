@@ -3,6 +3,14 @@ import { qs, qsa } from '@/utils/qs';
 import { pluralUk } from '@/utils/plural-uk';
 import { preloadImage } from '@/utils/preload-image';
 import { setItemTitle } from '@/utils/query-param';
+import {
+  createTermSwitch,
+  getTermLang,
+  termOptionHtml,
+  termOptionText,
+  termTextHtml,
+  termTrioHtml,
+} from '@/features/term-lang/term-lang';
 
 /** Відповідь користувача: номер обраного варіанта для кожного питання */
 export type Answers = number[];
@@ -33,6 +41,7 @@ export function runQuiz(
     feedback: qs('[data-q-feedback]', root)!,
     verdict: qs('[data-q-verdict]', root)!,
     explain: qs('[data-q-explain]', root)!,
+    terms: qs('[data-q-terms]', root)!,
     next: qs<HTMLButtonElement>('[data-q-next]', root)!,
   };
 
@@ -40,6 +49,42 @@ export function runQuiz(
   const answers: Answers = [];
   let index = 0;
   let correct = 0;
+  let lang = getTermLang();
+
+  // Перемикач мови термінів — лише якщо в тесті є позначені терміни
+  if (Object.keys(quiz.terms).length) {
+    const slot = qs('[data-q-term-switch]', root)!;
+    slot.append(
+      createTermSwitch((l) => {
+        lang = l;
+        paintTerms();
+      }),
+    );
+    slot.hidden = false;
+  }
+
+  /** Текст питання, варіанти і вердикт у поточній мові термінів */
+  const paintTerms = () => {
+    const q = quiz.questions[index];
+    el.text.innerHTML = termTextHtml(q.text, quiz.terms, lang);
+    qsa('.answer__text', el.options).forEach((s, i) => {
+      s.innerHTML = termOptionHtml(
+        q.options[i],
+        q.optionTerms[i],
+        quiz.terms,
+        lang,
+      );
+    });
+    const choice = answers[index];
+    if (choice !== undefined && choice !== q.correctIndex) {
+      el.verdict.textContent = `Правильна відповідь: ${termOptionText(
+        q.options[q.correctIndex],
+        q.optionTerms[q.correctIndex],
+        quiz.terms,
+        lang,
+      )}`;
+    }
+  };
 
   qsa('[data-quiz-title]').forEach((t) => (t.textContent = quiz.title));
   setItemTitle(`${quiz.title} — BioMotion`);
@@ -54,7 +99,6 @@ export function runQuiz(
     dots.forEach((d, i) => d.classList.toggle('is-current', i === index));
 
     el.num.textContent = `Питання ${index + 1}`;
-    el.text.textContent = q.text;
 
     el.box.classList.toggle('no-media', !q.image);
     el.media.hidden = !q.image;
@@ -67,16 +111,17 @@ export function runQuiz(
     preloadImage(quiz.questions[index + 1]?.image);
 
     el.options.innerHTML = '';
-    q.options.forEach((text, i) => {
+    q.options.forEach((_, i) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'answer';
       b.dataset.index = String(i);
-      b.innerHTML = `<span class="answer__key">${LETTERS[i]}</span><span></span><span class="answer__mark"></span>`;
-      b.children[1].textContent = text;
+      b.innerHTML = `<span class="answer__key">${LETTERS[i]}</span><span class="answer__text"></span><span class="answer__mark"></span>`;
       b.addEventListener('click', () => answer(i));
       el.options.append(b);
     });
+
+    paintTerms();
 
     el.feedback.hidden = true;
     el.next.disabled = true;
@@ -106,10 +151,12 @@ export function runQuiz(
     dots[index].classList.add(ok ? 'is-ok' : 'is-err');
     el.score.textContent = `${correct} ${pluralUk(correct, ['правильна', 'правильні', 'правильних'])}`;
     el.feedback.className = `qbox-feedback ${ok ? 'is-ok' : 'is-err'}`;
-    el.verdict.textContent = ok
-      ? '✓ Правильно!'
-      : `Правильна відповідь: ${q.options[q.correctIndex]}`;
+    el.verdict.textContent = '✓ Правильно!';
+    paintTerms(); // для помилки — «Правильна відповідь: …» у поточній мові
     el.explain.textContent = q.explanation;
+    const trio = termTrioHtml(q.optionTerms[q.correctIndex], quiz.terms);
+    el.terms.innerHTML = trio;
+    el.terms.hidden = !trio;
     el.feedback.hidden = false;
     el.next.disabled = false;
     el.next.focus({ preventScroll: true });

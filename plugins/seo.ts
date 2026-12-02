@@ -23,6 +23,7 @@ import { rows as guideStructures } from '../src/db/tables/guide_structures';
 import { rows as guideTopics } from '../src/db/tables/guide_topics';
 import { rows as models3d } from '../src/db/tables/models3d';
 import { rows as questions } from '../src/db/tables/questions';
+import { plainTermText } from '../src/features/term-lang/term-markup';
 import { rows as quizzes } from '../src/db/tables/quizzes';
 import { rows as topics } from '../src/db/tables/topics';
 
@@ -248,7 +249,7 @@ export function seo(opts: SeoOptions): Plugin {
               hasPart: qs.map((x) => ({
                 '@type': 'Question',
                 eduQuestionType: 'Multiple choice',
-                text: x.text,
+                text: plainTermText(x.text),
                 suggestedAnswer: x.options
                   .filter((_, i) => i !== x.correct_index)
                   .map((o) => ({ '@type': 'Answer', text: o })),
