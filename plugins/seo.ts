@@ -167,6 +167,9 @@ function fillSlot(html: string, attr: string, inner: string): string {
   });
 }
 
+/** Папка сторінки 404 у src/pages; після збірки стає dist/404.html */
+const NOT_FOUND = 'not-found';
+
 export function seo(opts: SeoOptions): Plugin {
   const siteUrl = opts.siteUrl.replace(/\/?$/, '/');
   const siteName = opts.siteName ?? 'BioMotion';
@@ -580,6 +583,10 @@ export function seo(opts: SeoOptions): Plugin {
         for (const [page, list] of Object.entries(details)) {
           if (!pages.includes(page)) continue;
           const template = read(page);
+          // стара адреса /quiz/?id=abc одразу переходить на нову /quiz/abc/ (інші параметри і # зберігаються);
+          // невідомий id лишається на шаблоні, і той показує «не знайдено»
+          const ids = list.map((p) => p.route.split('/')[1]);
+          const redirect = `<script>(function(){var s=new URLSearchParams(location.search),id=s.get('id');if(!id||${JSON.stringify(ids)}.indexOf(id)<0)return;s.delete('id');var q=s.toString();location.replace(${JSON.stringify(`${base}${page}/`)}+encodeURIComponent(id)+'/'+(q?'?'+q:'')+location.hash)})()</script>`;
           write(
             page,
             applyPage(
@@ -593,6 +600,10 @@ export function seo(opts: SeoOptions): Plugin {
                   )?.[1] ?? '',
               },
               true,
+            ).replace(
+              '<head>',
+              `<head>
+    ${redirect}`,
             ),
           );
           for (const p of list) {
@@ -615,10 +626,22 @@ export function seo(opts: SeoOptions): Plugin {
           }
         }
 
-        // 2. Звичайні сторінки: головна і розділи
+        // 2. Сторінка 404: GitHub Pages показує dist/404.html для будь-якої неіснуючої адреси
+        const notFound = path.join(outDir, NOT_FOUND, 'index.html');
+        if (fs.existsSync(notFound)) {
+          fs.renameSync(notFound, path.join(outDir, '404.html'));
+          fs.rmSync(path.join(outDir, NOT_FOUND), {
+            recursive: true,
+            force: true,
+          });
+        }
+
+        // 3. Звичайні сторінки: головна і розділи
         const staticRoutes = [
           '',
-          ...pages.filter((p) => !(p in details) && p !== 'assets'),
+          ...pages.filter(
+            (p) => !(p in details) && p !== 'assets' && p !== NOT_FOUND,
+          ),
         ];
         for (const route of staticRoutes.map((r) => (r ? `${r}/` : ''))) {
           const file = path.join(outDir, route, 'index.html');
@@ -667,7 +690,7 @@ export function seo(opts: SeoOptions): Plugin {
             sitemap.push({ route, priority: route === '' ? '1.0' : '0.9' });
         }
 
-        // 3. sitemap.xml і robots.txt
+        // 4. sitemap.xml і robots.txt
         const today = new Date().toISOString().slice(0, 10);
         fs.writeFileSync(
           path.join(outDir, 'sitemap.xml'),

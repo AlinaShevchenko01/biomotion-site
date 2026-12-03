@@ -1,0 +1,62 @@
+// Сторінка 404
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+.nf {
+  padding: 96px 0 120px;
+  background: linear-gradient(180deg, var(--page-top), var(--page-mid));
+
+  @include down(md) {
+    padding: 56px 0 72px;
+  }
+}
+
+.nf__inner {
+  max-width: 640px;
+  text-align: center;
+}
+
+.nf__code {
+  margin: 0;
+  font: 800 clamp(88px, 18vw, 160px) / 1 $font-head;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+
+.nf h1 {
+  margin: 12px 0 12px;
+}
+
+.nf__text {
+  margin: 0 auto 28px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.nf__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.nf__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    color: var(--blue-dark);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

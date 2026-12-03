@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сторінку не знайдено — BioMotion</title>
+    <meta
+      name="description"
+      content="Такої сторінки на BioMotion немає. Перейдіть на головну або до тестів, флеш-карток і довідника."
+    />
+    <!-- GitHub Pages показує цю сторінку (dist/404.html) для будь-якої неіснуючої адреси -->
+    <meta name="robots" content="noindex" />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./not-found.scss" />
+  </head>
+  <body data-page="not-found" data-title-en="Page not found — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <section class="nf">
+        <div class="container nf__inner">
+          <p class="nf__code" aria-hidden="true">404</p>
+          <h1 data-i18n="nf.title">Сторінку не знайдено</h1>
+          <p class="nf__text" data-i18n="nf.text">
+            Можливо, адреса змінилася або в ній помилка. Почніть з головної або
+            оберіть розділ нижче.
+          </p>
+          <div class="nf__actions">
+            <a class="btn btn--primary btn--lg" href="/" data-i18n="nf.home"
+              >На головну</a
+            >
+            <a
+              class="btn btn--outline btn--lg"
+              href="/quizzes/"
+              data-i18n="nf.quizzes"
+              >До тестів</a
+            >
+          </div>
+          <ul class="nf__links">
+            <li>
+              <a href="/flashcards/" data-i18n="nav.flashcards">Флеш-картки</a>
+            </li>
+            <li><a href="/guide/" data-i18n="nav.guide">Довідник</a></li>
+            <li><a href="/articles/" data-i18n="nav.articles">Статті</a></li>
+            <li><a href="/atlas-3d/" data-i18n="nav.atlas3d">3D-моделі</a></li>
+            <li><a href="/atlas/" data-i18n="nav.atlas">Атлас</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./not-found.ts"></script>
+  </body>
+</html>

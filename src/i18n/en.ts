@@ -13,6 +13,11 @@ export const en: Record<string, string> = {
   'nav.atlas3d': '3D models',
   'nav.exercises': 'Exercises',
   'nav.atlas': 'Atlas',
+  'nf.title': 'Page not found',
+  'nf.text':
+    'The address may have changed or contain a typo. Start from the home page or pick a section below.',
+  'nf.home': 'Home page',
+  'nf.quizzes': 'Go to tests',
   'nav.about': 'About',
   'nav.practice': 'Practice',
   'nav.theory': 'Theory',
