@@ -376,6 +376,7 @@ export function seo(opts: SeoOptions): Plugin {
             ['data-post-title', esc(g.title)],
             ['data-post-lead', esc(g.lead)],
             ['data-post-body', blocksHtml(g.intro)],
+            ['data-gd-title', esc(g.structures_title ?? 'Основні кістки')],
             ['data-gd-legend', legend],
             ['data-post-after', blocksHtml(g.body, introH2)],
             ['data-post-sources', sourcesHtml(src)],

@@ -220,10 +220,21 @@ export function renderGuideTopic(g: GuideTopic, topic?: Topic): void {
   set('topic', escapeHtml(topic?.title ?? ''));
   set('title', escapeHtml(g.title));
   set('lead', escapeHtml(g.lead));
+  const section = qs('#structures', root)!;
+  if (g.structuresTitle)
+    qs('[data-gd-title]', section)!.textContent = g.structuresTitle;
+  // тема без схем (терміни, назви рухів): лишається тільки перелік
+  if (!g.views.length) {
+    qs('[data-gd-views]', section)?.remove();
+    qs('[data-gd-hint]', section)?.remove();
+  }
+
   set(
     'meta',
     [
-      `${g.structureCount} ${pluralUk(g.structureCount, ['структура', 'структури', 'структур'])} на схемах`,
+      g.views.length
+        ? `${g.structureCount} ${pluralUk(g.structureCount, ['структура', 'структури', 'структур'])} на схемах`
+        : `${g.structureCount} ${pluralUk(g.structureCount, ['термін', 'терміни', 'термінів'])}`,
       `Рівень: ${LEVEL_LABELS[g.level].toLowerCase()}`,
       g.reviewedAt ? `Факти перевірено ${formatDateUk(g.reviewedAt)}` : '',
     ]
@@ -237,10 +248,9 @@ export function renderGuideTopic(g: GuideTopic, topic?: Topic): void {
   set('body', blocksHtml(g.intro, 0));
   set('after', blocksHtml(g.body, introH2.length));
 
-  const section = qs('#structures', root)!;
-  qs('[data-gd-views]', section)!.innerHTML = g.views
-    .map((v) => viewHtml(v, g.structures))
-    .join('');
+  const views = qs('[data-gd-views]', section);
+  if (views)
+    views.innerHTML = g.views.map((v) => viewHtml(v, g.structures)).join('');
   qs('[data-gd-legend]', section)!.innerHTML = legendHtml(g.structures);
   initLinks(section);
   qsa<HTMLElement>('.gd-canvas', section).forEach(spreadPins);

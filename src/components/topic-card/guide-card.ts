@@ -29,8 +29,9 @@ export function renderGuideCard(
     <h3><a class="qcard-link" href="${href}">${escapeHtml(meta.title)}</a></h3>
     <p>${escapeHtml(meta.description)}</p>
     <ul class="qmeta">
-      <li>${meta.structureCount} ${pluralUk(meta.structureCount, ['структура', 'структури', 'структур'])}</li>
-      <li>${meta.viewCount} ${pluralUk(meta.viewCount, ['схема', 'схеми', 'схем'])}</li>
+      ${meta.position ? `<li>Крок ${meta.position}</li>` : ''}
+      <li>${meta.structureCount} ${pluralUk(meta.structureCount, meta.viewCount ? ['структура', 'структури', 'структур'] : ['термін', 'терміни', 'термінів'])}</li>
+      ${meta.viewCount ? `<li>${meta.viewCount} ${pluralUk(meta.viewCount, ['схема', 'схеми', 'схем'])}</li>` : ''}
     </ul>
     <div class="qcard-foot"><span></span><a class="btn btn--primary btn--sm" href="${href}">Відкрити →</a></div>`;
   return card;

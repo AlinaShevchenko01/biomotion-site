@@ -220,6 +220,8 @@ export type { GuideView } from '@/db/schema';
 export interface GuideTopicMeta extends CatalogItem {
   structureCount: number;
   viewCount: number;
+  /** Крок навчального маршруту */
+  position?: number;
 }
 
 export interface GuideStructure {
@@ -240,6 +242,8 @@ export interface GuideTopic extends GuideTopicMeta {
   views: import('@/db/schema').GuideView[];
   body: ArticleBlock[];
   structures: GuideStructure[];
+  /** Заголовок блоку зі схемами й переліком */
+  structuresTitle?: string;
   sources: ArticleSource[];
   quizId?: string;
   reviewedAt?: string;
@@ -275,8 +279,14 @@ export interface Exercise extends ExerciseMeta {
   sources: ArticleSource[];
 }
 
-export const MUSCLE_ROLE_LABELS: Record<MuscleRole, { title: string; hint: string }> = {
-  agonist: { title: 'Агоністи', hint: 'Головні рушії руху: виконують основну роботу' },
+export const MUSCLE_ROLE_LABELS: Record<
+  MuscleRole,
+  { title: string; hint: string }
+> = {
+  agonist: {
+    title: 'Агоністи',
+    hint: 'Головні рушії руху: виконують основну роботу',
+  },
   synergist: { title: 'Синергісти', hint: 'Допомагають агоністам' },
   stabilizer: { title: 'Стабілізатори', hint: 'Утримують суглоби і хребет' },
 };

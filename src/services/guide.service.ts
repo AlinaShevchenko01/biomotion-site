@@ -20,7 +20,12 @@ const toMeta = (
   ...toCatalogItem(row),
   structureCount,
   viewCount: row.views.length,
+  position: row.position,
 });
+
+/** Теми з номером кроку — за порядком навчання, решта — після них, новіші першими */
+const byStep = (a: GuideTopicMeta, b: GuideTopicMeta) =>
+  (a.position ?? Infinity) - (b.position ?? Infinity) || newestFirst(a, b);
 
 /** Картинки блоків figure — зі сховища guide-images */
 const resolveBlock = async (b: ArticleBlock): Promise<ArticleBlock> =>
@@ -50,7 +55,7 @@ export async function listGuideTopics(): Promise<GuideTopicMeta[]> {
   const metas = await Promise.all(
     topics.map((t) => withCover(toMeta(t, byTopic.get(t.id)?.length ?? 0), t)),
   );
-  return metas.sort(newestFirst);
+  return metas.sort(byStep);
 }
 
 export async function getGuideTopic(id: string): Promise<GuideTopic | null> {
@@ -92,6 +97,7 @@ export async function getGuideTopic(id: string): Promise<GuideTopic | null> {
         url: s.url,
         pubmed: s.pubmed,
       })),
+    structuresTitle: row.structures_title,
     quizId: row.quiz_id,
     reviewedAt: row.reviewed_at,
   };
