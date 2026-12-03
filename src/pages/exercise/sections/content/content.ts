@@ -3,17 +3,13 @@ import {
   LEVEL_LABELS,
   MUSCLE_ROLE_LABELS,
 } from '@/services/content.types';
-import {
-  block,
-  rich,
-  sourcesHtml,
-} from '@/components/article-blocks/article-blocks';
+import { rich, sourcesHtml } from '@/components/article-blocks/article-blocks';
 import { escapeHtml } from '@/utils/escape-html';
 import { formatDateUk } from '@/utils/format-date-uk';
 import { qs } from '@/utils/qs';
 import { setItemTitle } from '@/utils/query-param';
 
-const ROLES: MuscleRole[] = ['target', 'synergist', 'stabilizer'];
+const ROLES: MuscleRole[] = ['agonist', 'synergist', 'stabilizer'];
 
 export function renderExercise(e: Exercise, topic?: Topic): void {
   const root = qs('[data-post]')!;
@@ -39,7 +35,20 @@ export function renderExercise(e: Exercise, topic?: Topic): void {
       .join(''),
   );
 
-  // М'язи: три колонки за ролями
+  // Ілюстрації — на початку сторінки, тому без відкладеного завантаження
+  const figures = e.figures.filter((f) => f.image);
+  const hero = qs('[data-ex-figures]', root)!;
+  hero.hidden = !figures.length;
+  hero.innerHTML = figures
+    .map(
+      (f) => `<figure class="ex-hero-fig" style="--ar: ${(f.width / f.height).toFixed(3)}">
+        <a href="${escapeHtml(f.image)}" data-zoom="${escapeHtml(f.caption.replace(/\*\*/g, '').replace(/\s*\[[\d,\s]+\]/g, ''))}" title="Збільшити"><img src="${escapeHtml(f.image)}" alt="${escapeHtml(f.alt)}" width="${f.width}" height="${f.height}" decoding="async"></a>
+        <figcaption>${rich(f.caption)}<span class="post-credit"><a href="${escapeHtml(f.source)}" target="_blank" rel="noopener">${escapeHtml(f.credit)}</a></span></figcaption>
+      </figure>`,
+    )
+    .join('');
+
+  // М'язи: ролі одна під одною, у кожній — картки м'язів
   set(
     'ex-muscles',
     ROLES.map((role) => {
@@ -47,27 +56,22 @@ export function renderExercise(e: Exercise, topic?: Topic): void {
       if (!list.length) return '';
       const label = MUSCLE_ROLE_LABELS[role];
       return `<section class="ex-role ex-role--${role}">
-        <h3>${label.title}<small>${label.hint}</small></h3>
-        <ul>${list
+        <header class="ex-role-head">
+          <h3>${label.title}</h3>
+          <p>${label.hint}</p>
+        </header>
+        <ul class="ex-role-list">${list
           .map(
-            (m) => `<li>
+            (m) => `<li class="ex-muscle">
               <b>${escapeHtml(m.nameUk)}</b>
               <i lang="la">${escapeHtml(m.nameLa)}</i>
-              <span>${rich(m.note)}</span>
+              ${m.note ? `<p>${rich(m.note)}</p>` : ''}
               ${m.model3dHref ? `<a class="ex-3d" href="${escapeHtml(m.model3dHref)}">Показати в 3D →</a>` : ''}
             </li>`,
           )
           .join('')}</ul>
       </section>`;
     }).join(''),
-  );
-
-  set(
-    'ex-figures',
-    e.figures
-      .filter((f) => f.image)
-      .map((f) => block({ type: 'figure', ...f }, 0))
-      .join(''),
   );
 
   set(

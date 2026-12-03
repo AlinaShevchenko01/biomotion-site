@@ -30,7 +30,7 @@ create table public.exercise_muscles (
   id text primary key,
   exercise_id text not null references public.exercises (id) on delete cascade deferrable initially deferred,
   position int not null,
-  role text not null check (role in ('target', 'synergist', 'stabilizer')),
+  role text not null check (role in ('agonist', 'synergist', 'stabilizer')),
   name_uk text not null,
   name_la text not null,
   note text not null default '',

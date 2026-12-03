@@ -9,7 +9,7 @@ import {
 } from './sections/content/content';
 
 initLayout();
-initLightbox(document.querySelector('[data-post-body]') ?? document);
+initLightbox(document.querySelector('[data-post]') ?? document);
 
 async function start(): Promise<void> {
   const id = pageId();

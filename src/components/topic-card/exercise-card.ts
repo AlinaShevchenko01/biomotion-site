@@ -8,7 +8,7 @@ import {
 import { cardCover } from './card-cover';
 import { escapeHtml } from '@/utils/escape-html';
 
-/** Картка вправи для каталогу: рівень, назва, опис, обладнання і цільові м'язи. */
+/** Картка вправи для каталогу: рівень, назва, опис, обладнання і м'язи-агоністи. */
 export function renderExerciseCard(
   meta: ExerciseMeta,
   topic?: Topic,
@@ -29,7 +29,7 @@ export function renderExerciseCard(
     <p>${escapeHtml(meta.description)}</p>
     <ul class="qmeta">
       <li>${escapeHtml(meta.equipment)}</li>
-      ${meta.targets.length ? `<li>Цільові: ${escapeHtml(meta.targets.join(', '))}</li>` : ''}
+      ${meta.agonists.length ? `<li>Агоністи: ${escapeHtml(meta.agonists.join(', '))}</li>` : ''}
     </ul>
     <div class="qcard-foot"><span></span><a class="btn btn--primary btn--sm" href="${href}">Розбір →</a></div>`;
   return card;

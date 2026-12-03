@@ -112,7 +112,7 @@ src/
 **Вправа в залі** (розділ «Вправи»: `/exercises/`, розбір — `/exercise/?id=<id>`)
 
 1. `src/db/tables/exercises.ts` — рядок вправи (поля каталогу) + `lead`, `equipment`, `figures` (ілюстрації з атласів: файл у `src/db/storage/exercise-images/`, розміри, підпис, автор і ліцензія, сторінка оригіналу), `phases` (фази руху), `joints` (суглоб → рух), `technique` (орієнтири), `nuances` (нюанси й варіанти з даними досліджень), `check` (питання «Перевір себе» з відповіддю), `reviewed_at`.
-2. `src/db/tables/exercise_muscles.ts` — м'язи з `exercise_id`, `position` і `role`: `target` (цільові), `synergist` (синергісти), `stabilizer` (стабілізатори); `name_uk`, `name_la`, `note` з посиланнями [1]. `model3d_id` + `structure3d_id` (id з `structures3d`) — кнопка «Показати в 3D».
+2. `src/db/tables/exercise_muscles.ts` — м'язи з `exercise_id`, `position` і `role`: `agonist` (агоністи), `synergist` (синергісти), `stabilizer` (стабілізатори); `name_uk`, `name_la`, `note` з посиланнями [1]. `model3d_id` + `structure3d_id` (id з `structures3d`) — кнопка «Показати в 3D».
 3. `src/db/tables/exercise_sources.ts` — джерела (як у статті): ЕМГ-дослідження, огляди, з DOI і PubMed.
 4. У Supabase таблиці створює міграція `supabase/migrations/20261203000000_exercises.sql`.
 

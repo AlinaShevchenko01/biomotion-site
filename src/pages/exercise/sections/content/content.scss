@@ -3,108 +3,175 @@
 
 // Блоки сторінки вправи (решта — стилі статті)
 
-// М'язи за ролями: три колонки, на вузьких екранах — одна
-.ex-roles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 8px 0 24px;
-
-  @include down(lg) {
-    grid-template-columns: minmax(0, 1fr);
+// Шапка: текст і ілюстрації з атласу. На широкому екрані картинки праворуч від тексту,
+// на вужчих — рядом під текстом (на телефоні гортаються вбік)
+.ex-head {
+  @media (min-width: 1100px) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 40px;
   }
 }
 
-.ex-role {
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--role, var(--blue));
-  border-radius: $radius;
-  background: var(--surface);
-  padding: 14px 16px;
+.ex-hero {
+  --fig-h: 300px;
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
 
-  &--target {
-    --role: var(--blue);
+  @media (min-width: 1100px) {
+    margin-top: 0;
+    overflow: visible;
+    // Дві і більше картинки — нижчі, щоб не тіснити текст
+    &:has(.ex-hero-fig + .ex-hero-fig) {
+      --fig-h: 260px;
+    }
   }
+  @include down(md) {
+    --fig-h: 220px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ex-hero-fig {
+  flex: 0 0 auto;
+  // Ширина — за пропорціями картинки, але не вужча, ніж потрібно для підпису
+  width: max(180px, calc(var(--fig-h) * var(--ar, 1)));
+  max-width: 340px;
+  margin: 0;
+  scroll-snap-align: start;
+
+  > a {
+    display: grid;
+    place-items: center;
+    height: var(--fig-h);
+    border: 1px solid var(--border);
+    border-radius: $radius;
+    background: #fff;
+    padding: 8px;
+    cursor: zoom-in;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    // Від висоти рамки мінус внутрішній відступ: відсоток тут не спрацьовує
+    max-height: calc(var(--fig-h) - 16px);
+    width: auto;
+    height: auto;
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+}
+
+// М'язи за ролями: ролі одна під одною на всю ширину колонки,
+// у кожній — картки м'язів (2–3 в ряд на комп'ютері, одна на телефоні)
+.post-body > .ex-roles {
+  max-width: none;
+  display: grid;
+  gap: 28px;
+  margin: 12px 0 32px;
+}
+
+.ex-role {
+  --role: var(--blue);
+
   &--synergist {
     --role: var(--green-text);
   }
   &--stabilizer {
     --role: var(--text-faint);
   }
+}
 
-  h3 {
-    margin: 0 0 10px;
-    font-size: 17px;
+.ex-role-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 4px solid var(--role);
 
-    small {
-      display: block;
-      margin-top: 2px;
-      font-family: $font-body;
-      font-weight: 400;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+  .post-body & h3 {
+    margin: 0;
+    font-size: 20px;
   }
 
-  ul {
+  .post-body & p {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 14px;
-  }
-
-  li {
-    margin: 0;
-    padding: 0;
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.5;
+    color: var(--text-muted);
+  }
+}
 
-    &::before {
-      display: none;
-    }
+.post-body .ex-role-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-body .ex-muscle {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--role);
+  border-radius: $radius;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.6;
+
+  &::marker {
+    content: none;
   }
 
   b {
-    display: block;
+    font-size: 16.5px;
+    line-height: 1.35;
     color: var(--text);
   }
 
   i {
-    display: block;
-    font-size: 13px;
+    margin-top: 2px;
+    font-size: 13.5px;
     color: var(--text-faint);
-    margin-bottom: 4px;
   }
 
-  span {
-    display: block;
+  p {
+    margin: 10px 0 0;
     color: var(--text-muted);
+  }
+
+  .ex-3d {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 12px;
   }
 }
 
 .ex-3d {
   display: inline-block;
-  margin-top: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--blue);
-}
-
-// Ілюстрації з атласу — в ряд
-.ex-figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-bottom: 8px;
-
-  .post-figure {
-    flex: 1 1 200px;
-    max-width: 320px;
-    float: none;
-    width: auto;
-    margin: 0 0 12px;
-  }
 }
 
 // Фази руху: нумерований ланцюжок

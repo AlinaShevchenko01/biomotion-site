@@ -15,8 +15,8 @@ const byPosition = <T extends { position: number }>(a: T, b: T) =>
 const toMeta = (row: ExerciseRow, muscles: ExerciseMuscleRow[]): ExerciseMeta => ({
   ...toCatalogItem(row),
   equipment: row.equipment,
-  targets: muscles
-    .filter((m) => m.role === 'target')
+  agonists: muscles
+    .filter((m) => m.role === 'agonist')
     .sort(byPosition)
     .map((m) => m.name_uk),
 });

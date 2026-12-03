@@ -2,8 +2,8 @@ import type { ExerciseMuscleRow } from '../schema';
 
 /**
  * М'язи вправ за ролями:
- *   target     — цільові: виконують основну роботу
- *   synergist  — синергісти: допомагають
+ *   agonist    — агоністи: головні рушії руху, виконують основну роботу
+ *   synergist  — синергісти: допомагають агоністам
  *   stabilizer — стабілізатори: утримують положення суглобів і хребта
  * Кожне твердження в note — з посиланням [n] на exercise_sources цієї вправи.
  * model3d_id + structure3d_id — структура в 3D (див. structures3d), з'являється кнопка «У 3D».
@@ -14,7 +14,7 @@ export const rows: ExerciseMuscleRow[] = [
     id: 'back-squat-quadriceps',
     exercise_id: 'back-squat',
     position: 1,
-    role: 'target',
+    role: 'agonist',
     name_uk: 'Чотириголовий м’яз стегна (квадрицепс)',
     name_la: 'Musculus quadriceps femoris',
     note: 'Розгинає коліно. Разом із великим сідничним — основний рушій присіду [1].',
@@ -25,7 +25,7 @@ export const rows: ExerciseMuscleRow[] = [
     id: 'back-squat-gluteus-maximus',
     exercise_id: 'back-squat',
     position: 2,
-    role: 'target',
+    role: 'agonist',
     name_uk: 'Великий сідничний м’яз',
     name_la: 'Musculus gluteus maximus',
     note: 'Розгинає стегно. Повний присід розвиває його більше, ніж половинний [1, 3].',
@@ -71,7 +71,7 @@ export const rows: ExerciseMuscleRow[] = [
     id: 'bench-press-pectoralis-major',
     exercise_id: 'bench-press',
     position: 1,
-    role: 'target',
+    role: 'agonist',
     name_uk: 'Великий грудний м’яз',
     name_la: 'Musculus pectoralis major',
     note: 'Приводить плече до тулуба. Разом із трицепсом найактивніший у жимі [1]. Від ширини хвату його активність майже не залежить [2].',
@@ -117,7 +117,7 @@ export const rows: ExerciseMuscleRow[] = [
     id: 'deadlift-gluteus-maximus',
     exercise_id: 'deadlift',
     position: 1,
-    role: 'target',
+    role: 'agonist',
     name_uk: 'Великий сідничний м’яз',
     name_la: 'Musculus gluteus maximus',
     note: 'Розгинає стегно. За ЕМГ менш активний, ніж розгиначі хребта і квадрицепс [1].',
@@ -128,7 +128,7 @@ export const rows: ExerciseMuscleRow[] = [
     id: 'deadlift-hamstrings',
     exercise_id: 'deadlift',
     position: 2,
-    role: 'target',
+    role: 'agonist',
     name_uk: 'Задня група стегна',
     name_la: 'Musculi ischiocrurales',
     note: 'Розгинає стегно. Напівсухожилковий м’яз зазвичай активніший за двоголовий; у румунській тязі ця група працює більше, ніж розгиначі хребта [1].',

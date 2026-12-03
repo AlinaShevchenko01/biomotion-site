@@ -249,8 +249,8 @@ export interface GuideTopic extends GuideTopicMeta {
 
 export interface ExerciseMeta extends CatalogItem {
   equipment: string;
-  /** Назви цільових м'язів для картки каталогу */
-  targets: string[];
+  /** Назви м'язів-агоністів для картки каталогу */
+  agonists: string[];
 }
 
 export interface ExerciseMuscle {
@@ -276,7 +276,7 @@ export interface Exercise extends ExerciseMeta {
 }
 
 export const MUSCLE_ROLE_LABELS: Record<MuscleRole, { title: string; hint: string }> = {
-  target: { title: 'Цільові', hint: 'Виконують основну роботу' },
-  synergist: { title: 'Синергісти', hint: 'Допомагають цільовим' },
+  agonist: { title: 'Агоністи', hint: 'Головні рушії руху: виконують основну роботу' },
+  synergist: { title: 'Синергісти', hint: 'Допомагають агоністам' },
   stabilizer: { title: 'Стабілізатори', hint: 'Утримують суглоби і хребет' },
 };

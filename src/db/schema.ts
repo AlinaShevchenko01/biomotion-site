@@ -329,7 +329,7 @@ export interface GuideSourceRow {
 }
 
 /** Роль м'яза у вправі: виконує основну роботу / допомагає / утримує положення */
-export type MuscleRole = 'target' | 'synergist' | 'stabilizer';
+export type MuscleRole = 'agonist' | 'synergist' | 'stabilizer';
 
 /** Ілюстрація вправи: файл у сховищі exercise-images (лише атласи й посібники з відкритою ліцензією) */
 export interface ExerciseFigure {
