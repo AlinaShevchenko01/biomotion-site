@@ -371,7 +371,7 @@ function chart(points: Point[], kind: 'line' | 'bar', unit: string): string {
     const spread = Math.max(top - Math.min(...values), top * 0.1, 1);
     min = Math.max(0, Math.floor((Math.min(...values) - spread) / 5) * 5);
   }
-  const max = min + niceMax(top - min);
+  const max = min + niceMax((top - min) * (kind === 'line' ? 1.15 : 1));
   const iw = W - L - R;
   const ih = H - T - B;
   const step = iw / Math.max(points.length, 1);
@@ -603,6 +603,139 @@ function renderData(): void {
   renderHistory(workouts);
   if (!editingId) renderReuse();
 }
+
+/* ---------- PDF: звіт для друку ---------- */
+
+/** Звіт з усіма вправами; браузер зберігає його в PDF через вікно друку */
+function renderReport(): void {
+  const workouts = listWorkouts();
+  const sums = exerciseSummaries(workouts);
+  const totals = journalTotals(workouts);
+  const tips = journalTips(workouts);
+  const account = currentAccount();
+  const first = workouts.at(-1)?.date;
+  const last = workouts[0]?.date;
+  const used = new Set(
+    tips.flatMap((t) =>
+      [...t.text.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1])),
+    ),
+  );
+
+  const exerciseHtml = (sum: ExerciseSummary) => {
+    const sessions = sum.sessions.slice(-20);
+    const weighted = sessions.some((x) => x.topWeight > 0);
+    const pts = (f: (x: (typeof sessions)[number]) => number) =>
+      sessions.map((x) => ({ label: shortDate(x.date), value: f(x) }));
+    const best = Math.max(...sum.sessions.map((x) => x.topWeight));
+    const firstW = sum.sessions[0].topWeight;
+    const lastW = sum.sessions[sum.sessions.length - 1].topWeight;
+    return `<article class="jr-report__ex">
+      <h3>${escapeHtml(sum.name)}</h3>
+      <p class="jr-report__meta">${sum.sessions.length} ${pluralUk(sum.sessions.length, ['тренування', 'тренування', 'тренувань'])}${
+        weighted
+          ? ` · робоча вага ${fmt(firstW)} → ${fmt(lastW)} кг · найбільша ${fmt(best)} кг`
+          : ''
+      }</p>
+      <div class="jr-report__charts">
+        <figure class="jr-chart"><figcaption>${weighted ? 'Робоча вага, кг' : 'Повтори за тренування'}</figcaption>
+          ${
+            weighted
+              ? chart(
+                  pts((x) => x.topWeight),
+                  'line',
+                  'кг',
+                )
+              : chart(
+                  pts((x) => x.totalReps),
+                  'line',
+                  'повт.',
+                )
+          }</figure>
+        <figure class="jr-chart"><figcaption>${weighted ? 'Тоннаж, кг' : 'Підходи за тренування'}</figcaption>
+          ${
+            weighted
+              ? chart(
+                  pts((x) => x.volume),
+                  'bar',
+                  'кг',
+                )
+              : chart(
+                  pts((x) => x.setCount),
+                  'bar',
+                  'підх.',
+                )
+          }</figure>
+      </div>
+      <table class="jr-table">
+        <thead><tr><th>Дата</th><th>Підходи (вага×повтори)</th><th>Робоча вага</th><th>Тоннаж</th></tr></thead>
+        <tbody>${[...sum.sessions]
+          .reverse()
+          .map(
+            (
+              x,
+            ) => `<tr><td>${escapeHtml(formatDateUk(x.date))}</td><td>${escapeHtml(setsText(x.sets))}</td>
+              <td>${x.topWeight ? `${fmt(x.topWeight)} кг` : '—'}</td><td>${x.volume ? `${fmt(x.volume)} кг` : '—'}</td></tr>`,
+          )
+          .join('')}</tbody>
+      </table>
+    </article>`;
+  };
+
+  qs('[data-jr-report]')!.innerHTML = `
+    <header class="jr-report__head">
+      <p class="jr-report__brand">BioMotion · Журнал тренувань</p>
+      <h1>Мої результати</h1>
+      <p>${account ? `${escapeHtml(account.name)} · ` : ''}${
+        first && last
+          ? `${escapeHtml(formatDateUk(first))} — ${escapeHtml(formatDateUk(last))}`
+          : ''
+      } · звіт від ${escapeHtml(formatDateUk(today()))}</p>
+    </header>
+    <ul class="jr-report__totals">
+      <li><b>${totals.workouts}</b> ${pluralUk(totals.workouts, ['тренування', 'тренування', 'тренувань'])}</li>
+      <li><b>${totals.exercises}</b> ${pluralUk(totals.exercises, ['вправа', 'вправи', 'вправ'])}</li>
+      <li><b>${totals.month}</b> тренувань за 4 тижні</li>
+      <li><b>${fmt(totals.weekVolume)}</b> кг тоннаж за 7 днів</li>
+    </ul>
+    <h2>Прогрес у вправах</h2>
+    ${sums.map(exerciseHtml).join('')}
+    <h2>Усі тренування</h2>
+    <ol class="jr-report__list">${workouts
+      .map(
+        (
+          w,
+        ) => `<li><b>${escapeHtml(formatDateUk(w.date))}</b>${w.title ? ` · ${escapeHtml(w.title)}` : ''}
+          <ul>${w.exercises.map((e) => `<li>${escapeHtml(e.name)}: ${escapeHtml(setsText(e.sets))}</li>`).join('')}</ul>
+          ${w.note ? `<p>${escapeHtml(w.note)}</p>` : ''}</li>`,
+      )
+      .join('')}</ol>
+    ${
+      tips.length
+        ? `<h2>Що кажуть дослідження</h2>
+      <p class="jr-report__note">Загальна інформація з оглядів і метааналізів, не медична порада і не індивідуальна програма.</p>
+      <ul class="jr-report__tips">${tips.map((t) => `<li><b>${escapeHtml(t.title)}.</b> ${rich(t.text)}</li>`).join('')}</ul>
+      <h2>Джерела</h2>
+      <ol class="jr-report__sources">${sourcesHtml(JOURNAL_SOURCES.filter((x) => used.has(x.n)))}</ol>`
+        : ''
+    }`;
+}
+
+qs('[data-jr-pdf]')!.addEventListener('click', () => {
+  renderReport();
+  const prevTitle = document.title;
+  // назва документа = запропонована назва PDF-файлу
+  document.title = `BioMotion — журнал тренувань ${today()}`;
+  document.documentElement.classList.add('jr-printing');
+  window.addEventListener(
+    'afterprint',
+    () => {
+      document.documentElement.classList.remove('jr-printing');
+      document.title = prevTitle;
+    },
+    { once: true },
+  );
+  window.print();
+});
 
 /* ---------- Старт ---------- */
 

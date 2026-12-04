@@ -247,7 +247,21 @@
             data-jr-history-block
             hidden
           >
-            <h2 id="jr-hist-title">Усі тренування</h2>
+            <div class="cab-block__head">
+              <h2 id="jr-hist-title">Усі тренування</h2>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm"
+                data-jr-pdf
+              >
+                Завантажити PDF з результатами
+              </button>
+            </div>
+            <p class="jr-pdf-hint">
+              Відкриється вікно друку: виберіть «Зберегти як PDF». У звіті —
+              підсумки, діаграми й таблиці по кожній вправі, усі тренування і
+              поради з джерелами.
+            </p>
             <ol class="jr-history" data-jr-history></ol>
             <button type="button" class="cab-more" data-jr-more hidden>
               Показати ще
@@ -255,6 +269,9 @@
           </section>
         </div>
       </div>
+
+      <!-- Звіт для PDF: заповнюється перед друком, на екрані не видно -->
+      <section class="jr-report" data-jr-report hidden></section>
     </main>
 
     <include src="@/components/footer/footer.html"></include>

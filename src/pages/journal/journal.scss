@@ -603,3 +603,170 @@ html[data-journal-preview]:not([data-auth='in']) {
     cursor: pointer;
   }
 }
+
+.jr-pdf-hint {
+  margin: -8px 0 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+// ---- звіт для PDF (лише під час друку)
+.jr-report {
+  // завжди світлі кольори: папір білий, навіть якщо на сайті темна тема
+  --text: #0b1f44;
+  --text-muted: #52627a;
+  --text-faint: #627188;
+  --line: #e6ecf5;
+  --border: #dce5f2;
+  --surface: #ffffff;
+  --bg-soft: #f5f7fa;
+  --blue: #1f5fd1;
+  --ok-fg: #13733a;
+  color: var(--text);
+  background: #fff;
+  font-size: 11pt;
+
+  h1 {
+    font-size: 22pt;
+    margin: 2px 0 4px;
+  }
+  h2 {
+    margin: 18pt 0 8pt;
+    font-size: 15pt;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 12.5pt;
+    margin-bottom: 2pt;
+  }
+  a {
+    color: var(--blue);
+  }
+  &__brand {
+    font-weight: 700;
+    color: var(--blue);
+  }
+  &__head p {
+    color: var(--text-muted);
+  }
+  &__totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8pt 20pt;
+    margin-top: 12pt;
+    padding: 10pt 12pt;
+    border: 1px solid var(--border);
+    border-radius: 8pt;
+
+    b {
+      font-size: 14pt;
+      color: var(--blue);
+    }
+  }
+  &__ex {
+    margin-bottom: 16pt;
+    break-inside: avoid;
+  }
+  &__meta {
+    margin-bottom: 6pt;
+    color: var(--text-muted);
+    font-size: 10pt;
+  }
+  &__charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12pt;
+    margin-bottom: 6pt;
+
+    figcaption {
+      font-size: 10pt;
+    }
+  }
+  .jr-table {
+    font-size: 9.5pt;
+
+    th,
+    td {
+      padding: 4pt 6pt;
+    }
+  }
+  &__list {
+    display: grid;
+    gap: 6pt;
+    padding-left: 18pt;
+    list-style: decimal;
+    font-size: 10pt;
+
+    > li {
+      break-inside: avoid;
+    }
+    ul {
+      padding-left: 12pt;
+      list-style: disc;
+      color: var(--text-muted);
+    }
+    p {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+  }
+  &__note {
+    font-size: 9.5pt;
+    color: var(--text-muted);
+    margin-bottom: 6pt;
+  }
+  &__tips {
+    display: grid;
+    gap: 6pt;
+    font-size: 10pt;
+    line-height: 1.45;
+
+    li {
+      break-inside: avoid;
+    }
+  }
+  &__sources {
+    display: grid;
+    gap: 6pt;
+    padding-left: 18pt;
+    list-style: decimal;
+    font-size: 9pt;
+
+    span {
+      display: block;
+    }
+    .src-kind {
+      font-weight: 700;
+      color: var(--text-faint);
+    }
+    .src-links a {
+      margin-right: 10pt;
+    }
+  }
+  .jr-chart svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@media print {
+  html.jr-printing {
+    background: #fff !important;
+
+    body {
+      background: #fff !important;
+    }
+    body > :not(main) {
+      display: none !important;
+    }
+    main > :not(.jr-report) {
+      display: none !important;
+    }
+    .jr-report {
+      display: block !important;
+    }
+  }
+  @page {
+    margin: 14mm;
+  }
+}
