@@ -10,8 +10,7 @@ export const rows: DeckRow[] = [
     description: "Назва м'яза → де він і що робить у вправах.",
     icon: { kind: 'body', points: [[27, 60, 7]] },
     cover: 'thigh-muscles.webp',
-    cover_credit:
-      "Michael Gasperl за Gray's Anatomy (1918), суспільне надбання",
+    cover_credit: 'BodyParts3D, © DBCLS, CC BY 4.0',
     tags: [
       "м'язи",
       'стегно',

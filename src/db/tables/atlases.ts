@@ -53,7 +53,7 @@ export const rows: AtlasRow[] = [
     level: 'm',
     title: 'М’язи стегна і таза',
     description:
-      'Три шари на одній картинці: поверхневі м’язи спереду, глибокий шар під ними і вид ззаду. Знайдіть квадрицепс, кравецький, привідні, сідничні м’язи та hamstrings.',
+      'Тривимірна модель правої ноги спереду і ззаду. Знайдіть квадрицепс, кравецький, привідні, сідничні м’язи та hamstrings.',
     icon: {
       kind: 'body',
       points: [
@@ -63,15 +63,13 @@ export const rows: AtlasRow[] = [
     },
     image: 'thigh-muscles.webp',
     image_alt:
-      'М’язи таза і стегна правої ноги: поверхневий шар спереду, глибокий шар спереду і вид ззаду, без підписів',
-    image_width: 1049,
-    image_height: 1037,
-    image_credit:
-      'OpenStax Anatomy and Physiology, CC BY 4.0 (підписи прибрано)',
-    image_source:
-      'https://commons.wikimedia.org/wiki/File:1122_Gluteal_Muscles_that_Move_the_Femur.jpg',
+      'М’язи таза і стегна правої ноги, 3D-модель: вид спереду і вид ззаду, без підписів',
+    image_width: 1316,
+    image_height: 1540,
+    image_credit: 'BodyParts3D, © DBCLS, CC BY 4.0 (3D-рендер)',
+    image_source: 'https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html',
     cover: 'thigh-muscles.webp',
-    cover_credit: 'OpenStax Anatomy and Physiology, CC BY 4.0',
+    cover_credit: 'BodyParts3D, © DBCLS, CC BY 4.0',
     tags: [
       'м’язи ніг',
       'ноги',
@@ -91,7 +89,6 @@ export const rows: AtlasRow[] = [
       'задня поверхня стегна',
       'двоголовий м’яз стегна',
       'напівсухожилковий',
-      'глибокі м’язи',
       'поверхневі м’язи',
       'quadriceps',
       'sartorius',
