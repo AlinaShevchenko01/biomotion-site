@@ -1,0 +1,160 @@
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+
+// Промо «Журнал тренувань»: світла картка, щоб відрізнялася від темного «Зберігайте прогрес»
+.jpromo {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 44px 56px;
+  border-radius: $radius-lg;
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  h2 {
+    font-size: clamp(26px, 3vw, 34px);
+    margin-bottom: 12px;
+  }
+  @include down(lg) {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 32px 24px;
+    gap: 28px;
+  }
+
+  &__copy {
+    flex: 1;
+
+    > p {
+      max-width: 54ch;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+  }
+  &__badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-text);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    margin-bottom: 26px;
+    font-size: 15px;
+
+    li {
+      display: flex;
+      gap: 10px;
+
+      &::before {
+        content: '✓';
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: var(--blue-fill);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 800;
+      }
+    }
+    @include down(md) {
+      grid-template-columns: 1fr;
+    }
+  }
+  &__gate {
+    margin-top: 16px;
+    max-width: 54ch;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--blue-soft);
+
+    p {
+      margin-bottom: 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+  }
+  &__gate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__card {
+    width: min(380px, 100%);
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+
+    @include down(lg) {
+      width: 100%;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 8px 0;
+    }
+  }
+  &__card-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+
+    span {
+      color: var(--ok-fg);
+      font-weight: 700;
+    }
+  }
+  &__axis {
+    stroke: var(--line);
+  }
+  &__line {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  &__dot {
+    fill: var(--surface);
+    stroke: var(--blue);
+    stroke-width: 2.5;
+  }
+  &__sets li {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+
+    span {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+  &__tip {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted);
+
+    a {
+      color: var(--blue);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+}

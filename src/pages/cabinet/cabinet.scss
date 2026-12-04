@@ -498,3 +498,50 @@ $cal-levels: (
     outline-offset: 2px;
   }
 }
+
+// ---- посилання на журнал тренувань
+.cab-journal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--blue);
+  }
+  svg {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  span {
+    flex: 1;
+    display: grid;
+    gap: 2px;
+  }
+  small {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  em {
+    font-style: normal;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--green-text);
+    white-space: nowrap;
+
+    @include down(560px) {
+      display: none;
+    }
+  }
+}

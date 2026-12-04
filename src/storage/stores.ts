@@ -13,6 +13,7 @@
  *   atlas_attempts    id = atlasId             AtlasResult
  *   model3d_attempts  id = modelId             Model3dResult
  *   find3d_stats      id = modelId:structureId Find3dStat
+ *   workout_log       id = w-…                 Workout          — журнал тренувань (видалене = deleted: true)
  *
  * Нове сховище: createStore + registerStore тут — і воно саме синхронізуватиметься.
  * Змінили формат даних — підніміть SCHEMA_VERSION і допишіть крок у migrations.ts.
@@ -27,6 +28,7 @@ import type {
   QuizHistoryEntry,
   QuizResult,
 } from '@/services/progress.service';
+import type { Workout } from '@/services/journal.service';
 import { createStore } from './local-store';
 import { runMigrations } from './migrations';
 import { registerStore } from './sync';
@@ -61,6 +63,9 @@ export const find3dStats = registerStore(
   createStore<Find3dStat>('find3d_stats'),
 );
 
+/** Журнал тренувань (/journal/), див. services/journal.service.ts */
+export const workoutLog = registerStore(createStore<Workout>('workout_log'));
+
 /** Усі сховища з даними користувача — для резервної копії */
 export const allStores = [
   quizAttempts,
@@ -72,6 +77,7 @@ export const allStores = [
   atlasAttempts,
   model3dAttempts,
   find3dStats,
+  workoutLog,
 ];
 
 runMigrations({

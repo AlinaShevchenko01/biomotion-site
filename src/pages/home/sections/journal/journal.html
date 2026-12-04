@@ -1,0 +1,102 @@
+<!-- Промо журналу тренувань. Гостю кнопка показує, що потрібна реєстрація (journal.ts) -->
+<section class="section section--tight" aria-labelledby="jpromo-title">
+  <div class="container">
+    <div class="jpromo">
+      <div class="jpromo__copy">
+        <span class="jpromo__badge" data-i18n="jpromo.badge"
+          >Нове · поки безкоштовно</span
+        >
+        <h2 id="jpromo-title" data-i18n="jpromo.title">Журнал тренувань</h2>
+        <p data-i18n="jpromo.text">
+          Записуйте вправи, підходи, вагу і повтори — і дивіться, як росте
+          робоча вага й обсяг. Поради спираються на наші розбори вправ і
+          дослідження.
+        </p>
+        <ul class="jpromo__list">
+          <li data-i18n="jpromo.f1">Підказки вправ з нашого каталогу</li>
+          <li data-i18n="jpromo.f2">Повтор минулого тренування в один клік</li>
+          <li data-i18n="jpromo.f3">Діаграми ваги й тоннажу</li>
+          <li data-i18n="jpromo.f4">Поради з посиланнями на джерела</li>
+        </ul>
+        <a
+          class="btn btn--primary btn--lg"
+          href="/journal/"
+          data-signed-in
+          data-i18n="jpromo.open"
+          >Відкрити журнал</a
+        >
+        <button
+          type="button"
+          class="btn btn--primary btn--lg"
+          data-signed-out
+          data-jpromo-open
+          aria-expanded="false"
+          aria-controls="jpromo-gate"
+          data-i18n="jpromo.open"
+        >
+          Відкрити журнал
+        </button>
+        <div class="jpromo__gate" id="jpromo-gate" data-signed-out hidden>
+          <p data-i18n="jpromo.gate">
+            Журнал доступний після реєстрації: тренування зберігаються у вашому
+            акаунті й доступні на всіх пристроях. Реєстрація безкоштовна.
+          </p>
+          <div class="jpromo__gate-actions">
+            <button
+              type="button"
+              class="btn btn--green"
+              data-auth-open="signup"
+              data-i18n="jpromo.signup"
+            >
+              Зареєструватися
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline"
+              data-auth-open="login"
+              data-i18n="jpromo.login"
+            >
+              Увійти
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="jpromo__card">
+        <div class="jpromo__card-head" aria-hidden="true">
+          <b data-i18n="jpromo.ex">Присід зі штангою</b>
+          <span>+7,5 кг</span>
+        </div>
+        <svg viewBox="0 0 300 130" aria-hidden="true">
+          <line x1="10" x2="290" y1="110" y2="110" class="jpromo__axis" />
+          <line x1="10" x2="290" y1="70" y2="70" class="jpromo__axis" />
+          <line x1="10" x2="290" y1="30" y2="30" class="jpromo__axis" />
+          <polyline
+            points="30,96 80,88 130,88 180,72 230,60 270,40"
+            class="jpromo__line"
+          />
+          <circle cx="30" cy="96" r="4" class="jpromo__dot" />
+          <circle cx="80" cy="88" r="4" class="jpromo__dot" />
+          <circle cx="130" cy="88" r="4" class="jpromo__dot" />
+          <circle cx="180" cy="72" r="4" class="jpromo__dot" />
+          <circle cx="230" cy="60" r="4" class="jpromo__dot" />
+          <circle cx="270" cy="40" r="4" class="jpromo__dot" />
+        </svg>
+        <ul class="jpromo__sets" aria-hidden="true">
+          <li><span>60 × 8</span><span>60 × 8</span><span>62,5 × 6</span></li>
+        </ul>
+        <p class="jpromo__tip">
+          <span data-i18n="jpromo.tip"
+            >💡 ACSM радить додавати 2–10 % ваги, коли повторів стабільно на 1–2
+            більше за план</span
+          >
+          <a
+            href="https://doi.org/10.1249/MSS.0b013e3181915670"
+            target="_blank"
+            rel="noopener"
+            >[ACSM, 2009]</a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

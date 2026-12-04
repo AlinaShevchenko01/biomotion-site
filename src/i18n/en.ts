@@ -79,6 +79,23 @@ export const en: Record<string, string> = {
   'progress.t3': 'Biomechanics',
   'progress.mistakes': '✕ 7 questions to review →',
 
+  'jpromo.badge': 'New · free for now',
+  'jpromo.title': 'Training log',
+  'jpromo.text':
+    'Log exercises, sets, weight and reps, and watch your working weight and volume grow. Tips are based on our exercise breakdowns and research.',
+  'jpromo.f1': 'Suggestions from our exercise catalogue',
+  'jpromo.f2': 'Repeat a past workout in one click',
+  'jpromo.f3': 'Weight and volume charts',
+  'jpromo.f4': 'Tips with links to sources',
+  'jpromo.open': 'Open the log',
+  'jpromo.gate':
+    'The log is available after you sign up: workouts are saved to your account and available on all your devices. Signing up is free.',
+  'jpromo.signup': 'Sign up',
+  'jpromo.login': 'Log in',
+  'jpromo.ex': 'Barbell back squat',
+  'jpromo.tip':
+    '💡 ACSM suggests adding 2–10% load once you can do 1–2 reps more than planned',
+
   'articles.title': 'New articles',
   'articles.sub': 'Topic explainers and research reviews',
   'articles.all': 'All articles →',

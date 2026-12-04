@@ -1,0 +1,570 @@
+// Сторінка «Журнал тренувань»: блоки, плитки й «порожньо» — як у кабінеті
+@use '@/styles/tokens' as *;
+@use '@/styles/mixins' as *;
+@use '../cabinet/cabinet';
+
+.jr-badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.jr-week ul {
+  grid-template-columns: 1fr 1fr;
+}
+
+.jr {
+  display: grid;
+  gap: 28px;
+  padding-block: 32px 72px;
+
+  h2 {
+    font-size: 21px;
+    font-weight: 800;
+  }
+}
+.jr-app {
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+}
+
+// ---- гість
+.jr-gate {
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+
+  svg {
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 10px;
+  }
+  p {
+    max-width: 56ch;
+    margin: 8px auto 20px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+// ---- поля
+.jr-input,
+.jr-field input,
+.jr-field textarea,
+.jr-select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px $font-body;
+
+  &:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+}
+.jr-select {
+  width: auto;
+  max-width: 100%;
+  font-weight: 600;
+}
+.jr-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+
+  textarea {
+    resize: vertical;
+  }
+}
+.jr-link {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue);
+  cursor: pointer;
+
+  &--danger {
+    color: var(--err-fg);
+  }
+}
+.jr-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-faint);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--err-bg);
+    color: var(--err-fg);
+  }
+}
+
+// ---- «Скористатися минулим тренуванням?»
+.jr-reuse {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--blue-soft);
+
+  &__q {
+    margin-bottom: 12px;
+    font-size: 14.5px;
+    color: var(--text-muted);
+
+    b {
+      color: var(--text);
+    }
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  &__item {
+    display: grid;
+    gap: 2px;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: 14px $font-body;
+    cursor: pointer;
+
+    span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    &:hover,
+    &[aria-pressed='true'] {
+      border-color: var(--blue);
+    }
+    &--new {
+      place-content: center;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+  }
+}
+
+// ---- форма
+.jr-form {
+  display: grid;
+  gap: 16px;
+
+  &__top {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 14px;
+
+    @include down(560px) {
+      grid-template-columns: 1fr;
+    }
+  }
+  &__error {
+    color: var(--err-fg);
+    font-size: 14px;
+    font-weight: 600;
+
+    &:empty {
+      display: none;
+    }
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+  &__status {
+    color: var(--green-text);
+    font-weight: 600;
+    font-size: 14px;
+  }
+}
+
+.jr-exercises {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.jr-ex {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  &__n {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--blue-fill);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  &__head .jr-input {
+    font-weight: 600;
+  }
+  &__hint {
+    margin: 8px 0 4px 38px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+
+    &:empty {
+      display: none;
+    }
+    a,
+    .jr-link {
+      margin-left: 6px;
+      color: var(--blue);
+      font-weight: 600;
+    }
+  }
+  &__note {
+    margin-left: 12px;
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+}
+.jr-sets {
+  margin: 8px 0 4px 38px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+
+  @include down(560px) {
+    margin-left: 0;
+  }
+  th {
+    padding: 0 6px 4px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-faint);
+  }
+  td {
+    padding: 3px 6px;
+
+    &:first-child {
+      width: 56px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  }
+  .jr-num {
+    width: 96px;
+    padding: 8px 10px;
+  }
+  .jr-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+.jr-ex > .jr-link {
+  margin-left: 38px;
+
+  @include down(560px) {
+    margin-left: 0;
+  }
+}
+.jr-add {
+  justify-self: start;
+  padding: 10px 16px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 12px;
+  background: none;
+  color: var(--blue);
+  font: 600 15px $font-body;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--blue);
+  }
+}
+
+// ---- діаграми
+.jr-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 18px;
+
+  @include down(900px) {
+    grid-template-columns: 1fr;
+  }
+}
+.jr-chart {
+  margin: 0;
+  min-width: 0;
+
+  figcaption {
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 15px;
+
+    small {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-left: 6px;
+    }
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .jr-grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .jr-axis {
+    fill: var(--text-faint);
+    font-size: 13px;
+  }
+  .jr-val {
+    fill: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .jr-line {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .jr-dot {
+    fill: var(--surface);
+    stroke: var(--blue);
+    stroke-width: 2.5;
+  }
+  .jr-bar {
+    fill: var(--ok-fg);
+    opacity: 0.85;
+  }
+}
+
+.jr-table-wrap {
+  overflow-x: auto;
+}
+.jr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 9px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-size: 12.5px;
+    color: var(--text-faint);
+    font-weight: 600;
+  }
+  td:first-child {
+    white-space: nowrap;
+    color: var(--text-muted);
+  }
+  td:nth-child(n + 3) {
+    white-space: nowrap;
+  }
+}
+.jr-diff {
+  font-size: 12px;
+  font-weight: 700;
+
+  &.up {
+    color: var(--ok-fg);
+  }
+  &.down {
+    color: var(--err-fg);
+  }
+}
+
+.jr-breakdown {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+
+  h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  ul {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 10px;
+    padding-left: 18px;
+    list-style: disc;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  &__more {
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+}
+
+// ---- поради
+.jr-tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.jr-tip {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  background: var(--bg-soft);
+
+  h3 {
+    font-size: 15.5px;
+    margin-bottom: 6px;
+  }
+  p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  strong {
+    color: var(--text);
+  }
+  .ref a {
+    color: var(--blue);
+    font-weight: 700;
+  }
+}
+.jr-sources {
+  margin-top: 16px;
+  font-size: 13.5px;
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  ol {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+    padding-left: 22px;
+    list-style: decimal;
+  }
+  li span {
+    display: block;
+  }
+  .src-kind {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+  .src-links a {
+    margin-right: 12px;
+    color: var(--blue);
+    font-weight: 600;
+  }
+}
+
+// ---- історія
+.jr-history {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.jr-workout {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 14px;
+    margin-bottom: 8px;
+
+    small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  }
+  &__actions {
+    display: flex;
+    gap: 14px;
+    font-size: 14px;
+  }
+  ul {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+  }
+  li em {
+    font-style: normal;
+    color: var(--text-muted);
+  }
+  li a {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  &__note {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+}

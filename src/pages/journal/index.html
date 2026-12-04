@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Журнал тренувань — BioMotion</title>
+    <meta
+      name="description"
+      content="Записуйте тренування — вправи, підходи, вагу і повтори — і дивіться прогрес у таблицях і діаграмах з порадами на основі досліджень."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <include src="@/components/head/head.html"></include>
+    <link rel="stylesheet" href="./journal.scss" />
+  </head>
+  <body data-page="journal" data-title-en="Training log — BioMotion">
+    <include src="@/components/header/header.html"></include>
+
+    <main id="main">
+      <section class="qhero jr-hero">
+        <div class="container">
+          <nav class="crumbs" aria-label="Навігація">
+            <a href="/">Головна</a><span>/</span
+            ><a href="/cabinet/">Мій кабінет</a><span>/</span
+            ><span aria-current="page">Журнал тренувань</span>
+          </nav>
+          <div class="qhero-row">
+            <div class="qhero-copy">
+              <span class="jr-badge">Бета · поки безкоштовно</span>
+              <h1>Журнал тренувань</h1>
+              <p>
+                Записуйте вправи, підходи, вагу і повтори. Журнал покаже, як
+                росте робоча вага й обсяг, і підкаже, що кажуть дослідження та
+                наші розбори вправ.
+              </p>
+            </div>
+            <aside
+              class="mystats jr-week"
+              aria-label="Останні 7 днів"
+              data-signed-in
+            >
+              <h2>Останні 7 днів</h2>
+              <ul>
+                <li><b data-jr-week>0</b><span>днів з тренуваннями</span></li>
+                <li><b data-jr-sets>0</b><span>робочих підходів</span></li>
+                <li><b data-jr-volume>0</b><span>кг тоннаж</span></li>
+                <li><b data-jr-month>0</b><span>тренувань за 4 тижні</span></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div class="container jr">
+        <!-- Гість: журнал лише з акаунтом -->
+        <section class="jr-gate" data-signed-out>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+          </svg>
+          <h2>Журнал доступний після реєстрації</h2>
+          <p>
+            Тренування зберігаються у вашому акаунті, тож журнал однаковий на
+            телефоні й комп’ютері і не зникне, якщо очистити браузер. Реєстрація
+            безкоштовна.
+          </p>
+          <div class="jr-gate__actions">
+            <button
+              type="button"
+              class="btn btn--primary"
+              data-auth-open="signup"
+            >
+              Зареєструватися
+            </button>
+            <button
+              type="button"
+              class="btn btn--outline"
+              data-auth-open="login"
+            >
+              Увійти
+            </button>
+          </div>
+        </section>
+
+        <div class="jr-app" data-signed-in>
+          <!-- Новий запис -->
+          <section
+            class="cab-block jr-form-block"
+            aria-labelledby="jr-form-title"
+          >
+            <div class="cab-block__head">
+              <h2 id="jr-form-title" data-jr-form-title>Нове тренування</h2>
+              <button
+                type="button"
+                class="btn btn--outline btn--sm"
+                data-jr-new
+                hidden
+              >
+                + Нове тренування
+              </button>
+            </div>
+
+            <div class="jr-reuse" data-jr-reuse hidden>
+              <p class="jr-reuse__q">
+                <b>Скористатися минулим тренуванням?</b> Вправи і вага
+                підставляться з нього, далі змініть, що потрібно.
+              </p>
+              <div class="jr-reuse__list" data-jr-reuse-list></div>
+            </div>
+
+            <form class="jr-form" data-jr-form novalidate>
+              <div class="jr-form__top">
+                <label class="jr-field">
+                  <span>Дата</span>
+                  <input type="date" name="date" required data-jr-date />
+                </label>
+                <label class="jr-field jr-field--grow">
+                  <span>Назва (необов’язково)</span>
+                  <input
+                    type="text"
+                    name="title"
+                    maxlength="80"
+                    placeholder="Напр., «День ніг»"
+                    data-jr-title
+                  />
+                </label>
+              </div>
+
+              <ol class="jr-exercises" data-jr-exercises></ol>
+
+              <button type="button" class="jr-add" data-jr-add-exercise>
+                + Додати вправу
+              </button>
+
+              <label class="jr-field">
+                <span>Нотатка (необов’язково)</span>
+                <textarea
+                  name="note"
+                  rows="2"
+                  maxlength="1000"
+                  placeholder="Самопочуття, що вийшло, що змінити наступного разу"
+                  data-jr-note
+                ></textarea>
+              </label>
+
+              <p class="jr-form__error" data-jr-error role="alert"></p>
+              <div class="jr-form__actions">
+                <button type="submit" class="btn btn--primary" data-jr-save>
+                  Зберегти тренування
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--outline"
+                  data-jr-cancel
+                  hidden
+                >
+                  Скасувати зміни
+                </button>
+                <span
+                  class="jr-form__status"
+                  data-jr-status
+                  role="status"
+                ></span>
+              </div>
+            </form>
+
+            <datalist id="jr-exercise-list" data-jr-datalist></datalist>
+          </section>
+
+          <section class="cab-empty" data-jr-empty hidden>
+            <h2>Тут з’явиться ваш прогрес</h2>
+            <p>
+              Запишіть перше тренування — і журнал покаже діаграми робочої ваги
+              та обсягу для кожної вправи.
+            </p>
+          </section>
+
+          <!-- Прогрес вправи -->
+          <section
+            class="cab-block"
+            aria-labelledby="jr-progress-title"
+            data-jr-progress
+            hidden
+          >
+            <div class="cab-block__head">
+              <h2 id="jr-progress-title">Прогрес у вправі</h2>
+              <select
+                class="jr-select"
+                aria-label="Вправа"
+                data-jr-ex-select
+              ></select>
+            </div>
+            <div class="jr-charts">
+              <figure class="jr-chart">
+                <figcaption>
+                  Робоча вага, кг <small>найбільша вага за тренування</small>
+                </figcaption>
+                <div data-jr-chart-weight></div>
+              </figure>
+              <figure class="jr-chart">
+                <figcaption>
+                  Тоннаж, кг <small>сума «вага × повтори» за тренування</small>
+                </figcaption>
+                <div data-jr-chart-volume></div>
+              </figure>
+            </div>
+            <div class="jr-table-wrap">
+              <table class="jr-table" data-jr-ex-table></table>
+            </div>
+            <aside class="jr-breakdown" data-jr-breakdown hidden></aside>
+          </section>
+
+          <!-- Поради -->
+          <section
+            class="cab-block"
+            aria-labelledby="jr-tips-title"
+            data-jr-tips-block
+            hidden
+          >
+            <h2 id="jr-tips-title">Що кажуть дослідження</h2>
+            <p class="cab-sub">
+              Поради складено за вашими записами і висновками оглядів та
+              метааналізів. Це загальна інформація, не медична порада і не
+              індивідуальна програма. Якщо під час вправи з’являється біль,
+              зверніться до лікаря.
+            </p>
+            <ul class="jr-tips" data-jr-tips></ul>
+            <details class="jr-sources">
+              <summary>Джерела</summary>
+              <ol data-jr-sources></ol>
+            </details>
+          </section>
+
+          <!-- Історія -->
+          <section
+            class="cab-block"
+            aria-labelledby="jr-hist-title"
+            data-jr-history-block
+            hidden
+          >
+            <h2 id="jr-hist-title">Усі тренування</h2>
+            <ol class="jr-history" data-jr-history></ol>
+            <button type="button" class="cab-more" data-jr-more hidden>
+              Показати ще
+            </button>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <include src="@/components/footer/footer.html"></include>
+    <include src="@/components/auth-modal/auth-modal.html"></include>
+
+    <script type="module" src="./journal.ts"></script>
+  </body>
+</html>
