@@ -9,13 +9,13 @@ export const rows: TopicRow[] = [
     id: 'legs',
     title: 'Анатомія ніг',
     position: 1,
-    related: ['skeleton', 'mech'],
+    related: ['skeleton', 'muscles', 'mech'],
   },
   {
     id: 'arms',
     title: 'Анатомія рук',
     position: 2,
-    related: ['skeleton', 'mech'],
+    related: ['skeleton', 'muscles', 'mech'],
   },
   { id: 'mech', title: 'Механіка руху', position: 3, related: ['training'] },
   {
@@ -25,5 +25,11 @@ export const rows: TopicRow[] = [
     related: ['training'],
   },
   { id: 'skeleton', title: 'Скелет', position: 5 },
-  { id: 'training', title: 'Тренування', position: 6 },
+  {
+    id: 'muscles',
+    title: 'М’язи',
+    position: 6,
+    related: ['skeleton', 'mech'],
+  },
+  { id: 'training', title: 'Тренування', position: 7 },
 ];

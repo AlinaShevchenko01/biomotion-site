@@ -2282,7 +2282,7 @@ export const rows: GuideTopicRow[] = [
   // ── М’язи нижньої кінцівки: навчальні теми (пробний розділ) ──
   {
     id: 'gluteal-muscles',
-    topic_id: 'legs',
+    topic_id: 'muscles',
     level: 'm',
     position: 18,
     title: 'Сідничні м’язи та глибокі ротатори стегна',
@@ -2442,7 +2442,7 @@ export const rows: GuideTopicRow[] = [
   },
   {
     id: 'thigh-anterior-muscles',
-    topic_id: 'legs',
+    topic_id: 'muscles',
     level: 'm',
     position: 19,
     title: 'М’язи стегна: передня група',
@@ -2572,7 +2572,7 @@ export const rows: GuideTopicRow[] = [
   },
   {
     id: 'thigh-medial-muscles',
-    topic_id: 'legs',
+    topic_id: 'muscles',
     level: 'm',
     position: 20,
     title: 'М’язи стегна: медіальна група',
@@ -2723,7 +2723,7 @@ export const rows: GuideTopicRow[] = [
   },
   {
     id: 'thigh-posterior-muscles',
-    topic_id: 'legs',
+    topic_id: 'muscles',
     level: 'm',
     position: 21,
     title: 'М’язи стегна: задня група',
