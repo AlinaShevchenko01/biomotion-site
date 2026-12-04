@@ -14,6 +14,7 @@ import type {
 } from '@/services/content.types';
 import { LEVEL_LABELS } from '@/services/content.types';
 import { escapeHtml } from '@/utils/escape-html';
+import { noteHtml } from '@/utils/note-facts';
 import { formatDateUk } from '@/utils/format-date-uk';
 import { pageUrl } from '@/utils/url';
 import { pluralUk } from '@/utils/plural-uk';
@@ -66,7 +67,7 @@ function legendHtml(structures: GuideStructure[]): string {
               <div class="gd-text">
                 <span class="gd-name"><b>${escapeHtml(s.nameUk)}</b> <i lang="la">${escapeHtml(s.nameLa)}</i></span>
                 <span class="gd-en" lang="en">${escapeHtml(s.nameEn)}</span>
-                <span class="gd-note">${rich(s.note)}</span>
+                ${noteHtml(s.note, rich, escapeHtml)}
               </div>
             </li>`,
           )

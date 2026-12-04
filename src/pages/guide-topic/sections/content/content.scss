@@ -292,6 +292,46 @@
   color: var(--text-muted);
 }
 
+// Примітка м'яза, розбита на мітки: початок, прикріплення, функція, іннервація
+.gd-facts {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  margin: 6px 0 2px;
+  border-top: 1px solid var(--line);
+
+  dt,
+  dd {
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    padding-right: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.9;
+    color: var(--blue);
+  }
+  dd {
+    color: var(--text-muted);
+  }
+
+  @include down(sm) {
+    grid-template-columns: 1fr;
+
+    dt {
+      padding: 7px 0 0;
+      border-bottom: 0;
+      line-height: 1.4;
+    }
+    dd {
+      padding-top: 2px;
+    }
+  }
+}
+
 // «Сховати назви»: текст розмитий, доки рядок не відкрили
 .gd.is-hidden-names .gd-item:not(.is-revealed) .gd-text {
   filter: blur(6px);

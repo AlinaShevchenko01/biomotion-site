@@ -25,6 +25,7 @@ import {
   type RelKind,
 } from '../src/features/related/related-graph';
 import { relatedItemsHtml } from '../src/components/related/related-html';
+import { noteHtml } from '../src/utils/note-facts';
 
 /** Таблиці контенту: з файлів або з Supabase (див. plugins/content.ts), заповнюються на початку closeBundle */
 let articles: Content['articles'] = [];
@@ -358,7 +359,7 @@ export function seo(opts: SeoOptions): Plugin {
                 .filter((s) => s.group === grp)
                 .map(
                   (s) =>
-                    `<li class="gd-item" id="${esc(s.id)}"><span class="gd-num">${s.position}</span><div class="gd-text"><span class="gd-name"><b>${esc(s.name_uk)}</b> <i lang="la">${esc(s.name_la)}</i></span> <span class="gd-en" lang="en">${esc(s.name_en)}</span> <span class="gd-note">${rich(s.note)}</span></div></li>`,
+                    `<li class="gd-item" id="${esc(s.id)}"><span class="gd-num">${s.position}</span><div class="gd-text"><span class="gd-name"><b>${esc(s.name_uk)}</b> <i lang="la">${esc(s.name_la)}</i></span> <span class="gd-en" lang="en">${esc(s.name_en)}</span> ${noteHtml(s.note, rich, esc)}</div></li>`,
                 )
                 .join('')}</ol></div>`,
           )
