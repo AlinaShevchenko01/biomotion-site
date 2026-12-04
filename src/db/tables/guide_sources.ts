@@ -667,4 +667,227 @@ export const rows: GuideSourceRow[] = [
       'Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax; 2022. Розділ 9.6 «Anatomy of Selected Synovial Joints».',
     url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints',
   },
+  // ── М’язи нижньої кінцівки: навчальні теми (пробний розділ) ──
+  {
+    id: 'gluteal-muscles-1',
+    guide_id: 'gluteal-muscles',
+    position: 1,
+    kind: 'textbook',
+    citation:
+      'Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax; 2022. Розділ 11.6 «Appendicular Muscles of the Pelvic Girdle and Lower Limbs».',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs',
+  },
+  {
+    id: 'gluteal-muscles-2',
+    guide_id: 'gluteal-muscles',
+    position: 2,
+    kind: 'guideline',
+    citation:
+      'Federative International Programme for Anatomical Terminology (FIPAT). Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca; 2019.',
+    url: 'https://fipat.library.dal.ca/ta2/',
+  },
+  {
+    id: 'gluteal-muscles-3',
+    guide_id: 'gluteal-muscles',
+    position: 3,
+    kind: 'textbook',
+    citation:
+      'Elzanie A, Borger J. Anatomy, Bony Pelvis and Lower Limb, Gluteus Maximus Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK538193/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30855781/',
+  },
+  {
+    id: 'gluteal-muscles-4',
+    guide_id: 'gluteal-muscles',
+    position: 4,
+    kind: 'textbook',
+    citation:
+      'Shah A, Bordoni B. Anatomy, Bony Pelvis and Lower Limb, Gluteus Medius Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK557509/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/32491441/',
+  },
+  {
+    id: 'gluteal-muscles-5',
+    guide_id: 'gluteal-muscles',
+    position: 5,
+    kind: 'textbook',
+    citation:
+      'Greco AJ, Vilella RC. Anatomy, Bony Pelvis and Lower Limb, Gluteus Minimus Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK556144/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/32310604/',
+  },
+  {
+    id: 'gluteal-muscles-6',
+    guide_id: 'gluteal-muscles',
+    position: 6,
+    kind: 'textbook',
+    citation:
+      'Trammell AP, Nahian A, Pilson H. Anatomy, Bony Pelvis and Lower Limb: Tensor Fasciae Latae Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK499870/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/29763045/',
+  },
+  {
+    id: 'gluteal-muscles-7',
+    guide_id: 'gluteal-muscles',
+    position: 7,
+    kind: 'textbook',
+    citation:
+      'Jeno SH, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Piriformis Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK519497/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30137781/',
+  },
+  {
+    id: 'gluteal-muscles-8',
+    guide_id: 'gluteal-muscles',
+    position: 8,
+    kind: 'textbook',
+    citation:
+      'Larson MR, Ryan W. Anatomy, Abdomen and Pelvis, Obturator Muscles. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK589636/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/36943954/',
+  },
+  {
+    id: 'thigh-anterior-muscles-1',
+    guide_id: 'thigh-anterior-muscles',
+    position: 1,
+    kind: 'textbook',
+    citation:
+      'Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax; 2022. Розділ 11.6 «Appendicular Muscles of the Pelvic Girdle and Lower Limbs».',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs',
+  },
+  {
+    id: 'thigh-anterior-muscles-2',
+    guide_id: 'thigh-anterior-muscles',
+    position: 2,
+    kind: 'guideline',
+    citation:
+      'Federative International Programme for Anatomical Terminology (FIPAT). Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca; 2019.',
+    url: 'https://fipat.library.dal.ca/ta2/',
+  },
+  {
+    id: 'thigh-anterior-muscles-3',
+    guide_id: 'thigh-anterior-muscles',
+    position: 3,
+    kind: 'textbook',
+    citation:
+      'Khan A, Arain A. Anatomy, Bony Pelvis and Lower Limb: Anterior Thigh Muscles. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK538425/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30860696/',
+  },
+  {
+    id: 'thigh-anterior-muscles-4',
+    guide_id: 'thigh-anterior-muscles',
+    position: 4,
+    kind: 'textbook',
+    citation:
+      'Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Thigh Quadriceps Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK513334/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30020706/',
+  },
+  {
+    id: 'thigh-anterior-muscles-5',
+    guide_id: 'thigh-anterior-muscles',
+    position: 5,
+    kind: 'textbook',
+    citation:
+      'Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Iliopsoas Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK531508/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30285403/',
+  },
+  {
+    id: 'thigh-medial-muscles-1',
+    guide_id: 'thigh-medial-muscles',
+    position: 1,
+    kind: 'textbook',
+    citation:
+      'Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax; 2022. Розділ 11.6 «Appendicular Muscles of the Pelvic Girdle and Lower Limbs».',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs',
+  },
+  {
+    id: 'thigh-medial-muscles-2',
+    guide_id: 'thigh-medial-muscles',
+    position: 2,
+    kind: 'guideline',
+    citation:
+      'Federative International Programme for Anatomical Terminology (FIPAT). Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca; 2019.',
+    url: 'https://fipat.library.dal.ca/ta2/',
+  },
+  {
+    id: 'thigh-medial-muscles-3',
+    guide_id: 'thigh-medial-muscles',
+    position: 3,
+    kind: 'textbook',
+    citation:
+      'Ramage JL, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Medial Thigh Muscles. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK534775/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30521196/',
+  },
+  {
+    id: 'thigh-medial-muscles-4',
+    guide_id: 'thigh-medial-muscles',
+    position: 4,
+    kind: 'textbook',
+    citation:
+      'Jeno SH, Launico MV, Schindler GS. Anatomy, Bony Pelvis and Lower Limb: Thigh Adductor Magnus Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK534842/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30521263/',
+  },
+  {
+    id: 'thigh-medial-muscles-5',
+    guide_id: 'thigh-medial-muscles',
+    position: 5,
+    kind: 'textbook',
+    citation:
+      'Khan IA, Bordoni B, Varacallo MA. Anatomy, Bony Pelvis and Lower Limb: Thigh Gracilis Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK538229/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30855817/',
+  },
+  {
+    id: 'thigh-medial-muscles-6',
+    guide_id: 'thigh-medial-muscles',
+    position: 6,
+    kind: 'textbook',
+    citation:
+      'Khan A, Arain A. Anatomy, Bony Pelvis and Lower Limb: Anterior Thigh Muscles. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK538425/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/30860696/',
+  },
+  {
+    id: 'thigh-posterior-muscles-1',
+    guide_id: 'thigh-posterior-muscles',
+    position: 1,
+    kind: 'textbook',
+    citation:
+      'Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax; 2022. Розділ 11.6 «Appendicular Muscles of the Pelvic Girdle and Lower Limbs».',
+    url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs',
+  },
+  {
+    id: 'thigh-posterior-muscles-2',
+    guide_id: 'thigh-posterior-muscles',
+    position: 2,
+    kind: 'guideline',
+    citation:
+      'Federative International Programme for Anatomical Terminology (FIPAT). Terminologia Anatomica. 2nd ed. FIPAT.library.dal.ca; 2019.',
+    url: 'https://fipat.library.dal.ca/ta2/',
+  },
+  {
+    id: 'thigh-posterior-muscles-3',
+    guide_id: 'thigh-posterior-muscles',
+    position: 3,
+    kind: 'textbook',
+    citation:
+      'Hu Y, Raja A. Anatomy, Bony Pelvis and Lower Limb, Hamstring Muscle. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK546688/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/31536294/',
+  },
+  {
+    id: 'thigh-posterior-muscles-4',
+    guide_id: 'thigh-posterior-muscles',
+    position: 4,
+    kind: 'textbook',
+    citation:
+      'Vaughn JE, Cohen-Levy WB. Anatomy, Bony Pelvis and Lower Limb: Posterior Thigh Muscles. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023.',
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK542215/',
+    pubmed: 'https://pubmed.ncbi.nlm.nih.gov/31194372/',
+  },
 ];
