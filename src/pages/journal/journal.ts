@@ -29,9 +29,21 @@ import { escapeHtml } from '@/utils/escape-html';
 import { formatDateUk } from '@/utils/format-date-uk';
 import { pluralUk } from '@/utils/plural-uk';
 import { qs, qsa } from '@/utils/qs';
+import { storage } from '@/utils/storage';
 import { pageUrl } from '@/utils/url';
 
 initLayout();
+
+/*
+ * Тестовий доступ без акаунта: /journal/?preview=1 (запам'ятовується в браузері, ?preview=0 — вимкнути).
+ * Записи лежать лише в цьому браузері і переходять в акаунт при першому вході, як інший прогрес гостя.
+ */
+const PREVIEW_KEY = 'bm-journal-preview';
+const previewParam = new URLSearchParams(location.search).get('preview');
+if (previewParam === '1') storage.set(PREVIEW_KEY, '1');
+if (previewParam === '0') storage.remove(PREVIEW_KEY);
+if (storage.get(PREVIEW_KEY) === '1')
+  document.documentElement.dataset.journalPreview = '';
 
 /* ---------- Стан ---------- */
 
