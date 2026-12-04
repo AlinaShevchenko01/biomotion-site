@@ -116,12 +116,16 @@ export interface RelatedItem {
   /** Адреса від кореня сайту без base: /quiz/x/ */
   path: string;
   score: number;
+  /** Наступна тема довідника в порядку навчання */
+  next?: boolean;
 }
 
 export interface RelGraph {
   nodes: Map<string, RelNode>;
   /** Суміжні теми (в обидва боки) */
   near: Map<string, Set<string>>;
+  /** Наступна тема довідника за position: id → id */
+  nextGuide: Map<string, string>;
   tables: RelTables;
 }
 
@@ -290,7 +294,14 @@ export function buildGraph(t: RelTables): RelGraph {
       link(r, topic.id);
     }
 
-  return { nodes, near, tables: t };
+  const steps = t.guide_topics
+    .filter((g) => g.position != null)
+    .sort((a, b) => a.position! - b.position!);
+  const nextGuide = new Map(
+    steps.slice(1).map((g, i) => [steps[i].id, g.id] as const),
+  );
+
+  return { nodes, near, nextGuide, tables: t };
 }
 
 const LEVEL_N: Record<Level, number> = { b: 0, m: 1, a: 2 };
@@ -373,21 +384,35 @@ export function relatedTo(
     )
       take(x);
 
-  return picked
+  // у довіднику першим іде наступна тема в порядку навчання
+  const nextId = kind === 'guide' ? g.nextGuide.get(id) : undefined;
+  const nextNode = nextId ? g.nodes.get(nodeKey('guide', nextId)) : undefined;
+  const first =
+    nextNode &&
+    !exclude.has(nodeKey('guide', nextNode.id)) &&
+    (!opts.kinds || opts.kinds.includes('guide'))
+      ? [{ n: nextNode, score: relationScore(g, from, nextNode), next: true }]
+      : [];
+  const rest = picked
+    .filter((x) => x.n !== nextNode)
+    .slice(0, limit - first.length)
     .sort(
       (a, b) =>
         KIND_ORDER.indexOf(a.n.kind) - KIND_ORDER.indexOf(b.n.kind) ||
         b.score - a.score,
     )
-    .map(({ n, score }) => ({
-      kind: n.kind,
-      id: n.id,
-      title: n.title,
-      description: n.description,
-      level: n.level,
-      path: pagePath(n.kind, n.id),
-      score: Math.round(score),
-    }));
+    .map((x) => ({ ...x, next: false }));
+
+  return [...first, ...rest].map(({ n, score, next }) => ({
+    kind: n.kind,
+    id: n.id,
+    title: n.title,
+    description: n.description,
+    level: n.level,
+    path: pagePath(n.kind, n.id),
+    score: Math.round(score),
+    ...(next && { next }),
+  }));
 }
 
 /* ---------- Що повторити після помилок ---------- */

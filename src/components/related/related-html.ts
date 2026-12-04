@@ -30,9 +30,9 @@ const href = (base: string, path: string) =>
 export function relatedItemsHtml(items: RelatedItem[], base: string): string {
   return items
     .map(
-      (it) => `<li class="rel-item rel-${it.kind}">
+      (it) => `<li class="rel-item rel-${it.kind}${it.next ? ' rel-next' : ''}">
   <a class="rel-link" href="${href(base, it.path)}">
-    <span class="rel-kind">${KIND_LABEL[it.kind]} · ${LEVELS[it.level]}</span>
+    <span class="rel-kind">${it.next ? 'Наступний крок · ' : ''}${KIND_LABEL[it.kind]} · ${LEVELS[it.level]}</span>
     <b class="rel-title">${esc(it.title)}</b>
     <span class="rel-desc">${esc(it.description)}</span>
     <span class="rel-go">${KIND_ACTION[it.kind]} →</span>
