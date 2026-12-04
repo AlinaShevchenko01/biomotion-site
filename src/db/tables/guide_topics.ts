@@ -2327,16 +2327,20 @@ export const rows: GuideTopicRow[] = [
         text: 'Ще глибше, під великим сідничним, лежать **грушоподібний**, **внутрішній** і **зовнішній затульні**, **верхній** і **нижній близнюкові** та **квадратний м’яз стегна**. Усі вони обертають стегно назовні (латерально) [1]. Збоку, у верхній частині стегна, лежить **м’яз-натягувач широкої фасції** [1].',
       },
       {
+        type: 'p',
+        text: 'Зведену таблицю м’язів сідничної ділянки (рух, головний м’яз, початок і прикріплення) наведено в підручнику OpenStax [1].',
+      },
+      {
         type: 'figure',
-        image: 'openstax-gluteal-muscles.webp',
-        alt: 'Таблиця OpenStax: м’язи сідничної ділянки, що рухають стегно, з малюнками, початком і прикріпленням',
-        width: 1000,
-        height: 1505,
+        image: 'gray-thigh-posterior.webp',
+        alt: 'Малюнок Грея: м’язи сідничної ділянки і задньої поверхні стегна',
+        width: 368,
+        height: 1000,
         caption:
-          'М’язи сідничної ділянки, що рухають стегно: рух, головний м’яз, початок і прикріплення (OpenStax).',
-        credit: 'OpenStax, Anatomy and Physiology, CC BY 4.0',
-        source:
-          'https://commons.wikimedia.org/wiki/File:1132_Gluteal_Region_Muscles_that_Move_the_Femur.jpg',
+          'М’язи сідничної ділянки і задньої поверхні стегна (атлас Грея).',
+        credit:
+          'Henry Vandyke Carter, Gray’s Anatomy (1918), суспільне надбання',
+        source: 'https://commons.wikimedia.org/wiki/File:Gray434.png',
       },
     ],
     views: [
@@ -2624,16 +2628,8 @@ export const rows: GuideTopicRow[] = [
         source: 'https://commons.wikimedia.org/wiki/File:Gray433.png',
       },
       {
-        type: 'figure',
-        image: 'openstax-thigh-muscles.webp',
-        alt: 'Таблиця OpenStax: м’язи стегна, що рухають стегнову кістку, великогомілкову і малогомілкову, з початком і прикріпленням',
-        width: 1000,
-        height: 1393,
-        caption:
-          'М’язи стегна, що рухають стегно й гомілку: рух, головний м’яз, початок і прикріплення (OpenStax).',
-        credit: 'OpenStax, Anatomy and Physiology, CC BY 4.0',
-        source:
-          'https://commons.wikimedia.org/wiki/File:1133_Thigh_Muscles_that_Moves_the_Femur_Tibia_and_Fibula.jpg',
+        type: 'p',
+        text: 'Зведену таблицю м’язів стегна (рух, головний м’яз, початок і прикріплення) наведено в підручнику OpenStax [1].',
       },
     ],
     views: [
